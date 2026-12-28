@@ -1,0 +1,65 @@
+# Resultados de pruebas (v0.1.0, 28/12/2026)
+
+Las pruebas corren en GitHub Actions (`.github/workflows/ci.yml`) en cada cambio. Ninguna usa
+resultados simulados: los modelos se ejecutan de verdad sobre las fotos.
+
+## Pruebas obligatorias del pedido
+
+| # | Paso | Resultado | Dónde |
+|---|------|-----------|-------|
+| 1 | Compilar la app Android | ✅ APK debug (≈20 MB) | GitHub Actions, Ubuntu, Gradle 8.14.3, AGP 8.7.3 |
+| 2 | Instalar el APK | ✅ en emulador Android 14 (API 34, Pixel 6) | `adb install` |
+| 3 | Crear una vivienda | ✅ | prueba instrumentada `EndToEndTest` |
+| 4 | Crear una habitación | ✅ con medidas y una puerta | ídem |
+| 5 | Tomar fotografías con la cámara | ✅ 8 fotos con CameraX (cámara virtual del emulador) | ídem |
+| 6 | Conectar con el servidor Python | ✅ prueba de conexión desde la app | ídem |
+| 7 | Enviar fotografías | ✅ 8 fotos + metadatos por la API | ídem |
+| 8 | Ejecutar un modelo real de reconocimiento | ✅ YOLOX-M + Depth Anything V2 Small + GrabCut | motor en el mismo runner |
+| 9 | Recuperar resultados desde Android | ✅ pestañas Objetos, Fotos, Profundidad, 3D, Informe | capturas 10 a 13 |
+| 10 | Exportar resultados | ✅ ZIP guardado en Descargas/HomeIntelligence del emulador | captura 14 |
+
+### No probado (necesita hardware real)
+
+- **Teléfono real** (Samsung A55 u otro): no hay acceso desde el entorno de desarrollo.
+- **Cámara real**: en el emulador la cámara es una escena virtual fija; por eso COLMAP no pudo
+  reconstruir (no hay desplazamiento entre fotos) y la app lo informó así.
+- **Wi-Fi local real** entre teléfono y PC: en la prueba el emulador habla con la PC anfitriona por
+  `10.0.2.2`. La conexión por IP de la red local es la misma API, pero no se probó en una red real.
+- **Sensores reales** (rumbo e inclinación): el emulador los entrega fijos.
+- **SAM 2**: los pesos no eran descargables desde el entorno de desarrollo.
+
+## Prueba completa del motor con un living (63 fotos)
+
+Fotos: 63 cuadros del dataset sintético *Augmented ICL-NUIM livingroom1* (640×480, focal 525 px),
+que además trae profundidad de referencia para medir el error de escala. Medidas cargadas:
+5,4 × 8,9 × 3,0 m.
+
+| Métrica | Linux (entorno de desarrollo) | Windows (GitHub Actions, Python 3.12) |
+|---------|------------------------------|---------------------------------------|
+| Instalación con `requirements.txt` + modelos | ✅ | ✅ |
+| Fotos que pasan el control de calidad | 61/63 | 61/63 |
+| Detecciones | 133 | 133 |
+| Objetos tras asociar entre fotos | 23 | 20-23 |
+| Fotos ubicadas por COLMAP | 55/63 | 55-56/63 |
+| Escala estimada vs. real (profundidad de referencia) | +14,6% (confianza media) | dispersión mayor, confianza baja |
+| GLB visual + colisión | ✅ 17 muebles + habitación | ✅ |
+| Tiempo de procesamiento | ~100 s (4 núcleos) | ~300 s (2 núcleos) |
+
+Ejemplos de objetos asociados entre fotos: sillón (32 fotos), silla (29), mesa ratona (20), bowl (9),
+florero (5), televisor (4). Medidas estimadas del sillón principal ≈ 1,7-1,9 m de largo, de la mesa
+ratona ≈ 1,25-1,4 × 1,0 m.
+
+Errores típicos observados: almohadones detectados como otra clase, un banco o una cama donde hay
+parte de un sillón, y objetos vistos en una sola foto sin posición 3D.
+
+## Pruebas automáticas de la API
+
+`engine/tests/test_api.py`: salud, crear proyecto, habitación y foto, detección de foto oscura,
+borrar foto y proyecto, errores de validación (422/404/409/415) y protección de rutas. 3/3 en Linux y
+Windows.
+
+## Cómo repetirlas
+
+- Motor con una carpeta de fotos propia: `engine\run_e2e_test.bat C:\ruta\fotos`.
+- App en un teléfono conectado: `cd android && gradlew connectedDebugAndroidTest
+  -Pandroid.testInstrumentationRunnerArguments.serverUrl=IP_DE_LA_PC:8765`.

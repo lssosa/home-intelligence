@@ -32,7 +32,7 @@
 - Las posiciones 3D sólo existen si COLMAP ubicó la foto. Un objeto visto en una sola foto que COLMAP
   no ubicó queda sin posición.
 - **Escala**: depende de las medidas cargadas y de que las fotos muestren paredes opuestas y piso y
-  techo. En la prueba con datos de referencia el error de escala fue de **+14%** en Linux; en la
+  techo. En la prueba con datos de referencia el error de escala fue de alrededor de **+15%** en Linux; en la
   corrida de Windows la dispersión entre referencias fue mayor y el motor marcó la confianza como
   **baja**. Tomar las medidas de objetos como orientativas (±20-30%).
 - Las medidas de cada objeto salen de percentiles 10-90 de sus puntos 3D: suelen subestimar objetos
