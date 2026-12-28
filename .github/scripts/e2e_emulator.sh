@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Corre dentro del emulador ya iniciado: instala el APK, ejecuta la prueba de punta a punta y baja capturas.
+set -x
+APP=com.homeintelligence.app
+adb wait-for-device
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w -r -e serverUrl 10.0.2.2:8765 -e photos 8 \
+  -e class $APP.EndToEndTest $APP.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-instrument.txt
+mkdir -p screens
+adb pull /sdcard/Android/data/$APP/files/screens/. screens/ || true
+adb shell ls -R /sdcard/Download || true
+adb logcat -d -t 3000 > logcat.txt || true
+grep -q "OK (1 test)" e2e-instrument.txt

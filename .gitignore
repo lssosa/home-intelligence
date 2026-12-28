@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+engine/data/
+engine/models/*.onnx
+engine/models/*.pt
+e2e_out/
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+*.iml
+.DS_Store

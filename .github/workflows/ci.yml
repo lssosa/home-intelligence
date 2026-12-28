@@ -1,0 +1,107 @@
+name: CI
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+on:
+  push:
+    branches: [main, "dev/**"]
+  workflow_dispatch:
+
+jobs:
+  engine-windows:
+    name: Motor en Windows (instalación + prueba completa)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: engine/models
+          key: models-${{ hashFiles('engine/hie/models_catalog.py') }}
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt pytest
+      - name: Descargar modelos (verifica SHA-256)
+        run: python -m hie.models_catalog
+      - name: Pruebas de la API
+        run: python -m pytest -q tests/test_api.py
+      - name: Datos de prueba
+        run: python ../.github/scripts/prepare_test_images.py ../test_images
+      - name: Prueba completa del motor (63 fotos de un living)
+        run: python tests/e2e_local.py --images ../test_images/livingroom --focal-px 525 --dims 5.4 8.9 3.0 --out e2e_out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-windows-results
+          path: |
+            engine/e2e_out/results.json
+            engine/e2e_out/*.png
+            engine/e2e_out/*.jpg
+
+  android:
+    name: APK + prueba de punta a punta en emulador
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar APK debug y APK de prueba
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home-intelligence-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: engine/models
+          key: models-${{ hashFiles('engine/hie/models_catalog.py') }}
+      - name: Instalar y arrancar el motor
+        working-directory: engine
+        run: |
+          sudo apt-get install -y -qq libegl1 libgl1 libgomp1
+          python -m pip install -q -r requirements.txt
+          python -m hie.models_catalog
+          python ../.github/scripts/prepare_test_images.py ../test_images
+          nohup python -m hie --host 0.0.0.0 --port 8765 > ../engine.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8765/health && break; sleep 2; done
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulador + prueba de punta a punta
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back virtualscene -virtualscene-poster wall=${{ github.workspace }}/test_images/poster.jpg
+          script: ./.github/scripts/e2e_emulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-emulator
+          path: |
+            screens/
+            e2e-instrument.txt
+            logcat.txt
+            engine.log
+            engine/data/projects/*/rooms/*/results/results.json
+            engine/data/projects/*/rooms/*/results/point_cloud/preview.png

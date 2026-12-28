@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El motor corre en una PC de la red Wi-Fi local por HTTP. Se permite texto plano porque
+     la dirección la elige el usuario (IP privada); la app no se conecta a servidores externos. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
