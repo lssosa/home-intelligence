@@ -64,6 +64,19 @@ def _features(img: np.ndarray):
     return kp, des, g.shape
 
 
+def _geometric_inliers(pa: np.ndarray, pb: np.ndarray) -> np.ndarray:
+    """Máscara de correspondencias coherentes: la mayor entre matriz fundamental (con desplazamiento)
+    y homografía (giro en el lugar o fotos casi iguales, donde la fundamental degenera)."""
+    best = np.zeros(len(pa), bool)
+    _, mf = cv2.findFundamentalMat(pa, pb, cv2.FM_RANSAC, 2.0, 0.99)
+    if mf is not None and len(mf) == len(pa):
+        best = mf.ravel().astype(bool)
+    _, mh = cv2.findHomography(pa, pb, cv2.RANSAC, 4.0)
+    if mh is not None and mh.ravel().astype(bool).sum() > best.sum():
+        best = mh.ravel().astype(bool)
+    return best
+
+
 def pair_overlap(img_a: np.ndarray, img_b: np.ndarray, feats_a=None, feats_b=None) -> dict:
     """Estima el solapamiento entre dos fotos con emparejamiento ORB + RANSAC (matriz fundamental)."""
     kp_a, des_a, _ = feats_a or _features(img_a)
@@ -77,10 +90,9 @@ def pair_overlap(img_a: np.ndarray, img_b: np.ndarray, feats_a=None, feats_b=Non
         return {"matches": len(good), "inliers": 0, "overlap": 0.0}
     pa = np.float32([kp_a[m.queryIdx].pt for m in good])
     pb = np.float32([kp_b[m.trainIdx].pt for m in good])
-    _, mask = cv2.findFundamentalMat(pa, pb, cv2.FM_RANSAC, 2.0, 0.99)
-    inl = int(mask.sum()) if mask is not None else 0
+    inl = int(_geometric_inliers(pa, pb).sum())
     overlap = inl / max(1, min(len(kp_a), len(kp_b)))
-    return {"matches": len(good), "inliers": inl, "overlap": round(min(1.0, overlap * 2.5), 3)}
+    return {"matches": len(good), "inliers": inl, "overlap": round(float(min(1.0, overlap * 2.5)), 3)}
 
 
 def yaw_coverage(yaws: list[Optional[float]], sector_deg: int = 30) -> Optional[dict]:

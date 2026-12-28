@@ -12,6 +12,8 @@ from typing import Optional
 import cv2
 import numpy as np
 
+from .capture_validator import _geometric_inliers
+
 
 class UnionFind:
     def __init__(self, n):
@@ -54,10 +56,7 @@ def match_pairs(images: list[np.ndarray], max_pairs: int = 400):
             continue
         pa = np.float32([ka[m.queryIdx].pt for m in good])
         pb = np.float32([kb[m.trainIdx].pt for m in good])
-        _, mask = cv2.findFundamentalMat(pa, pb, cv2.FM_RANSAC, 2.0, 0.99)
-        if mask is None:
-            continue
-        keep = mask.ravel().astype(bool)
+        keep = _geometric_inliers(pa, pb)
         if keep.sum() >= 12:
             out[(i, j)] = (pa[keep], pb[keep])
     return out

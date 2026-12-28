@@ -244,7 +244,9 @@ private fun CloudTab(res: RoomResults, url: (String?) -> String?) {
                 val scale = res.reconstruction.scale as? JsonObject
                 InfoRow("Escala", scale?.get("confidence")?.jsonPrimitive?.content?.let { "estimada, confianza $it" } ?: "no disponible")
                 val glb = res.reconstruction.glb as? JsonObject
-                InfoRow("Modelo GLB para Godot", if (glb?.get("ok")?.jsonPrimitive?.content == "true") "generado (en la exportación)" else "no generado")
+                val placed = glb?.get("objects_placed")?.jsonPrimitive?.content ?: "0"
+                InfoRow("Modelo GLB para Godot", if (glb?.get("ok")?.jsonPrimitive?.content == "true")
+                    "habitación + $placed muebles (en la exportación)" else "no generado")
             }
         }
         item { Spacer(Modifier.height(24.dp)) }
@@ -268,7 +270,8 @@ private fun ReportTab(res: RoomResults, exportRunning: Boolean, exportMsg: Strin
             Text("Sin observaciones: todas las fotos pasaron el control.", style = MaterialTheme.typography.bodyMedium, color = HiColors.Ok)
         }
         items(res.capture.recommendations.take(20)) { r ->
-            Text("Foto ${r.imageIndex + 1}: ${r.action} (${r.reason})", style = MaterialTheme.typography.bodyMedium)
+            Text("Foto ${r.imageIndex + 1}: ${r.action}. ${r.reason.replaceFirstChar { it.uppercase() }}.",
+                style = MaterialTheme.typography.bodyMedium)
         }
         item { SectionTitle("Notas del motor") }
         items(res.notes) { n -> Text("• $n", style = MaterialTheme.typography.bodyMedium, color = HiColors.TextMuted) }
