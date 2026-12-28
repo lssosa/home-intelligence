@@ -11,6 +11,12 @@ import open3d as o3d
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "test_images")
 (out / "livingroom").mkdir(parents=True, exist_ok=True)
+if "--poster-only" in sys.argv:
+    # liviano (3,7 MB): 5 cuadros del mismo living, con un sillón en primer plano
+    s = o3d.data.SampleRedwoodRGBDImages()
+    shutil.copy(s.color_paths[0], out / "poster.jpg")
+    print("póster listo")
+    sys.exit(0)
 d = o3d.data.RedwoodIndoorLivingRoom1()
 color_zip = Path(d.download_dir) / "livingroom1-color.zip"
 with zipfile.ZipFile(color_zip) as z:
