@@ -6,6 +6,10 @@ adb wait-for-device
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+# el emulador recién arrancado tarda en estabilizarse; se cierran avisos del sistema
+sleep 60
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+adb shell settings put global hide_error_dialogs 1 || true
 adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w -r -e serverUrl 10.0.2.2:8765 -e photos 8 \

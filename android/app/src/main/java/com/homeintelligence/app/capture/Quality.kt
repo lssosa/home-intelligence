@@ -79,6 +79,7 @@ object QualityMath {
 /** Analizador de cuadros de la vista previa (plano Y de CameraX), limitado a ~4 por segundo. */
 class LiveQualityAnalyzer(private val onResult: (PhotoQuality) -> Unit) : ImageAnalysis.Analyzer {
     private var last = 0L
+    private var lastIssues: List<String>? = null
 
     override fun analyze(image: ImageProxy) {
         val now = System.currentTimeMillis()
@@ -101,7 +102,11 @@ class LiveQualityAnalyzer(private val onResult: (PhotoQuality) -> Unit) : ImageA
             // Indicador en vivo y aproximado (vista previa reducida a ~320 px). El veredicto que cuenta
             // es el de la foto guardada (evaluateFile) y el del motor en la PC.
             val q = QualityMath.evaluate(gray, w, h)
-            onResult(q)
+            // La pantalla sólo muestra si hay problemas: se avisa únicamente cuando eso cambia.
+            if (q.issues != lastIssues) {
+                lastIssues = q.issues
+                onResult(q)
+            }
         } catch (_: Throwable) {
         } finally {
             image.close()

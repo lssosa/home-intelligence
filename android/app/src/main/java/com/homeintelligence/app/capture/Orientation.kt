@@ -40,8 +40,20 @@ class OrientationTracker(context: Context) : SensorEventListener {
         val pitch = Math.toDegrees(Math.asin(cz.coerceIn(-1.0, 1.0)))
         // Giro sobre el eje de la cámara: ángulo del eje X del teléfono respecto de la horizontal.
         val roll = Math.toDegrees(Math.asin(rot[6].toDouble().coerceIn(-1.0, 1.0)))
-        _state.value = DeviceOrientation(yaw, pitch, roll)
+        // Sólo se publica un cambio de al menos 1°: evita redibujar la pantalla con el ruido del sensor.
+        val prev = _state.value
+        if (prev == null || CaptureMath.angleDiff(prev.yawDeg, yaw) >= 1.0 ||
+            Math.abs(prev.pitchDeg - pitch) >= 1.0 || Math.abs(prev.rollDeg - roll) >= 2.0) {
+            _state.value = DeviceOrientation(Math.round(yaw).toDouble(), Math.round(pitch).toDouble(), Math.round(roll).toDouble())
+        }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+}
+
+internal object CaptureMath {
+    fun angleDiff(a: Double, b: Double): Double {
+        val d = Math.abs((a - b) % 360.0)
+        return if (d > 180) 360 - d else d
+    }
 }

@@ -13,7 +13,10 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import androidx.test.espresso.IdlingPolicies
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -35,9 +38,25 @@ class EndToEndTest {
     private val device = UiDevice.getInstance(instr)
     private val shots = File(instr.targetContext.getExternalFilesDir(null), "screens").apply { mkdirs() }
 
+    init {
+        // El emulador de CI es lento: más margen para que la interfaz quede quieta.
+        IdlingPolicies.setMasterPolicyTimeout(3, TimeUnit.MINUTES)
+        IdlingPolicies.setIdlingResourceTimeout(3, TimeUnit.MINUTES)
+    }
+
+    /** Cierra avisos del sistema del emulador ("System UI isn't responding") que tapan la app. */
+    private fun dismissSystemDialogs() {
+        repeat(2) {
+            val wait = device.findObject(By.text("Wait")) ?: device.findObject(By.text("Esperar"))
+            wait?.click()
+        }
+    }
+
     private fun shot(name: String) {
+        dismissSystemDialogs()
         rule.waitForIdle()
         Thread.sleep(600)
+        dismissSystemDialogs()
         device.takeScreenshot(File(shots, "$name.png"))
         Log.i("E2E", "captura $name")
     }
