@@ -144,24 +144,27 @@ private fun CameraCapture(vm: AppViewModel, houseId: String, roomId: String, onB
     }
     LaunchedEffect(Unit) {
         val provider = withContext(Dispatchers.IO) { ProcessCameraProvider.getInstance(ctx).get() }
-        val selector = ResolutionSelector.Builder().setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY).build()
-        val preview = Preview.Builder().setResolutionSelector(selector).build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
-        val capture = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
-            .setResolutionSelector(selector).build()
-        val analysis = ImageAnalysis.Builder().setResolutionSelector(ResolutionSelector.Builder()
-            .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY).build())
-            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
-        analysis.setAnalyzer(analysisExecutor, LiveQualityAnalyzer { live = it })
-        try {
-            provider.unbindAll()
-            val cam: Camera = provider.bindToLifecycle(lifecycle, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture, analysis)
-            imageCapture = capture
-            val info = Camera2CameraInfo.from(cam.cameraInfo)
-            val f = info.getCameraCharacteristic(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull()?.toDouble()
-            val s = info.getCameraCharacteristic(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE)?.width?.toDouble()
-            camParams = CameraParams(f, s)
-        } catch (e: Exception) {
-            error = "No se pudo abrir la cámara: ${e.message}"
+        // CameraX exige el hilo principal para la vista previa y el enlace con el ciclo de vida.
+        withContext(Dispatchers.Main.immediate) {
+            val selector = ResolutionSelector.Builder().setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY).build()
+            val preview = Preview.Builder().setResolutionSelector(selector).build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
+            val capture = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+                .setResolutionSelector(selector).build()
+            val analysis = ImageAnalysis.Builder().setResolutionSelector(ResolutionSelector.Builder()
+                .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY).build())
+                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
+            analysis.setAnalyzer(analysisExecutor, LiveQualityAnalyzer { live = it })
+            try {
+                provider.unbindAll()
+                val cam: Camera = provider.bindToLifecycle(lifecycle, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture, analysis)
+                imageCapture = capture
+                val info = Camera2CameraInfo.from(cam.cameraInfo)
+                val f = info.getCameraCharacteristic(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.firstOrNull()?.toDouble()
+                val s = info.getCameraCharacteristic(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE)?.width?.toDouble()
+                camParams = CameraParams(f, s)
+            } catch (e: Exception) {
+                error = "No se pudo abrir la cámara: ${e.message}"
+            }
         }
     }
 
