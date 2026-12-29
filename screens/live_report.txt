@@ -1,0 +1,7 @@
+vivo 12 s: cuadros enviados 24, paredes 0/4, piso true, techo false, objetos 1, triángulos 27628
+vivo 25 s: cuadros enviados 62, paredes 4/4, piso true, techo true, objetos 1, triángulos 75818
+vivo 39 s: cuadros enviados 78, paredes 4/4, piso true, techo true, objetos 2, triángulos 86806
+guardado: scan.json 0 KB, escena_juego.glb 3526 KB, architecture.json 1 KB, objects.json 0 KB, trajectory.json 6 KB, scene.bin 264 KB, fused.bin 3242 KB
+recorrido con colisiones: 0 posiciones dentro de un obstáculo
+arquitectura: paredes 4, aberturas 0, área 24.3255
+objetos: [{"id":"obj_001","class":"couch","label":"sofá","confidence":0.8785,"observations":3,"position_m":[1.8508,0.1298,0.7331],"size_m":[1.8457,0.8299,0.8869],"yaw_deg":-90.33587,"notes":["alineado con las paredes","frente opuesto a pared_02","apoyado en el piso"],"model":"sofá","color_rgb":[117,114,109]},{"id":"obj_002","class":"chair","label":"silla","confidence":0.5998,"observations":2,"position_m":[0.9219,0.1298,2.3747],"size_m":[0.7321,0.7453,0.5211],"yaw_deg":146.664119,"notes":["frente opuesto a pared_03","medidas ajustadas al rango típico","apoyado en el piso"],"model":"silla","color_rgb":[1
