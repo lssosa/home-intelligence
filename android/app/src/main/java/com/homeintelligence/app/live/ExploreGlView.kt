@@ -49,6 +49,7 @@ class ExploreGlView(context: Context, private val data: ProjectIO.Loaded, privat
             cam.eye = V3(cam.target.x, data.floorY + 1.6f, cam.target.z)
             val start = startPoint(cam.target)
             cam.eye = V3(start.first, data.floorY + 1.6f, start.second)
+            cam.lookYaw = openDirection(start.first, start.second); cam.lookPitch = -0.12f
         }
         scene.showFused = false; scene.showCeiling = false
     }
@@ -61,6 +62,19 @@ class ExploreGlView(context: Context, private val data: ProjectIO.Loaded, privat
             val x = m.positions[i * 3]; val z = m.positions[i * 3 + 2]
             val d = (x - c.x) * (x - c.x) + (z - c.z) * (z - c.z)
             if (d < bd && !walker.collides(x, z)) { bd = d; best = x to z }
+        }
+        return best
+    }
+
+    /** Mira hacia donde hay más espacio libre, así la primera vista muestra la habitación y no una pared de cerca. */
+    private fun openDirection(x: Float, z: Float): Float {
+        var best = 0f; var bestD = -1f
+        for (k in 0 until 24) {
+            val a = (k * Math.PI * 2 / 24).toFloat()
+            val fx = kotlin.math.sin(a); val fz = -kotlin.math.cos(a)
+            var d = 0f
+            while (d < 8f && !walker.collides(x + fx * d, z + fz * d)) d += 0.1f
+            if (d > bestD) { bestD = d; best = a }
         }
         return best
     }
@@ -78,7 +92,17 @@ class ExploreGlView(context: Context, private val data: ProjectIO.Loaded, privat
 
     override fun onSurfaceChanged(gl: GL10?, width: Int, height: Int) { w = width; h = height; GLES30.glViewport(0, 0, w, h) }
 
+    private var lastDraw = 0L
+    /** Limita los cuadros por segundo del dibujo: deja CPU al motor y a la interfaz y gasta menos batería. */
+    private fun pace(fps: Int) {
+        val gap = 1000L / fps; val now = android.os.SystemClock.uptimeMillis()
+        val wait = lastDraw + gap - now
+        if (wait > 0) Thread.sleep(wait)
+        lastDraw = android.os.SystemClock.uptimeMillis()
+    }
+
     override fun onDrawFrame(gl: GL10?) {
+        pace(30)
         val now = SystemClock.elapsedRealtime(); val dt = ((now - last) / 1000f).coerceAtMost(0.05f); last = now
         if (cam.mode == ViewMode.FIRST_PERSON && (moveX != 0f || moveY != 0f)) {
             val speed = 1.3f * dt

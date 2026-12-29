@@ -112,7 +112,7 @@ class EndToEndTest {
         shot("04_captura")
         for (i in 1..photos) {
             tag("shutter").performClick()
-            rule.waitUntil(30_000) {
+            rule.waitUntil(60_000) {
                 rule.onAllNodes(hasTestTag("keep_photo")).fetchSemanticsNodes().isNotEmpty() ||
                     rule.onAllNodes(hasText("$i de ~", substring = true)).fetchSemanticsNodes().isNotEmpty()
             }

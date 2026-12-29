@@ -102,9 +102,9 @@ class LiveScanTest {
             Thread.sleep(500)
             tag("explore_joystick").performTouchInput { swipe(center, center + Offset(100f, -60f), 2500) }
             shot("L09_explore_caminando")
-            tag("explore_mode_ORBIT").performClick(); Thread.sleep(1500); shot("L10_explore_orbital")
-            tag("explore_mode_TOP").performClick(); Thread.sleep(1500); shot("L11_explore_superior")
-            tag("explore_mode_ARCH").performClick(); Thread.sleep(1500); shot("L12_explore_arquitectonica")
+            tag("explore_mode_ORBIT").performClick(); Thread.sleep(3000); shot("L10_explore_orbital")
+            tag("explore_mode_TOP").performClick(); Thread.sleep(3000); shot("L11_explore_superior")
+            tag("explore_mode_ARCH").performClick(); Thread.sleep(3000); shot("L12_explore_arquitectonica")
             // colisiones con la escena guardada: caminar en círculos no atraviesa paredes
             val loaded = ProjectIO.readScene(File(scan.dir, "scene.bin"))
             val w = Walker(loaded.obstacles)
@@ -116,6 +116,7 @@ class LiveScanTest {
                 x = nx; z = nz
             }
             log("recorrido con colisiones: $crossings posiciones dentro de un obstáculo")
+            assertTrue("el recorrido atravesó obstáculos", crossings == 0)
             // cerrar y volver a abrir: la reconstrucción sigue disponible
             rule.activityRule.scenario.recreate()
             Thread.sleep(3000)

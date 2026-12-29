@@ -341,14 +341,19 @@ fun ExploreScreen(scanId: String, onBack: () -> Unit) {
             }.onFailure { err = it.message }.getOrNull()
         }
     }
+    var picked by remember { mutableStateOf<ScenePart?>(null) }
+    var view by remember { mutableStateOf<ExploreGlView?>(null) }
+    var mode by remember { mutableStateOf(ViewMode.FIRST_PERSON) }
+    var fused by remember { mutableStateOf(false) }
+    var walk by remember { mutableStateOf(false) }
+    val d = data
+    if (d == null) {
+        Box(Modifier.fillMaxSize().background(HiColors.Background)) {
+            Text(err ?: "Abriendo la reconstrucción…", color = HiColors.Text, modifier = Modifier.align(Alignment.Center))
+        }
+        return
+    }
     Box(Modifier.fillMaxSize().background(HiColors.Background)) {
-        val d = data
-        if (d == null) { Text(err ?: "Abriendo la reconstrucción…", color = HiColors.Text, modifier = Modifier.align(Alignment.Center)); return@Box }
-        var picked by remember { mutableStateOf<ScenePart?>(null) }
-        var view by remember { mutableStateOf<ExploreGlView?>(null) }
-        var mode by remember { mutableStateOf(ViewMode.FIRST_PERSON) }
-        var fused by remember { mutableStateOf(false) }
-        var walk by remember { mutableStateOf(false) }
         AndroidView(factory = { c -> ExploreGlView(c, d.first, d.second) { p -> picked = p }.also { view = it; it.setMode(ViewMode.FIRST_PERSON) } },
             modifier = Modifier.fillMaxSize().testTag("explore_gl"))
         DisposableEffect(Unit) { onDispose { view?.release() } }

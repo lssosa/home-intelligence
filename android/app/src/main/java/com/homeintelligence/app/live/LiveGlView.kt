@@ -74,9 +74,19 @@ class LiveGlView(context: Context, private val controller: LiveScanController, p
         session?.setDisplayGeometry(android.view.Surface.ROTATION_0, width, height)
     }
 
-    private fun insetRect(): IntArray { val iw = (w * 0.42f).toInt(); val ih = (h * 0.30f).toInt(); return intArrayOf(w - iw - 24, 24 + h / 9, iw, ih) }
+    private fun insetRect(): IntArray { val iw = (w * 0.42f).toInt(); val ih = (h * 0.30f).toInt(); return intArrayOf(w - iw - 24, (h * 0.17f).toInt(), iw, ih) }  // encima de los botones de vista y de Finalizar
+
+    private var lastDraw = 0L
+    /** Limita los cuadros por segundo del dibujo: deja CPU al motor y a la interfaz y gasta menos batería. */
+    private fun pace(fps: Int) {
+        val gap = 1000L / fps; val now = android.os.SystemClock.uptimeMillis()
+        val wait = lastDraw + gap - now
+        if (wait > 0) Thread.sleep(wait)
+        lastDraw = android.os.SystemClock.uptimeMillis()
+    }
 
     override fun onDrawFrame(gl: GL10?) {
+        if (source != null) pace(15)
         GLES30.glViewport(0, 0, w, h)
         GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT or GLES30.GL_DEPTH_BUFFER_BIT)
         var frame: Frame? = null

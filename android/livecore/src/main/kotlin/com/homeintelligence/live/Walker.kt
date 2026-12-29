@@ -23,7 +23,10 @@ class Walker(val obstacles: List<Obstacle>, val radius: Float = 0.22f) {
         return px to pz
     }
 
-    fun collides(x: Float, z: Float): Boolean = obstacles.any { penetration(x, z, it) != null }
+    /** true si el círculo se mete más de [tolerance] metros en algún obstáculo (el contacto al deslizar no cuenta). */
+    fun collides(x: Float, z: Float, tolerance: Float = 0.01f): Boolean = obstacles.any { o ->
+        penetration(x, z, o)?.let { (a, b) -> a * a + b * b > tolerance * tolerance } ?: false
+    }
 
     private fun resolve(x: Float, z: Float): Pair<Float, Float> {
         var px = x; var pz = z
