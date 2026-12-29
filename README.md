@@ -1,4 +1,4 @@
-# Home Intelligence 0.1.0
+# Home Intelligence 0.2.0
 
 Prototipo para fotografiar una vivienda habitación por habitación con el teléfono y procesar las fotos
 con inteligencia artificial open source en una PC de la misma red Wi-Fi.
@@ -9,6 +9,12 @@ con inteligencia artificial open source en una PC de la misma red Wi-Fi.
 - **Motor** (`engine/`): Python + FastAPI. Reconoce objetos (YOLOX), segmenta (GrabCut), estima
   profundidad (Depth Anything V2 Small), reconstruye la habitación (COLMAP + Open3D), asocia objetos
   entre fotos y exporta resultados (JSON, mapas, nubes de puntos y GLB para Godot 4).
+
+La 0.2 suma un motor de reconstrucción arquitectónica: paredes sólidas con grosor, piso, techo,
+aberturas, muebles ubicados y orientados, texturas de las fotos y una escena GLB lista para Godot 4
+(colisiones, navegación, puntos de interacción). El visor del navegador (`http://<PC>:8765/viewer`)
+tiene cuatro modos: A Fotografías y nube, B Reconstrucción geométrica, C Arquitectura y objetos,
+D Escenario completo.
 
 Todo corre en tu teléfono y tu PC. No hay servicios pagos ni servidores externos.
 
@@ -71,4 +77,6 @@ En Android Studio: abrir `android/` → Build → Build APK(s). Por línea de co
 - [Licencias de herramientas y modelos](docs/LICENSES.md)
 - [Privacidad y datos guardados](docs/PRIVACY.md)
 - [Resultados de pruebas](docs/TESTS.md)
+- [Auditoría de la reconstrucción 0.1](docs/AUDITORIA_0.1.md)
+- [Evaluación 0.2 contra 0.1](docs/EVALUACION_0.2.md)
 - [Limitaciones conocidas](docs/LIMITATIONS.md)

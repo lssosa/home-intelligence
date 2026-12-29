@@ -1,4 +1,4 @@
-# Resultados de pruebas (v0.1.0, 28/12/2026)
+# Resultados de pruebas (v0.2.0, 29/12/2026)
 
 Las pruebas corren en GitHub Actions (`.github/workflows/ci.yml`) en cada cambio. Ninguna usa
 resultados simulados: los modelos se ejecutan de verdad sobre las fotos.
@@ -28,7 +28,22 @@ resultados simulados: los modelos se ejecutan de verdad sobre las fotos.
 - **Sensores reales** (rumbo e inclinación): el emulador los entrega fijos.
 - **SAM 2**: los pesos no eran descargables desde el entorno de desarrollo.
 
-## Prueba completa del motor con un living (63 fotos)
+## Motor 0.2 (29/12/2026)
+
+Mismo living, ahora con las medidas interiores reales (4,94 × 4,98 × 2,50 m). Comparación contra el
+modelo exacto en [EVALUACION_0.2.md](EVALUACION_0.2.md).
+
+| Prueba | Resultado |
+|--------|-----------|
+| `engine/tests/test_v02.py` (habitación sintética de 4 × 5 × 2,5 m con ventana, 36 vistas): marco dextrógiro, fusión, arquitectura (4 paredes, alto, ventana), sólido cerrado con hueco, navegación por la puerta, nombres y metadatos del GLB, fusión de duplicados | 7/7 |
+| Suite completa del motor en Linux | 12/12 |
+| Windows, Python 3.12 y 3.14: `install.bat` + 63 fotos | ✅ arquitectura (4 paredes, piso, techo), 15 objetos (10 ubicados), GLB para Godot; ~340 s en 2 núcleos |
+| Prueba de referencia en Linux (3 corridas) | 6 de 6 superficies, error medio 2,8-4,1 cm, escala +0,6 a +2,5 %; ventana encontrada en las 3 (más chica que la real) |
+
+En la corrida de Windows con Python 3.14 no apareció la ventana: la detección de aberturas depende de
+cuántos rayos atraviesan la pared y varía entre corridas.
+
+## Prueba completa del motor con un living (63 fotos, v0.1)
 
 Fotos: 63 cuadros del dataset sintético *Augmented ICL-NUIM livingroom1* (640×480, focal 525 px),
 que además trae profundidad de referencia para medir el error de escala. Medidas cargadas:

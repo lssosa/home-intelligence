@@ -1,7 +1,7 @@
 # Arquitectura
 
 ```
- Teléfono Android (Kotlin + Compose)                    PC Windows (Python 3.12)
+ Teléfono Android (Kotlin + Compose)                    PC Windows (Python 3.12 / 3.14)
  ┌──────────────────────────────────┐   REST / Wi-Fi   ┌─────────────────────────────────────────┐
  │ Inicio · Conexión · Vivienda     │ ───────────────▶ │ FastAPI (hie/app.py)                    │
  │ Habitación (medidas, aberturas,  │   JSON + JPEG    │   storage.py  (archivos JSON + fotos)   │
@@ -25,6 +25,20 @@
 | 7 | Reconstruction Engine | COLMAP (pycolmap) + Open3D | poses, nube dispersa real, nube densificada aproximada, piso y paredes |
 | 8 | Export Engine | trimesh + zip | JSON, mapas, PLY, GLB visual y GLB de colisión |
 
+### Módulos nuevos de la 0.2
+
+| Módulo | Implementación | Qué produce |
+|--------|----------------|-------------|
+| `frame.py` | marco de la habitación dextrógiro (Y arriba, X e Z alineados con las paredes) | `room_from_colmap`, poses de cámara en metros |
+| `fusion.py` | fotos filtradas por consistencia con sus vecinas + fusión TSDF (Open3D `VoxelBlockGrid`, vóxel 2 cm) | malla fusionada, nube de estructura (sin muebles) y nube completa; fotos descartadas |
+| `architecture.py` | picos de planos por eje (mundo de Manhattan), planta por celdas y espacio libre según los rayos de las cámaras, profundidad cruda para paredes poco vistas | piso, techo, paredes con estado `medida` o `estimada`, esquinas, aberturas (puerta / ventana / abertura), columnas |
+| `geometry.py` | manifold3d (booleanas) + Shapely | un sólido cerrado: paredes de 12 cm, losa y techo de 10 cm, huecos reales; superficie transitable |
+| `multiview.py` (`associate_v2`) | puntos COLMAP compartidos, ORB, solapamiento 3D y homografía | grupos de detecciones del mismo objeto |
+| `objects3d.py` | puntos de la máscara sin bordes de profundidad, huella orientada (minAreaRect), fusión 3D por familia de clase | posición, medidas, giro, frente, apoyo en el piso |
+| `furniture_library.py` | 17 modelos procedurales paramétricos (origen en la base, +Z = frente) | sofá, silla, mesa, escritorio, cama, armario, televisor, lámpara, planta y otros |
+| `texturing.py` | proyección de la mejor foto por celda con prueba de oclusión, compensación de exposición | texturas por superficie (con luz y "planas"), marcos de puerta |
+| `game_export.py` | GLB con jerarquía y `extras` (metadatos de Godot 4.3+) | `escena_juego.glb`, colisiones `-colonly`, navegación `-navmesh`, puntos de interacción |
+
 Cada detector, estimador de profundidad o segmentador se registra con `@register(tipo, nombre)`
 (`modules/base.py`). Cambiar de modelo es registrar una clase nueva y elegirla con una variable de
 entorno (`HIE_DETECTOR`, `HIE_SEGMENTER`), sin tocar la app ni el resto del motor.
@@ -37,11 +51,16 @@ entorno (`HIE_DETECTOR`, `HIE_SEGMENTER`), sin tocar la app ni el resto del moto
 4. Segmentar.
 5. Estimar profundidad.
 6. Reconstruir con COLMAP (al menos 3 fotos del mismo tamaño).
-7. Ubicar en 3D: la profundidad monocular de cada foto se ajusta (escala y desplazamiento en 1/z, con
-   RANSAC) a los puntos que COLMAP trianguló en esa foto; con eso cada máscara se proyecta a 3D. El piso
-   se detecta con RANSAC de planos y la orientación de las paredes con las normales de la nube.
-8. Asociar objetos entre fotos.
-9. Exportar.
+7. Marco de la habitación: la profundidad monocular de cada foto se ajusta (escala y desplazamiento en
+   1/z, con RANSAC) a los puntos que COLMAP trianguló en esa foto; se calcula "arriba", la dirección de
+   las paredes y una escala preliminar.
+8. Fusión: cada foto se compara con sus vecinas; se descartan los píxeles que no coinciden y las fotos
+   que casi no coinciden (mal ubicadas). Lo que queda se fusiona en un volumen TSDF.
+9. Objetos 3D: asociación entre fotos, puntos de cada objeto, huella orientada, fusión de duplicados.
+10. Arquitectura: piso, techo, paredes, planta, aberturas, columnas; la escala final sale de la planta
+    reconstruida contra las medidas cargadas.
+11. Texturas y muebles: modelos de la biblioteca ubicados y orientados; texturas proyectadas.
+12. Exportar: sólido de la habitación, escena para Godot, nubes, malla fusionada, JSON e imágenes.
 
 ### Niveles de certeza (no se mezclan)
 
@@ -56,16 +75,37 @@ entorno (`HIE_DETECTOR`, `HIE_SEGMENTER`), sin tocar la app ni el resto del moto
 
 ### Escala métrica
 
-COLMAP reconstruye sin escala. El motor compara las medidas que cargó el usuario con distancias entre
-planos detectados (paredes opuestas, piso y techo). Si no encuentra planos, usa la extensión de la nube
-y marca confianza baja. Sin medidas cargadas no se informan metros.
+COLMAP reconstruye sin escala. El motor compara las medidas que cargó el usuario con la planta y el
+alto reconstruidos (0.2) o, si no hay arquitectura, con distancias entre planos. Sin medidas cargadas
+supone el teléfono a 1,40 m del piso y marca la escala con confianza baja.
 
-## Modelos 3D procedurales
+### Medido o estimado
 
-`modules/export.py` arma muebles simples (mesa con patas, silla con respaldo, sillón con brazos, cama,
-cajas para el resto) con las medidas, la posición y el color estimados. La interfaz permite reemplazar
-cada plantilla por modelos procedurales más detallados (por ejemplo los generadores del Content Studio)
-sin cambiar el formato de `objects.json`.
+Cada pared, abertura y mueble lleva su estado. `medida` significa que las fotos la vieron; `estimada`
+que se completó con las medidas cargadas o con la forma de la habitación. Las estimadas se ven en
+naranja en el visor y llevan `"estado": "estimada"` en `architecture.json` y en los `extras` del GLB.
+Nunca se informa una medida estimada como medida.
+
+## Modelos 3D de muebles
+
+`modules/furniture_library.py` (0.2) arma cada mueble con sus partes (patas, asiento, respaldo, cajones,
+pantalla) a partir de clase, ancho, alto y profundidad, con materiales PBR y el color medido. Si la clase
+no tiene modelo se usa una caja marcada como genérica. Se puede sumar un modelo nuevo registrando una
+función en `LIBRARY` sin tocar el resto.
+
+## Escena para Godot 4 (`escena_juego.glb`)
+
+```
+Habitacion
+├─ Arquitectura      Suelo, Techo, Pared_NN, columna_NN (texturas de las fotos), Aberturas (vacíos)
+├─ Muebles           un nodo por mueble, con giro y metadatos (clase, confianza, medido/estimado)
+├─ Colisiones        Arquitectura-colonly (sólido), <mueble>-colonly (cajas orientadas)
+├─ Navegacion        Suelo_transitable-navmesh
+└─ Interaccion       puntos para sentarse, mirar la TV, abrir puertas, prender lámparas
+```
+
+Unidades en metros, Y arriba. Al importar, Godot 4 convierte `-colonly` en colisión y `-navmesh` en
+navegación; los `extras` se leen como metadatos desde Godot 4.3.
 
 ## API
 
@@ -101,6 +141,11 @@ segmentation_masks/<room>/  PNG 8 bits (valor i = objeto i de esa foto)
 annotated/<room>/     fotos con cajas y máscaras
 point_cloud/<room>/   sparse.ply (COLMAP), dense.ply (aprox.), preview.png
 reconstruction/<room>/room_visual.glb, room_collision.glb  (Y arriba, metros, Godot 4)
+reconstruction/<room>/escena_juego.glb      escena completa para Godot 4 (0.2)
+reconstruction/<room>/architecture.glb      sólido de la habitación sin muebles (0.2)
+reconstruction/<room>/architecture.json     paredes, aberturas, columnas, esquinas, estado medido/estimado (0.2)
+reconstruction/<room>/malla_fotogrametrica.glb  malla fusionada de las fotos (sólo visual) (0.2)
+reconstruction/<room>/texturas/             texturas por superficie (0.2)
 ```
 
 En `room_collision.glb` cada nodo termina en `-colonly`: Godot 4 lo importa como colisión sin malla.
