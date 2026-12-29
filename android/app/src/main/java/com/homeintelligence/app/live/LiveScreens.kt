@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.ThreeDRotation
 import androidx.compose.material.icons.filled.ViewInAr
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
@@ -414,7 +413,7 @@ fun ReconstructionsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onExplor
             items(list, key = { it.id }) { s ->
                 HiCard(onClick = { if (s.finished) onOpen(s.id) }, modifier = Modifier.testTag("scan_${s.name}")) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconBadge(Icons.Filled.ThreeDRotation)
+                        IconBadge(Icons.Filled.ViewInAr)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(s.name, style = MaterialTheme.typography.titleMedium)
