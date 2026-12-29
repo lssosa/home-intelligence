@@ -321,6 +321,7 @@ class Viewer {
       node.traverse(m => {
         if (!m.isMesh) return;
         m.userData.info = info;
+        m.material.side = THREE.FrontSide;   // vista de maqueta: las paredes cercanas no tapan
         m.userData.texMat = m.material;
         m.userData.plainMat = plainMat(info.kind === 'Suelo' ? 0x8a7a66 : info.kind === 'Techo' ? 0xd9d9d4 : 0xcfcfca);
         m.userData.estMat = estMat;
@@ -336,7 +337,9 @@ class Viewer {
         else if (c.name === 'Techo') take(c, this.groups.ceiling, { kind: 'Techo', estado: this.arch?.ceiling?.status, ...ex });
         else if (c.name.startsWith('Pared')) { const w = walls[c.name]; take(c, this.groups.walls, { kind: 'Pared', name: c.name, estado: w?.status, wall: w }); }
         else if (c.name.startsWith('Columna')) take(c, this.groups.walls, { kind: 'Columna', name: c.name });
-        else if (c.name === 'Exterior') take(c, this.groups.walls, { kind: 'Exterior' });
+        // la cara exterior del sólido (techo por arriba, paredes por fuera) tapa el interior: no se dibuja;
+        // sigue en el GLB y en la colisión
+        else if (c.name === 'Exterior') continue;
       }
     }
     const muebles = byName['Muebles'];

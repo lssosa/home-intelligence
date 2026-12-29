@@ -32,6 +32,7 @@ from typing import Optional
 import cv2
 import numpy as np
 
+BEYOND_M = 0.45  # los rayos que cruzan una pared y terminan al menos esto detrás marcan una abertura
 AX = {"x": 0, "z": 2}
 
 
@@ -238,6 +239,13 @@ def layout(P, N, views, floor_y, H, cands, cams_xz, obj_boxes, res=0.05, replace
         blk = inside_ev[c0:c1, a0:a1]
         return float(blk.mean()) if blk.size else 0.0
 
+    def force_cell(i, j):
+        for name, (lo_b, hi_b) in force_band.items():
+            lo_c, hi_c = (xs[i], xs[i + 1]) if name == "x" else (zs[j], zs[j + 1])
+            if lo_c >= lo_b - 1e-6 and hi_c <= hi_b + 1e-6:
+                return True
+        return False
+
     def edge_wall(axis, pos, a, b):
         """Fracción de la franja (a..b) x altura cubierta por pared observada en el plano axis=pos."""
         ax = AX[axis]; other = 2 if ax == 0 else 0
@@ -254,6 +262,18 @@ def layout(P, N, views, floor_y, H, cands, cams_xz, obj_boxes, res=0.05, replace
 
     ni, nj = len(xs) - 1, len(zs) - 1
     ev = np.array([[cell_ev(i, j) for j in range(nj)] for i in range(ni)])
+    # techo visto en cada celda: lo que se ve por una ventana (un balcón, la calle) no tiene el techo de
+    # la habitación a la misma altura; una parte de la habitación en L sí
+    cpts = P[(N[:, 1] < -0.85) & (np.abs(P[:, 1] - (floor_y + H)) < 0.08)]
+
+    def ceil_cover(i, j, r=0.1):
+        q = cpts[(cpts[:, 0] >= xs[i]) & (cpts[:, 0] < xs[i + 1]) & (cpts[:, 2] >= zs[j]) & (cpts[:, 2] < zs[j + 1])]
+        nu, nv = max(1, int((xs[i + 1] - xs[i]) / r)), max(1, int((zs[j + 1] - zs[j]) / r))
+        g = np.zeros((nu, nv), bool)
+        if len(q):
+            g[((q[:, 0] - xs[i]) / r).astype(int).clip(0, nu - 1), ((q[:, 2] - zs[j]) / r).astype(int).clip(0, nv - 1)] = True
+        return float(g.mean())
+    cc = np.array([[ceil_cover(i, j) for j in range(nj)] for i in range(ni)])
     inside = np.zeros((ni, nj), bool)
     seeds = []
     for c in cams_xz:
@@ -265,6 +285,8 @@ def layout(P, N, views, floor_y, H, cands, cams_xz, obj_boxes, res=0.05, replace
     stack = list(set(seeds))
     for s in stack:
         inside[s] = True
+    seed_c = float(np.median([cc[s] for s in stack])) if stack else 0.0
+    min_c = max(0.04, 0.3 * seed_c) if seed_c > 0.08 else 0.0   # sin techo visto, no se usa
     while stack:
         i, j = stack.pop()
         for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -275,9 +297,29 @@ def layout(P, N, views, floor_y, H, cands, cams_xz, obj_boxes, res=0.05, replace
                 wall = edge_wall("x", xs[max(i, a)], zs[j], zs[j + 1])
             else:
                 wall = edge_wall("z", zs[max(j, b)], xs[i], xs[i + 1])
-            if wall < 0.25 and ev[a, b] > 0.35:
+            if wall < 0.25 and ev[a, b] > 0.35 and (wall < 0.08 or cc[a, b] >= min_c or force_cell(a, b)):
                 inside[a, b] = True
                 stack.append((a, b))
+    # franjas de menos de 45 cm pegadas al borde y casi sin techo visto: el hueco de una ventana o lo que
+    # se ve detrás de ella, no la habitación
+    seed_set = set(seeds)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(ni):
+            for j in range(nj):
+                if not inside[i, j] or (i, j) in seed_set or force_cell(i, j):
+                    continue
+                for (da, db), thick in (((1, 0), xs[i + 1] - xs[i]), ((0, 1), zs[j + 1] - zs[j])):
+                    if thick >= 0.45:
+                        continue
+                    n1 = 0 <= i + da < ni and 0 <= j + db < nj and inside[i + da, j + db]
+                    n2 = 0 <= i - da < ni and 0 <= j - db < nj and inside[i - da, j - db]
+                    if n1 != n2 and cc[i, j] < 0.5 * seed_c:
+                        inside[i, j] = False
+                        notes.append(f"se quitó una franja de {thick:.2f} m sin techo visto (hueco de ventana o exterior)")
+                        changed = True
+                        break
     from shapely.geometry import box as sbox
     from shapely.ops import unary_union
     cells = [sbox(xs[i], zs[j], xs[i + 1], zs[j + 1]) for i in range(ni) for j in range(nj) if inside[i, j]]
@@ -286,6 +328,14 @@ def layout(P, N, views, floor_y, H, cands, cams_xz, obj_boxes, res=0.05, replace
         poly = max(poly.geoms, key=lambda g: g.area)
     from shapely.geometry import Polygon
     poly = Polygon(poly.exterior).simplify(0.001)
+    # salientes de menos de 60 cm (por ejemplo un pedazo de balcón visto por la esquina de una ventana)
+    # no son parte de la habitación: deformarían la planta y la pared que se ubica con las medidas
+    op = poly.buffer(-0.3, join_style=2).buffer(0.3, join_style=2)
+    if op.geom_type == "MultiPolygon":
+        op = max(op.geoms, key=lambda g: g.area)
+    if not op.is_empty and op.area > 0.75 * poly.area and poly.area - op.area > 0.02:
+        notes.append(f"se quitó un saliente angosto de la planta ({poly.area - op.area:.2f} m²)")
+        poly = Polygon(op.exterior).simplify(0.001)
     from shapely.geometry.polygon import orient
     poly = orient(poly, sign=1.0)
     return poly, {"x_lines": [round(v, 3) for v in xs], "z_lines": [round(v, 3) for v in zs],
@@ -503,7 +553,7 @@ def find_openings(walls, P, views, floor_y, H, poly, res=0.05) -> list[dict]:
             cov = cv2.resize(cov.astype(np.uint8), (nu, nh), interpolation=cv2.INTER_NEAREST).astype(bool)
         # una superficie apenas detrás del plano (nicho o error de profundidad) no es una abertura:
         # lo que se ve a través tiene que estar lejos (otro ambiente, el exterior)
-        far = beyond / np.maximum(g, 1) >= 0.7
+        far = beyond / np.maximum(g, 1) >= BEYOND_M
         see = (g >= 3) & ~cov & far
         see = cv2.morphologyEx(see.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
         see = cv2.morphologyEx(see, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))

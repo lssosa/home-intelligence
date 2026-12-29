@@ -45,7 +45,7 @@
 - COLMAP necesita textura y movimiento: paredes lisas, poca luz o girar en el lugar hacen que falle
   o ubique pocas fotos. En ese caso el motor lo dice y entrega igual reconocimiento y profundidad.
 - La nube densa de la 0.2 sale de la fusión TSDF: tiene muchos menos puntos flotantes (8 % contra 18 %)
-  pero cubre menos superficie que la de la 0.1 (48 % contra 87 % de la superficie estructural vista),
+  pero cubre menos superficie que la de la 0.1 (49-53 % contra 87 % de la superficie estructural vista),
   porque descarta lo que no coincide entre fotos y lo que se vio en menos de 3 fotos.
 - Una foto que COLMAP ubica mal se detecta (casi no coincide con sus vecinas) y se deja afuera de la
   reconstrucción; se avisa en las notas.
@@ -59,7 +59,10 @@
 - **Aberturas**: se detectan cuando las fotos ven a través de la pared (otro ambiente, el exterior).
   Una puerta **cerrada** al ras de la pared casi no se distingue: se busca su marco en la textura y,
   si aparece, se marca con confianza baja. En el living de prueba la puerta cerrada no se encontró y
-  la ventana de 3 hojas apareció como una ventana más chica (0,75 × 1,04 m contra 2,16 × 2,18 m).
+  la puerta-ventana al balcón apareció en 2 de 4 corridas.
+- Para no sumar a la planta lo que se ve por una ventana, una zona nueva de la habitación necesita techo
+  visto. Un sector de la habitación cuyo techo no aparece en ninguna foto puede quedar afuera; las franjas
+  de menos de 45 cm sin techo visto (huecos de ventana) se quitan.
 - **Columnas**: sólo las que van del piso al techo y no están pegadas a una pared.
 - Una pared de vidrio o un espejo pueden aparecer como abertura.
 - La escala sigue dependiendo de las medidas cargadas (o, sin medidas, de suponer el teléfono a 1,40 m
