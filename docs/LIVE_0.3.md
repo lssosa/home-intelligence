@@ -51,7 +51,8 @@ hilo de dibujo      OpenGL ES 3: imagen de la cámara + reconstrucción (pantall
 - **EXPLORE**: oculta la cámara. Joystick a la izquierda para caminar, arrastre a la derecha para mirar,
   pellizco para zoom en orbital. Modos primera persona, orbital, superior y arquitectónico.
   Colisiones con paredes (salvo por las puertas) y con los muebles, por círculo de 22 cm con deslizamiento.
-  Tocar un mueble muestra su nombre y estado.
+  Tocar un mueble muestra su nombre y estado. La primera vista arranca en un punto libre desde donde se
+  ve la habitación de frente.
 
 ## 3. Visor 3D: por qué no Godot embebido
 
@@ -117,8 +118,9 @@ Verificado en CI (GitHub Actions):
   mientras se mueve la cámara (2 de 4 a los 27 cuadros, 3 de 4 a los 53, todas a los 105).
   Guardado, relectura y recorrido de 400 pasos con colisiones sin salir de la habitación.
 - **APK en emulador Android 14**: escaneo en vivo con la pantalla real (cámara/3D, estado, cobertura,
-  avisos), finalizar con progreso, resumen, EXPLORE con joystick y los cuatro modos, cerrar la app y
-  volver a abrir la reconstrucción desde "Mis reconstrucciones". Todo sin red.
+  avisos), finalizar con progreso, resumen, EXPLORE con joystick, los cuatro modos y colisiones
+  (300 pasos sin meterse en un obstáculo), cerrar la app y volver a abrir la reconstrucción desde
+  "Mis reconstrucciones". Todo con Wi-Fi y datos apagados.
   El emulador no tiene profundidad real ni se mueve: en esa prueba los cuadros vienen de la grabación
   de referencia (pose + profundidad + color) en lugar de ARCore. El resto es el código de la app.
 

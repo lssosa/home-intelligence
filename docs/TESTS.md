@@ -15,18 +15,16 @@ Detalle de diseño y números en [LIVE_0.3.md](LIVE_0.3.md).
 | 7 | Muebles durante el movimiento | ✅ 10 objetos al final (sofá ×2, silla ×2, mesa, televisor, planta, florero, bowl; 1 falso: inodoro) | ídem |
 | 8 | Precisión de la arquitectura | ✅ 6/6 superficies, error 0,0–2,0 cm paredes, 1,2 cm piso, 1,3 cm techo | ídem |
 | 9 | Finalizar escaneo con progreso | ✅ 5 pasos reales | ambas |
-| 10 | Guardar y volver a abrir | ✅ se guarda y EXPLORE lo lee del disco; la reapertura desde "Mis reconstrucciones" tras cerrar la app quedó a medio verificar (ver abajo) | ídem |
+| 10 | Guardar y volver a abrir | ✅ se guarda, se cierra la app y se vuelve a abrir desde "Mis reconstrucciones" | `LiveScanTest` |
 | 11 | EXPLORE con joystick | ✅ primera persona, orbital, superior, arquitectónico | `LiveScanTest` |
-| 12 | Colisiones con paredes y muebles | ✅ 400 pasos sin salir de la habitación | `LiveReplayTest` |
+| 12 | Colisiones con paredes y muebles | ✅ 400 pasos sin salir de la habitación (PC) y 300 pasos sin meterse en ningún obstáculo (emulador) | ambas |
 | 13 | Sin internet ni PC | ✅ la prueba del emulador corre con Wi-Fi y datos apagados | `e2e_emulator.sh` |
 | 14 | Exportar GLB / JSON | ✅ `escena_juego.glb` 5,8 MB + JSON en formato 0.2 | ambas |
-| 15 | Compatibilidad con la 0.2 | ✅ la prueba de la 0.2 (fotos + motor en la PC) sigue pasando en el mismo emulador | `EndToEndTest` |
+| 15 | Compatibilidad con la 0.2 | ⚠️ la prueba de la 0.2 (fotos + motor en la PC) pasó en 2 de las últimas 6 corridas; en las otras la cámara virtual del emulador abre pero no entrega cuadros (el código de la 0.2 no cambió) | `EndToEndTest` |
 | 16 | Teléfono físico | ⛔ no hay un teléfono físico en el entorno de desarrollo | — |
 
-Reapertura: en la corrida del 29/12 13:49 UTC la prueba pasó escaneo, finalizar, resumen y EXPLORE, y
-falló al volver al inicio después de recrear la app (la prueba esperaba la pantalla de inicio y Android
-conserva la pantalla abierta). La prueba ya se corrigió, pero la corrida siguiente no arrancó porque se
-agotaron los minutos de GitHub Actions de la cuenta.
+La prueba en vivo pasó en todas las corridas desde la corrección de la reapertura (29/12, 14:30 a 15:30 UTC).
+El APK para teléfonos es `HomeIntelligence-0.3.0-debug.apk` (arm64-v8a, 48 MB).
 
 # Resultados de pruebas de la 0.2.0
 
