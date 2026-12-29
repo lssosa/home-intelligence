@@ -69,6 +69,25 @@ class LiveReplayTest {
         log += "guardado: " + proj.listFiles()!!.sortedBy { it.name }.joinToString { "${it.name} ${it.length() / 1024} KB" }
         // recorrer en primera persona sin atravesar paredes
         val walker = Walker(loaded.obstacles)
+        // primera vista de EXPLORE (misma elección que la app)
+        run {
+            var lx = Float.MAX_VALUE; var hx = -Float.MAX_VALUE; var lz = Float.MAX_VALUE; var hz = -Float.MAX_VALUE
+            for (p in loaded.parts) for (i in 0 until p.mesh.vertexCount) {
+                lx = minOf(lx, p.mesh.positions[i * 3]); hx = maxOf(hx, p.mesh.positions[i * 3])
+                lz = minOf(lz, p.mesh.positions[i * 3 + 2]); hz = maxOf(hz, p.mesh.positions[i * 3 + 2])
+            }
+            val (sx, sz, yaw) = ExploreStart.choose(loaded.walkable, loaded.obstacles, (lx + hx) / 2, (lz + hz) / 2)
+            val eye = V3(sx, loaded.floorY + 1.6f, sz)
+            val pitch = -0.22f
+            val tgt = V3(eye.x + kotlin.math.sin(yaw) * kotlin.math.cos(pitch), eye.y + kotlin.math.sin(pitch), eye.z - kotlin.math.cos(yaw) * kotlin.math.cos(pitch))
+            val r = Raster(450, 800)
+            r.lookAt(eye, tgt, 68f)
+            for (p in loaded.parts) if (p.kind != "techo") r.draw(p.mesh)
+            r.text(listOf("EXPLORE: primera vista", "desde (%.2f, %.2f) mirando %.0f°".format(sx, sz, Math.toDegrees(yaw.toDouble()))))
+            r.save(File(out, "explore_primera_vista.png"))
+            log += "EXPLORE arranca en (%.2f, %.2f) mirando %.0f°".format(sx, sz, Math.toDegrees(yaw.toDouble()))
+            assertTrue(!walker.collides(sx, sz), "la primera vista arranca dentro de un obstáculo")
+        }
         var px = rec.trajectory().last().position.x; var pz = rec.trajectory().last().position.z
         var maxOut = 0f
         repeat(400) { s ->

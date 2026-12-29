@@ -66,3 +66,29 @@ class Walker(val obstacles: List<Obstacle>, val radius: Float = 0.22f) {
         }
     }
 }
+
+/** Punto y dirección de la primera vista en primera persona de EXPLORE. */
+object ExploreStart {
+    /**
+     * Vista "de fotógrafo": un punto transitable con margen desde donde, mirando hacia el centro de la habitación,
+     * hay más espacio abierto por delante. Devuelve (x, z, yaw) con adelante = (sin yaw, -cos yaw).
+     */
+    fun choose(walkable: MeshData, obstacles: List<Obstacle>, cx: Float, cz: Float): Triple<Float, Float, Float> {
+        val walker = Walker(obstacles); val roomy = Walker(obstacles, 0.45f)
+        var best: Triple<Float, Float, Float>? = null; var bestScore = -1f
+        val step = max(1, walkable.vertexCount / 400)
+        var i = 0
+        while (i < walkable.vertexCount) {
+            val x = walkable.positions[i * 3]; val z = walkable.positions[i * 3 + 2]
+            i += step
+            if (roomy.collides(x, z, 0f)) continue
+            val dx = cx - x; val dz = cz - z; val l = sqrt(dx * dx + dz * dz)
+            if (l < 0.8f) continue
+            val fx = dx / l; val fz = dz / l
+            var d = 0f
+            while (d < 9f && !walker.collides(x + fx * d, z + fz * d)) d += 0.1f
+            if (d > bestScore) { bestScore = d; best = Triple(x, z, kotlin.math.atan2(fx, -fz)) }
+        }
+        return best ?: Triple(cx, cz, 0f)
+    }
+}

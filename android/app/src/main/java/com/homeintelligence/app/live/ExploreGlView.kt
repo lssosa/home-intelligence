@@ -8,6 +8,7 @@ import android.opengl.Matrix
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
+import com.homeintelligence.live.ExploreStart
 import com.homeintelligence.live.MeshData
 import com.homeintelligence.live.Obstacle
 import com.homeintelligence.live.ProjectIO
@@ -47,9 +48,10 @@ class ExploreGlView(context: Context, private val data: ProjectIO.Loaded, privat
             cam.dist = maxOf(4f, maxOf(hi.x - lo.x, hi.z - lo.z) * 1.25f)
             // primera persona: arranca en el punto transitable más cercano al centro
             cam.eye = V3(cam.target.x, data.floorY + 1.6f, cam.target.z)
-            val start = startPoint(cam.target)
-            cam.eye = V3(start.first, data.floorY + 1.6f, start.second)
-            cam.lookYaw = firstLook(start.first, start.second); cam.lookPitch = -0.2f
+            val (sx, sz, yaw) = if (data.walkable.vertexCount > 0) ExploreStart.choose(data.walkable, data.obstacles, cam.target.x, cam.target.z)
+                else Triple(cam.target.x, cam.target.z, 0f)
+            cam.eye = V3(sx, data.floorY + 1.6f, sz)
+            cam.lookYaw = yaw; cam.lookPitch = -0.22f
         }
         scene.showFused = false; scene.showCeiling = false
     }
