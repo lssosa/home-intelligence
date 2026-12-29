@@ -15,3 +15,5 @@ android/.idea/
 android/captures/
 *.iml
 .DS_Store
+android/livecore/build/
+android/app/src/main/assets/models/*.onnx

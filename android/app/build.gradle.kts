@@ -13,8 +13,8 @@ android {
         applicationId = "com.homeintelligence.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }
@@ -34,6 +34,7 @@ android {
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     }
+    androidResources { noCompress += "onnx" }
 }
 
 dependencies {
@@ -65,6 +66,11 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("io.coil-kt:coil-compose:2.7.0")
 
+    // 0.3: escaneo en vivo en el teléfono
+    implementation(project(":livecore"))
+    implementation("com.google.ar:core:1.46.0")                                  // ARCore (Google, sin costo)
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")       // MIT
+
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:rules:1.6.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
@@ -73,3 +79,19 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+
+// Modelo de detección para el teléfono: YOLOX-Tiny (Apache-2.0, release oficial de Megvii), verificado por SHA-256.
+val modelUrl = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx"
+val modelSha = "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7"
+val modelFile = layout.projectDirectory.file("src/main/assets/models/yolox_tiny.onnx").asFile
+val downloadModels by tasks.registering {
+    outputs.file(modelFile)
+    doLast {
+        fun sha(f: java.io.File) = java.security.MessageDigest.getInstance("SHA-256").digest(f.readBytes()).joinToString("") { "%02x".format(it) }
+        if (modelFile.exists() && sha(modelFile) == modelSha) return@doLast
+        modelFile.parentFile.mkdirs()
+        java.net.URI(modelUrl).toURL().openStream().use { i -> modelFile.outputStream().use { o -> i.copyTo(o) } }
+        check(sha(modelFile) == modelSha) { "SHA-256 del modelo no coincide" }
+    }
+}
+tasks.named("preBuild") { dependsOn(downloadModels) }

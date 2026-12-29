@@ -1,0 +1,65 @@
+package com.homeintelligence.live
+
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+/**
+ * Movimiento en primera persona con colisiones: un círculo de [radius] metros en planta que no atraviesa paredes
+ * ni muebles y se desliza a lo largo de ellos.
+ */
+class Walker(val obstacles: List<Obstacle>, val radius: Float = 0.22f) {
+    /** Intenta moverse de (x, z) a (x+dx, z+dz). Devuelve la posición final. */
+    fun move(x: Float, z: Float, dx: Float, dz: Float): Pair<Float, Float> {
+        val steps = max(1, (sqrt(dx * dx + dz * dz) / (radius * 0.5f)).toInt() + 1)
+        var px = x; var pz = z
+        repeat(steps) {
+            px += dx / steps; pz += dz / steps
+            repeat(3) { val (a, b) = resolve(px, pz); px = a; pz = b }
+        }
+        return px to pz
+    }
+
+    fun collides(x: Float, z: Float): Boolean = obstacles.any { penetration(x, z, it) != null }
+
+    private fun resolve(x: Float, z: Float): Pair<Float, Float> {
+        var px = x; var pz = z
+        for (o in obstacles) {
+            val p = penetration(px, pz, o) ?: continue
+            px += p.first; pz += p.second
+        }
+        return px to pz
+    }
+
+    /** Vector para salir del obstáculo, o null si no hay contacto. */
+    private fun penetration(x: Float, z: Float, o: Obstacle): Pair<Float, Float>? = when (o) {
+        is Obstacle.Segment -> {
+            val ex = o.bx - o.ax; val ez = o.bz - o.az; val l2 = ex * ex + ez * ez
+            val t = if (l2 < 1e-9f) 0f else ((x - o.ax) * ex + (z - o.az) * ez) / l2
+            val tc = min(1f, max(0f, t))
+            val qx = o.ax + ex * tc; val qz = o.az + ez * tc
+            val dx = x - qx; val dz = z - qz; val d = sqrt(dx * dx + dz * dz)
+            if (d >= radius) null else if (d < 1e-6f) (-ez / sqrt(l2) * radius) to (ex / sqrt(l2) * radius)
+            else (dx / d * (radius - d)) to (dz / d * (radius - d))
+        }
+        is Obstacle.Box -> {
+            val c = cos(o.yaw); val s = sin(o.yaw)
+            val wx = x - o.cx; val wz = z - o.cz
+            val lx = c * wx - s * wz; val lz = s * wx + c * wz
+            val qx = lx.coerceIn(-o.hw, o.hw); val qz = lz.coerceIn(-o.hd, o.hd)
+            val dx = lx - qx; val dz = lz - qz; val d = sqrt(dx * dx + dz * dz)
+            if (d >= radius) null else {
+                val (ox, oz) = if (d > 1e-6f) (dx / d * (radius - d)) to (dz / d * (radius - d)) else {
+                    // adentro de la caja: salir por el lado más cercano
+                    val px = o.hw - abs(lx); val pz = o.hd - abs(lz)
+                    if (px < pz) ((if (lx >= 0) 1f else -1f) * (px + radius)) to 0f else 0f to ((if (lz >= 0) 1f else -1f) * (pz + radius))
+                }
+                // de vuelta al mundo (inversa de la rotación de arriba)
+                (c * ox + s * oz) to (-s * ox + c * oz)
+            }
+        }
+    }
+}

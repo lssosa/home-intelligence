@@ -20,6 +20,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HomeIntelligence">
 
+        <!-- ARCore opcional: la app se instala en cualquier teléfono; el escaneo en vivo lo necesita -->
+        <meta-data android:name="com.google.ar.core" android:value="optional" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

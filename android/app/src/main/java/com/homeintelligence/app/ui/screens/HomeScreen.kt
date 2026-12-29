@@ -51,7 +51,8 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun HomeScreen(vm: AppViewModel, onOpenHouse: (String) -> Unit, onSettings: () -> Unit) {
+fun HomeScreen(vm: AppViewModel, onOpenHouse: (String) -> Unit, onSettings: () -> Unit,
+               onLiveNew: () -> Unit = {}, onLiveList: () -> Unit = {}, onLiveContinue: (String) -> Unit = {}) {
     val houses by vm.houses.collectAsState()
     val conn by vm.connection.collectAsState()
     var newHouse by remember { mutableStateOf(false) }
@@ -73,9 +74,11 @@ fun HomeScreen(vm: AppViewModel, onOpenHouse: (String) -> Unit, onSettings: () -
                 }
             }
         }
+        item { com.homeintelligence.app.live.LiveHomeCard(onLiveNew, onLiveList, onLiveContinue) }
+        item { SectionTitle("Fotos + procesamiento en la PC (0.2)") }
         item { ConnectionCard(conn, onSettings) }
         item {
-            PrimaryButton("Crear nueva vivienda", { newHouse = true }, Modifier.fillMaxWidth().testTag("new_house"), icon = Icons.Filled.Add)
+            com.homeintelligence.app.ui.components.SecondaryButton("Crear nueva vivienda", { newHouse = true }, Modifier.fillMaxWidth().testTag("new_house"), icon = Icons.Filled.Add)
         }
         item { SectionTitle("Continuar proyecto") }
         if (houses.isEmpty()) item {

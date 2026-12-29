@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "HomeIntelligence"
 include(":app")
+include(":livecore")

@@ -14,8 +14,13 @@ adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w -r -e serverUrl 10.0.2.2:8765 -e photos 8 \
   -e class $APP.EndToEndTest $APP.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-instrument.txt
+# 0.3: escaneo en vivo, EXPLORE y reapertura, sin red (sin PC ni internet)
+adb shell svc wifi disable || true
+adb shell svc data disable || true
+adb shell am instrument -w -r -e class $APP.LiveScanTest $APP.test/androidx.test.runner.AndroidJUnitRunner | tee live-instrument.txt
+adb shell svc wifi enable || true
 mkdir -p screens
 adb pull /sdcard/Android/data/$APP/files/screens/. screens/ || true
 adb shell ls -R /sdcard/Download || true
-adb logcat -d -t 3000 > logcat.txt || true
-grep -q "OK (1 test)" e2e-instrument.txt
+adb logcat -d -t 6000 > logcat.txt || true
+grep -q "OK (1 test)" e2e-instrument.txt && grep -q "OK (1 test)" live-instrument.txt

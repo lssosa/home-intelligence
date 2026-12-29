@@ -100,6 +100,46 @@ jobs:
           cd /tmp/vout && git init -q -b ci-viewer && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add -A && git commit -qm "Visor ${{ github.run_number }}" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-viewer
 
+  live-engine:
+    name: Motor en vivo (Kotlin) contra el modelo exacto del living
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Datos de referencia (pose, profundidad con ruido y fotos)
+        run: |
+          python -m pip install -q numpy pillow
+          python .github/scripts/prepare_live_data.py live_data
+      - name: Modelos (YOLOX-Tiny, Apache-2.0)
+        run: |
+          mkdir -p models
+          curl -sSLf -o models/yolox_tiny.onnx https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx
+          echo "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7  models/yolox_tiny.onnx" | sha256sum -c
+      - name: Pruebas del motor en vivo (fusión, arquitectura, muebles, guardado, recorrido)
+        working-directory: android
+        env:
+          HI_MODELS: ${{ github.workspace }}/models
+        run: ./gradlew --no-daemon :livecore:test -Dhi.dataset=${{ github.workspace }}/live_data -Dhi.out=${{ github.workspace }}/live_out
+      - name: Publicar resultados en la rama ci-live
+        if: always()
+        run: |
+          mkdir -p /tmp/lout && cp -r live_out/. /tmp/lout/ 2>/dev/null || true
+          rm -rf /tmp/lout/proyecto/escena_juego.glb
+          cp -r android/livecore/build/test-results /tmp/lout/test-results 2>/dev/null || true
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} $(date -u)" > /tmp/lout/RUN.txt
+          cd /tmp/lout && git init -q -b ci-live && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Motor en vivo ${{ github.run_number }}" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-live
+
   android:
     name: APK + prueba de punta a punta en emulador
     runs-on: ubuntu-latest
@@ -120,6 +160,14 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Grabación de prueba para el escaneo en vivo (pose + profundidad + color)
+        run: |
+          python -m pip install -q numpy pillow
+          python .github/scripts/prepare_live_data.py /tmp/live_data --assets android/app/src/androidTest/assets/replay
+          rm -rf /tmp/live_data
       - name: Compilar APK debug y APK de prueba
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
@@ -167,6 +215,7 @@ jobs:
           path: |
             screens/
             e2e-instrument.txt
+            live-instrument.txt
             logcat.txt
             engine.log
             engine/data/projects/*/rooms/*/results/results.json
@@ -176,7 +225,8 @@ jobs:
         run: |
           set -x
           mkdir -p /tmp/out/screens
-          cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/HomeIntelligence-0.1.0-debug.apk || true
+          cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/HomeIntelligence-0.3.0-debug.apk || true
+          cp live-instrument.txt /tmp/out/ 2>/dev/null || true
           cp -r screens/. /tmp/out/screens/ 2>/dev/null || true
           cp e2e-instrument.txt engine.log /tmp/out/ 2>/dev/null || true
           tail -c 2000000 logcat.txt > /tmp/out/logcat.txt 2>/dev/null || true
