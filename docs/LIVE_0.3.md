@@ -6,6 +6,30 @@ app permite recorrer la habitación reconstruida (EXPLORE). No hace falta la PC 
 
 El modo de la 0.2 (fotos + motor en la PC) sigue igual y sigue disponible en la pantalla de inicio.
 
+## 0.3.1: cambios después de la primera prueba en un teléfono real
+
+Lucas la probó en su Samsung A55 y reportó muebles duplicados y mal ubicados, una habitación mal armada, un
+aviso naranja que titilaba y "falta ver el techo" aunque el techo se veía. Cambios:
+
+- **Muebles**: dentro de cada caja del detector se toma la capa de profundidad más cercana con masa suficiente
+  (antes la mediana, que en una silla o una mesa caía en la pared de atrás) y se descartan los puntos sobre el
+  piso, el techo o una pared medida. Cada mueble guarda la historia de sus centros (posición = mediana) y un mapa
+  de vóxeles con cuántas veces se vio cada uno: las medidas salen de lo visto más de una vez. Dos objetos en el
+  mismo volumen se resuelven a favor del de más evidencia (salvo sillas bajo una mesa y objetos sobre muebles).
+  Un objeto cortado por el borde de la imagen pesa menos. Los cambios chicos no mueven el mueble en pantalla.
+- **Habitación**: el giro de las paredes sale de la moda de las normales (antes el promedio, que con el ruido
+  del teléfono no daba resultado y la habitación no se armaba) y se suaviza entre actualizaciones. La fusión
+  usa una franja y un peso que dependen de la distancia (la profundidad del teléfono empeora lejos). Los planos
+  que detecta ARCore (paredes, piso, techo) entran como muestras de superficie.
+- **Techo**: detección más tolerante; un techo medido ya no se pierde en la actualización siguiente.
+- **Avisos**: un corte de seguimiento de menos de 0,9 s no se muestra y un aviso queda al menos 3 s; los consejos
+  cambian sólo si se repiten dos actualizaciones seguidas y ocupan un lugar fijo.
+- **Prueba nueva** (`PhoneLikeTest`): el mismo living con error de escala por cuadro, ruido que crece con la
+  distancia, huecos, pose con temblor y deriva, y cajas del detector que tiemblan. Resultado: paredes a 0,4–1,5 cm,
+  0 muebles duplicados, 0 fuera de la habitación, techo visto desde el cuadro 12 y nunca perdido. Con el doble de
+  ruido las paredes quedan a 3–7 cm y sigue sin duplicados. Antes de estos cambios, con el mismo ruido, la
+  habitación no llegaba a armarse.
+
 ## 1. Auditoría de la 0.2 y qué se reutilizó
 
 | Pieza de la 0.2 | Qué pasó en la 0.3 |
