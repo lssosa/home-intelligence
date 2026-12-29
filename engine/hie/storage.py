@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import threading
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,15 +34,31 @@ def new_id(prefix: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex[:12]}"
 
 
+def _retry(fn, attempts: int = 40, wait: float = 0.025):
+    """En Windows un archivo abierto por otro hilo (o por el antivirus) no se puede reemplazar ni leer
+    en ese instante y da PermissionError. Se reintenta unos instantes antes de fallar."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except PermissionError:
+            if i == attempts - 1:
+                raise
+            time.sleep(wait)
+
+
 def _write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, path)
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+    with _lock:
+        # nombre temporal único: dos escritores nunca comparten el mismo .tmp
+        tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        _retry(lambda: os.replace(tmp, path))
 
 
 def _read_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    with _lock:
+        return json.loads(_retry(lambda: path.read_text(encoding="utf-8")))
 
 
 def projects_dir() -> Path:

@@ -54,3 +54,39 @@ def test_validation_errors():
     assert bad.status_code == 415
     assert c.post(f"/rooms/{room['id']}/process").status_code == 409
     assert c.get("/rooms/../../etc/files/passwd").status_code == 404
+
+
+def test_concurrent_job_reads_and_writes():
+    """Reproduce el error de Windows: el teléfono lee el progreso mientras el motor lo guarda."""
+    import threading
+    from hie import storage
+    from hie.schemas import Job, JobStage
+
+    job = Job(id=storage.new_id("job"), room_id="room_x", created_at=storage.now_iso(),
+              stages=[JobStage(key="a", title="A")])
+    storage.save_job(job)
+    errors = []
+
+    def writer():
+        try:
+            for i in range(300):
+                job.progress = i / 300
+                storage.save_job(job)
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    def reader():
+        try:
+            for _ in range(300):
+                storage.get_job(job.id)
+                r = c.get(f"/jobs/{job.id}")
+                assert r.status_code == 200
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    ts = [threading.Thread(target=writer)] + [threading.Thread(target=reader) for _ in range(3)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert not errors, errors
