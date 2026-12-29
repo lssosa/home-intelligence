@@ -70,6 +70,7 @@ class LiveScanController(private val context: Context, val scanDir: File, val na
         ui.value = u.copy(tracking = text, trackingOk = ok, depthSource = depthSource, warnings = warnings)
     }
     private var lastUi = 0L
+    private var candidatePending: List<String> = emptyList(); private var shownPending: List<String> = emptyList()
 
     /** Se llama con cada cuadro disponible. Devuelve false si se descartó (el motor estaba ocupado). */
     fun offer(input: FrameInput): Boolean {
@@ -104,7 +105,10 @@ class LiveScanController(private val context: Context, val scanDir: File, val na
                 Furniture.build(o.cls, o.width, o.height, o.depth, o.color).transformed(o.yaw, o.position.x, o.position.y, o.position.z))
             previewParts = parts
             val st = rec.stats()
-            ui.value = ui.value.copy(stats = st, objects = rec.objects.map { "${it.label} · ${"%.1f".format(it.width)} m" })
+            // los consejos cambian sólo si el nuevo se mantiene dos actualizaciones seguidas (no titilan)
+            if (st.pending == candidatePending) shownPending = st.pending
+            candidatePending = st.pending
+            ui.value = ui.value.copy(stats = st.copy(pending = shownPending), objects = rec.objects.map { "${it.label} · ${"%.1f".format(it.width)} m" })
         } catch (e: Throwable) { Log.e("HiLive", "arquitectura", e) }
         finally { archBusy.set(false) }
     }

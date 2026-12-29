@@ -26,7 +26,7 @@ class Tsdf(val voxel: Float = 0.04f, val trunc: Float = voxel * 3f, val maxWeigh
     fun blockCount() = synchronized(this) { blocks.size }
 
     /** Integra un cuadro. step = cada cuántos píxeles se toma uno para ubicar bloques. */
-    fun integrate(f: DepthFrame, step: Int = 2, minConfidence: Int = 0, maxDepth: Float = 5f) {
+    fun integrate(f: DepthFrame, step: Int = 2, minConfidence: Int = 0, maxDepth: Float = 4.5f) {
         val camFromWorld = f.pose.inverse().m
         val keys = HashSet<Long>()
         val o = f.pose.position
@@ -41,8 +41,9 @@ class Tsdf(val voxel: Float = 0.04f, val trunc: Float = voxel * 3f, val maxWeigh
                     val c = f.camPoint(u + 0.5f, v + 0.5f, z)
                     val p = f.pose.transform(c.x, c.y, c.z)
                     val d = (p - o).norm()
-                    var t = -trunc
-                    while (t <= trunc + 1e-6f) {
+                    val tr = truncAt(z)
+                    var t = -tr
+                    while (t <= tr + 1e-6f) {
                         keys.add(key(floorDiv(p.x + d.x * t, bs), floorDiv(p.y + d.y * t, bs), floorDiv(p.z + d.z * t, bs)))
                         t += bs * 0.5f
                     }
@@ -81,14 +82,16 @@ class Tsdf(val voxel: Float = 0.04f, val trunc: Float = voxel * 3f, val maxWeigh
             if (d <= 0.1f || d > maxDepth) continue
             if (f.confidence != null && (f.confidence[di].toInt() and 0xff) < minConf) continue
             val sdf = d - z
-            if (sdf < -trunc) continue
-            val tsdf = min(1f, sdf / trunc)
+            // la profundidad del teléfono empeora con la distancia: franja más ancha y menos peso para lo lejano
+            val tr = truncAt(d)
+            if (sdf < -tr) continue
+            val tsdf = min(1f, sdf / tr)
             val i = (iz * N + iy) * N + ix
             val w0 = b.w[i]
-            val wn = 1f
+            val wn = 1f / (1f + (d / 2f) * (d / 2f))
             b.sdf[i] = (b.sdf[i] * w0 + tsdf * wn) / (w0 + wn)
             b.w[i] = min(maxWeight, w0 + wn)
-            if (col != null && abs(sdf) < trunc) {
+            if (col != null && abs(sdf) < tr) {
                 val cu = (col.fx * cx / z + col.cx).toInt()
                 val cv = (-col.fy * cy / z + col.cy).toInt()
                 if (cu in 0 until col.width && cv in 0 until col.height) {
@@ -106,6 +109,9 @@ class Tsdf(val voxel: Float = 0.04f, val trunc: Float = voxel * 3f, val maxWeigh
         if (changed) b.version++
         return changed
     }
+
+    /** Media franja de truncado para una medida a [z] metros (crece con el error del sensor). */
+    private fun truncAt(z: Float) = max(trunc, 0.035f * z)
 
     /** Bloques que cambiaron desde la última llamada (para volver a mallar sólo esos). */
     fun takeDirty(): Set<Long> = synchronized(this) {
@@ -166,7 +172,7 @@ class MeshData(
  * grietas entre bloques.
  */
 object SurfaceNets {
-    fun meshBlock(t: Tsdf, k: Long, minWeight: Float = 2f): MeshData {
+    fun meshBlock(t: Tsdf, k: Long, minWeight: Float = 1.2f): MeshData {
         val N = Tsdf.N
         val bx = Tsdf.kx(k) * N; val by = Tsdf.ky(k) * N; val bz = Tsdf.kz(k) * N
         val R = N + 1 // celdas -1..N-1 en cada eje

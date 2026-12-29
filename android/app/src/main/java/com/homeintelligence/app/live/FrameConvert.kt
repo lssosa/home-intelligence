@@ -103,6 +103,37 @@ object FrameConvert {
         return Triple(out, w, h)
     }
 
+    /**
+     * Planos que ARCore sigue (paredes, piso, techo, mesas) como muestras de superficie cada [cell] metros, con su
+     * normal. Son medidas del propio ARCore y ayudan donde la profundidad es pobre (paredes lisas, techos blancos).
+     */
+    fun planeSamples(planes: Collection<Plane>, cell: Float = 0.06f, maxPoints: Int = 40_000): com.homeintelligence.live.Samples {
+        val p = ArrayList<Float>(); val n = ArrayList<Float>()
+        for (pl in planes) {
+            if (pl.trackingState != TrackingState.TRACKING || pl.subsumedBy != null) continue
+            if (pl.extentX * pl.extentZ < 0.15f) continue
+            val pm = FloatArray(16); pl.centerPose.toMatrix(pm, 0)
+            val poly = pl.polygon.let { b -> b.rewind(); FloatArray(b.remaining()).also { b.get(it) } }
+            if (poly.size < 6) continue
+            var x0 = Float.MAX_VALUE; var x1 = -Float.MAX_VALUE; var z0 = Float.MAX_VALUE; var z1 = -Float.MAX_VALUE
+            for (i in 0 until poly.size / 2) { x0 = minOf(x0, poly[i * 2]); x1 = maxOf(x1, poly[i * 2]); z0 = minOf(z0, poly[i * 2 + 1]); z1 = maxOf(z1, poly[i * 2 + 1]) }
+            var lx = x0
+            while (lx <= x1) {
+                var lz = z0
+                while (lz <= z1) {
+                    if (inside(poly, lx, lz)) {
+                        p += pm[0] * lx + pm[8] * lz + pm[12]; p += pm[1] * lx + pm[9] * lz + pm[13]; p += pm[2] * lx + pm[10] * lz + pm[14]
+                        n += pm[4]; n += pm[5]; n += pm[6]
+                    }
+                    lz += cell
+                }
+                lx += cell
+            }
+            if (p.size / 3 > maxPoints) break
+        }
+        return com.homeintelligence.live.Samples(p.toFloatArray(), n.toFloatArray())
+    }
+
     private fun inside(poly: FloatArray, x: Float, z: Float): Boolean {
         var c = false; val n = poly.size / 2
         var jj = n - 1

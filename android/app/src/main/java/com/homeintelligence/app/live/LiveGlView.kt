@@ -3,6 +3,7 @@ package com.homeintelligence.app.live
 import android.annotation.SuppressLint
 import android.content.Context
 import android.opengl.GLES30
+import android.os.SystemClock
 import android.opengl.GLSurfaceView
 import android.util.Log
 import android.view.MotionEvent
@@ -76,6 +77,7 @@ class LiveGlView(context: Context, private val controller: LiveScanController, p
 
     private fun insetRect(): IntArray { val iw = (w * 0.42f).toInt(); val ih = (h * 0.30f).toInt(); return intArrayOf(w - iw - 24, (h * 0.17f).toInt(), iw, ih) }  // encima de los botones de vista y de Finalizar
 
+    private var badSince = 0L; private var badUntil = 0L; private var lastPlanes = 0L
     private var lastDraw = 0L
     /** Limita los cuadros por segundo del dibujo: deja CPU al motor y a la interfaz y gasta menos batería. */
     private fun pace(fps: Int) {
@@ -95,13 +97,19 @@ class LiveGlView(context: Context, private val controller: LiveScanController, p
             try {
                 frame = session.update()
                 val c = frame.camera
+                val src = if (depthSupported) "Depth API de ARCore" else "planos de ARCore"
+                val now = SystemClock.uptimeMillis()
                 if (c.trackingState == TrackingState.TRACKING) {
                     phone = SceneRenderer.phoneFrustum(FloatArray(16).also { c.pose.toMatrix(it, 0) })
-                    controller.setTracking("Siguiendo la cámara", true, if (depthSupported) "Depth API de ARCore" else "planos de ARCore")
+                    badSince = 0L
+                    // un aviso que ya apareció queda unos segundos, para que se pueda leer y no titile
+                    if (now >= badUntil) controller.setTracking("Siguiendo la cámara", true, src)
                     maybeOffer(frame)
+                    if (now - lastPlanes > 1000) { lastPlanes = now; controller.rec.planeSamples = FrameConvert.planeSamples(session.getAllTrackables(Plane::class.java)) }
                 } else {
-                    controller.setTracking(failure(c.trackingFailureReason, c.trackingState), false,
-                        if (depthSupported) "Depth API de ARCore" else "planos de ARCore")
+                    if (badSince == 0L) badSince = now
+                    // cortes de menos de un segundo no se muestran
+                    if (now - badSince > 900) { controller.setTracking(failure(c.trackingFailureReason, c.trackingState), false, src); badUntil = now + 3000 }
                 }
             } catch (e: Throwable) { Log.e("HiLive", "update", e) }
         } else latestReplay?.let { phone = SceneRenderer.phoneFrustum(it.frame.pose.m); controller.setTracking("Siguiendo la cámara (${source?.label})", true, source?.label ?: "") }

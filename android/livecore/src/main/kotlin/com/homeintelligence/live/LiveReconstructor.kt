@@ -59,19 +59,34 @@ class LiveReconstructor(val declared: DeclaredDims? = null, voxel: Float = 0.04f
             if (!seen.add(Tsdf.key((x / cell).toInt(), (y / cell).toInt(), (z / cell).toInt()))) continue
             p += x; p += y; p += z; n += m.normals[i * 3]; n += m.normals[i * 3 + 1]; n += m.normals[i * 3 + 2]
         }
+        // superficies planas que ARCore ya reconoció: llenan paredes lisas donde la profundidad es pobre
+        planeSamples?.let { ps ->
+            for (i in 0 until ps.size) {
+                val x = ps.p[i * 3]; val y = ps.p[i * 3 + 1]; val z = ps.p[i * 3 + 2]
+                if (!seen.add(Tsdf.key((x / cell).toInt(), (y / cell).toInt(), (z / cell).toInt()))) continue
+                p += x; p += y; p += z; n += ps.n[i * 3]; n += ps.n[i * 3 + 1]; n += ps.n[i * 3 + 2]
+            }
+        }
         return Samples(p.toFloatArray(), n.toFloatArray())
     }
 
     fun updateArchitecture(finalPass: Boolean = false): ArchModel? {
         val s = samples()
         val cams = trajectory().map { it.position }
-        val a = Architecture.build(s, cams, rays.snapshot(), declared, arch?.yaw, finalPass)
+        var a = Architecture.build(s, cams, rays.snapshot(), declared, arch?.yaw, finalPass)
+        // un techo ya medido no se "pierde" porque en esta pasada no alcanzaron las muestras
+        val prev = arch
+        if (a != null && prev?.ceilingStatus == Status.MEASURED && a.ceilingStatus != Status.MEASURED && prev.ceilingY != null)
+            a = a.copy(ceilingY = prev.ceilingY - prev.floorY + a.floorY, ceilingStatus = Status.MEASURED)
         if (a != null) { arch = a; archVersion++ }
         return a
     }
 
+    /** Planos que detectó ARCore (paredes, piso, techo, mesas) como muestras extra de superficie. */
+    @Volatile var planeSamples: Samples? = null
+
     fun addDetections(f: DepthFrame, dets: List<Detection2D>) {
-        tracker.add(f, dets, arch?.floorY)
+        tracker.add(f, dets, arch)
     }
 
     fun updateObjects(minObs: Int = 2): List<PlacedObject> {
@@ -108,7 +123,7 @@ class LiveReconstructor(val declared: DeclaredDims? = null, voxel: Float = 0.04f
         var floorCov = 0f
         if (a == null) pending += "Apuntá a una pared y al piso para empezar"
         else {
-            if (a.ceilingY == null) pending += "Falta ver el techo"
+            if (a.ceilingStatus != Status.MEASURED) pending += "Apuntá al techo un momento para medirlo"
             val est = a.walls.filter { it.status == Status.ESTIMATED }
             if (est.isNotEmpty()) pending += "Faltan ${est.size} pared(es) por ver"
             floorCov = floorCoverage(a)

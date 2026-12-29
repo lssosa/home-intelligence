@@ -83,16 +83,36 @@ class RayStore(private val capacity: Int = 80_000) {
 object Architecture {
     const val BEYOND_M = 0.45f
 
+    /**
+     * Dirección de las paredes (mundo de Manhattan): moda del ángulo de las normales horizontales módulo 90°.
+     * La moda aguanta el ruido de la profundidad del teléfono mucho mejor que el promedio.
+     */
     fun estimateYaw(s: Samples): Float? {
-        var sx = 0.0; var sy = 0.0; var n = 0
+        val nb = 90
+        val h = FloatArray(nb); var n = 0
+        val ang = ArrayList<Float>(); val wts = ArrayList<Float>()
         for (i in 0 until s.size) {
             val nx = s.n[i * 3]; val ny = s.n[i * 3 + 1]; val nz = s.n[i * 3 + 2]
-            if (abs(ny) > 0.3f) continue
-            val a = 4.0 * atan2(nz.toDouble(), nx.toDouble())
-            val w = (nx * nx + nz * nz).toDouble()
-            sx += cos(a) * w; sy += sin(a) * w; n++
+            if (abs(ny) > 0.35f) continue
+            val w = nx * nx + nz * nz
+            var a = atan2(nz, nx) % (PI.toFloat() / 2); if (a < 0) a += PI.toFloat() / 2
+            val bi = ((a / (PI.toFloat() / 2)) * nb).toInt().coerceIn(0, nb - 1)
+            h[bi] += w; n++; ang += a; wts += w
         }
-        if (n < 200 || sqrt(sx * sx + sy * sy) < 0.2 * n) return null
+        if (n < 150) return null
+        val sm = FloatArray(nb) { i -> var t = 0f; for (d in -3..3) t += h[((i + d) % nb + nb) % nb]; t }
+        val mean = sm.average().toFloat()
+        val bi = sm.indices.maxBy { sm[it] }
+        if (sm[bi] < 1.6f * mean) return null
+        // refinado: media circular (4θ) de las normales cerca de la moda
+        val mode = (bi + 0.5f) / nb * (PI.toFloat() / 2)
+        var sx = 0.0; var sy = 0.0
+        for (k in ang.indices) {
+            var d = ang[k] - mode
+            if (d > PI / 4) d -= (PI / 2).toFloat(); if (d < -PI / 4) d += (PI / 2).toFloat()
+            if (abs(d) > 6f * PI.toFloat() / 180f) continue
+            val a4 = 4.0 * ang[k]; sx += cos(a4) * wts[k]; sy += sin(a4) * wts[k]
+        }
         return (atan2(sy, sx) / 4.0).toFloat()
     }
 
@@ -120,7 +140,18 @@ object Architecture {
         prevYaw: Float? = null, finalPass: Boolean = false,
     ): ArchModel? {
         if (world.size < 300 || cams.isEmpty()) return null
-        val yaw = estimateYaw(world) ?: prevYaw ?: return null
+        val est = estimateYaw(world)
+        // giro estable: cambios chicos se suavizan, así las paredes no "bailan" entre una actualización y otra
+        val yaw = when {
+            est == null -> prevYaw ?: return null
+            prevYaw == null -> est
+            else -> {
+                var d = est - prevYaw
+                val q = (PI / 2).toFloat()
+                while (d > q / 2) d -= q; while (d < -q / 2) d += q
+                if (abs(d) < 5f * PI.toFloat() / 180f) prevYaw + 0.3f * d else est
+            }
+        }
         val fr = YawFrame(yaw)
         // a marco de la habitación
         val n = world.size
@@ -137,7 +168,7 @@ object Architecture {
         val lo = ys.minOrNull()!! - 0.2f; val hi = ys.maxOrNull()!! + 0.2f
         val cminY = camR.minOf { it.y }; val cmaxY = camR.maxOf { it.y }
         val upY = (0 until n).filter { N[it * 3 + 1] > 0.9f }.map { P[it * 3 + 1] }.toFloatArray()
-        val dnY = (0 until n).filter { N[it * 3 + 1] < -0.9f }.map { P[it * 3 + 1] }.toFloatArray()
+        val dnY = (0 until n).filter { N[it * 3 + 1] < -0.8f }.map { P[it * 3 + 1] }.toFloatArray()
         val fpk = peaks(upY, lo, hi, 0.02f, max(40f, 0.02f * upY.size)).filter { it.first < cminY - 0.3f }
         var floorY: Float; val floorStatus: Status
         if (fpk.isNotEmpty()) {
@@ -146,7 +177,7 @@ object Architecture {
             if (lower.isNotEmpty()) best = lower.minBy { it.first }
             floorY = best.first; floorStatus = Status.MEASURED
         } else return null  // sin piso todavía no se arma la habitación
-        val cpk = peaks(dnY, lo, hi, 0.02f, max(40f, 0.02f * max(1, dnY.size))).filter { it.first > cmaxY + 0.1f }
+        val cpk = peaks(dnY, lo, hi, 0.02f, max(20f, 0.01f * max(1, dnY.size))).filter { it.first > cmaxY + 0.1f && it.first > floorY + 1.9f }
         var ceilY: Float? = null; var ceilStatus: Status? = null
         if (cpk.isNotEmpty()) { ceilY = cpk.maxBy { it.second }.first; ceilStatus = Status.MEASURED }
         else if (finalPass && declared?.height != null) {

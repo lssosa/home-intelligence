@@ -19,56 +19,93 @@ data class PlacedObject(
 )
 
 /**
- * Asocia detecciones de distintos cuadros con el mismo objeto físico (por familia de clase y superposición de
- * su huella en planta), junta sus puntos 3D y estima medidas, giro y apoyo. Los identificadores no cambian
- * cuando llegan observaciones nuevas: sólo se corrigen posición y medidas.
+ * Asocia detecciones de distintos cuadros con el mismo objeto físico y estima medidas, giro y apoyo.
+ *
+ * Para cada detección se toman sólo los puntos del objeto: dentro de la caja se busca la capa de profundidad más
+ * cercana con suficiente masa (así una silla no se confunde con la pared que se ve a través de ella) y se descartan
+ * los puntos que están sobre el piso, el techo o una pared ya medida. Cada objeto guarda la historia de sus centros
+ * y un mapa de vóxeles con cuántas veces se vio cada uno: la posición es la mediana de los centros y las medidas
+ * salen de los vóxeles vistos más de una vez, así el ruido de un cuadro no agranda ni mueve el mueble.
+ * Los identificadores no cambian cuando llegan observaciones nuevas.
  */
 class ObjectTracker {
+    class Vox(val x: Float, val y: Float, val z: Float, val r: Float, val g: Float, val b: Float) { var hits = 1 }
+
     class Track(val id: String) {
         val votes = HashMap<String, Float>()
-        val pts = HashMap<Long, FloatArray>()   // vóxel de 4 cm -> punto + color
+        val vox = HashMap<Long, Vox>()
+        val centers = ArrayList<FloatArray>()     // (x, z, peso)
+        val frames = HashSet<Int>()
         var observations = 0
         var lastFrame = 0
+        var full = 0                              // observaciones con el objeto entero en cuadro
         fun cls() = votes.maxByOrNull { it.value }!!.key
+        fun fam() = FAMILY[cls()] ?: cls()
+        fun score() = votes.values.sum() / max(1, observations)
+        fun evidence() = votes.values.sum()
+        fun center(): Pair<Float, Float> = wmedian(centers, 0) to wmedian(centers, 1)
+        /** Semitamaño en planta (x, z) de los vóxeles confiables. */
+        fun half(): Pair<Float, Float> {
+            val pts = reliable()
+            if (pts.size < 4) return 0.2f to 0.2f
+            val xs = pts.map { it.x }.sorted(); val zs = pts.map { it.z }.sorted()
+            fun q(v: List<Float>, f: Double) = v[(v.size * f).toInt().coerceIn(0, v.size - 1)]
+            return max(0.1f, (q(xs, 0.95) - q(xs, 0.05)) / 2) to max(0.1f, (q(zs, 0.95) - q(zs, 0.05)) / 2)
+        }
+        fun reliable(): List<Vox> {
+            val need = if (frames.size >= 3) 2 else 1
+            val (cx, cz) = center()
+            val lim = (SIZE[cls()]?.let { max(it[1], it[5]) } ?: 1.5f) * 0.75f + 0.2f
+            return vox.values.filter { it.hits >= need && abs(it.x - cx) < lim && abs(it.z - cz) < lim }
+        }
     }
 
     private val tracks = ArrayList<Track>()
     private var next = 1
     private var frameNo = 0
+    private val last = HashMap<String, PlacedObject>()
 
     fun trackCount() = synchronized(this) { tracks.size }
 
     /** Agrega las detecciones de un cuadro. Las cajas vienen en coordenadas de [f].color (o de la profundidad). */
-    fun add(f: DepthFrame, dets: List<Detection2D>, floorY: Float?) = synchronized(this) {
+    fun add(f: DepthFrame, dets: List<Detection2D>, arch: ArchModel?) = synchronized(this) {
         frameNo++
-        for (d in dets) {
-            val pts = pointsOf(f, d, floorY) ?: continue
+        // de mayor a menor confianza: la mejor detección elige primero su objeto
+        for (d in dets.sortedByDescending { it.score }) {
+            val o = observe(f, d, arch) ?: continue
             val fam = FAMILY[d.cls] ?: d.cls
-            val box = bounds(pts)
-            var best: Track? = null; var bestScore = 0f
+            var best: Track? = null; var bestD = Float.MAX_VALUE
             for (t in tracks) {
-                val tf = FAMILY[t.cls()] ?: t.cls()
-                if (tf != fam && !(setOf(tf, fam) == setOf("asiento", "cama_asiento"))) continue
-                val tb = bounds(t.pts.values.toList())
-                val s = overlap(box, tb)
-                if (s > bestScore) { bestScore = s; best = t }
+                if (!compatible(t.fam(), fam)) continue
+                val (tx, tz) = t.center(); val (hx, hz) = t.half()
+                val dist = sqrt((tx - o.cx) * (tx - o.cx) + (tz - o.cz) * (tz - o.cz))
+                val inside = abs(o.cx - tx) < hx + 0.15f && abs(o.cz - tz) < hz + 0.15f
+                val gate = max(0.5f, 0.6f * max(sqrt(hx * hx + hz * hz), o.halfDiag))
+                if ((dist < gate || inside) && dist < bestD) { bestD = dist; best = t }
             }
-            if (best == null || bestScore < 0.3f) {
-                // objetos finos (un televisor) casi no se superponen: se usa también la cercanía del centro
-                best = tracks.filter { val tf = FAMILY[it.cls()] ?: it.cls(); tf == fam }.firstOrNull { closeCenters(box, bounds(it.pts.values.toList())) }
-                if (best != null) bestScore = 1f
-            }
-            val t = if (best != null && bestScore >= 0.3f) best else Track("obj_%03d".format(next++)).also { tracks += it }
+            val t = best ?: Track("obj_%03d".format(next++)).also { tracks += it }
             t.votes[d.cls] = (t.votes[d.cls] ?: 0f) + d.score
-            t.observations++; t.lastFrame = frameNo
-            for (p in pts) {
+            t.observations++; t.lastFrame = frameNo; t.frames += frameNo
+            if (!o.partial) t.full++
+            // un objeto cortado por el borde de la imagen corre su centro: pesa menos
+            t.centers += floatArrayOf(o.cx, o.cz, d.score * (if (o.partial) 0.3f else 1f))
+            if (t.centers.size > 40) t.centers.removeAt(0)
+            for (p in o.pts) {
                 val k = Tsdf.key((p[0] / 0.04f).toInt(), (p[1] / 0.04f).toInt(), (p[2] / 0.04f).toInt())
-                t.pts.putIfAbsent(k, p)
+                val v = t.vox[k]
+                if (v == null) t.vox[k] = Vox(p[0], p[1], p[2], p[3], p[4], p[5]) else v.hits++
             }
-            if (t.pts.size > 6000) { val keep = t.pts.entries.shuffled().take(4000); t.pts.clear(); keep.forEach { t.pts[it.key] = it.value } }
+            if (t.vox.size > 5000) {
+                val keep = t.vox.entries.sortedByDescending { it.value.hits }.take(3500)
+                t.vox.clear(); keep.forEach { t.vox[it.key] = it.value }
+            }
         }
         mergeTracks()
     }
+
+    private class Obs(val cx: Float, val cz: Float, val halfDiag: Float, val partial: Boolean, val pts: List<FloatArray>)
+
+    private fun compatible(a: String, b: String) = a == b || setOf(a, b) == setOf("asiento", "cama_asiento")
 
     /** Une pistas que terminaron describiendo el mismo objeto (por ejemplo un sofá visto de dos lados). */
     private fun mergeTracks() {
@@ -77,71 +114,83 @@ class ObjectTracker {
             changed = false
             loop@ for (i in tracks.indices) for (j in i + 1 until tracks.size) {
                 val a = tracks[i]; val b = tracks[j]
-                val fa = FAMILY[a.cls()] ?: a.cls(); val fb = FAMILY[b.cls()] ?: b.cls()
-                if (fa != fb && setOf(fa, fb) != setOf("asiento", "cama_asiento")) continue
-                val ba = bounds(a.pts.values.toList()); val bb = bounds(b.pts.values.toList())
-                if (overlap(ba, bb) < 0.5f && !closeCenters(ba, bb)) continue
-                val (keep, drop) = if (a.observations >= b.observations) a to b else b to a
+                if (!compatible(a.fam(), b.fam())) continue
+                val (ax, az) = a.center(); val (bx, bz) = b.center()
+                val (ahx, ahz) = a.half(); val (bhx, bhz) = b.half()
+                val dist = sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz))
+                val inA = abs(bx - ax) < ahx && abs(bz - az) < ahz
+                val inB = abs(ax - bx) < bhx && abs(az - bz) < bhz
+                val size = max(sqrt(ahx * ahx + ahz * ahz), sqrt(bhx * bhx + bhz * bhz))
+                if (dist > max(0.4f, 0.5f * size) && !inA && !inB) continue
+                val (keep, drop) = if (a.evidence() >= b.evidence()) a to b else b to a
                 drop.votes.forEach { (k, v) -> keep.votes[k] = (keep.votes[k] ?: 0f) + v }
-                keep.pts.putAll(drop.pts); keep.observations += drop.observations
-                tracks.remove(drop); changed = true; break@loop
+                for ((k, v) in drop.vox) { val e = keep.vox[k]; if (e == null) keep.vox[k] = v else e.hits += v.hits }
+                keep.centers += drop.centers; while (keep.centers.size > 60) keep.centers.removeAt(0)
+                keep.observations += drop.observations; keep.frames += drop.frames; keep.full += drop.full
+                tracks.remove(drop); last.remove(drop.id); changed = true; break@loop
             }
         }
     }
 
-    private fun pointsOf(f: DepthFrame, d: Detection2D, floorY: Float?): List<FloatArray>? {
-        // caja en coordenadas de la profundidad, achicada al 60 % central para no tomar el fondo
+    /** Puntos 3D del objeto dentro de la caja, o null si no hay suficientes. */
+    private fun observe(f: DepthFrame, d: Detection2D, arch: ArchModel?): Obs? {
         val col = f.color
         fun toDepthU(u: Float) = if (col == null) u else (u - col.cx) / col.fx * f.fx + f.cx
         fun toDepthV(v: Float) = if (col == null) v else (v - col.cy) / col.fy * f.fy + f.cy
         val u0 = toDepthU(d.x0); val u1 = toDepthU(d.x1); val v0 = toDepthV(d.y0); val v1 = toDepthV(d.y1)
-        val cu = (u0 + u1) / 2; val cv = (v0 + v1) / 2; val hw = (u1 - u0) * 0.3f; val hh = (v1 - v0) * 0.3f
+        // cortado por el borde de la imagen: el centro y las medidas no son confiables
+        val iw = col?.width ?: f.width; val ih = col?.height ?: f.height
+        val m = 0.02f * max(iw, ih)
+        val partial = d.x0 < m || d.y0 < m || d.x1 > iw - m || d.y1 > ih - m
+        if ((d.x1 - d.x0) * (d.y1 - d.y0) > 0.85f * iw * ih) return null   // demasiado cerca: no se ve entero
+        val cu = (u0 + u1) / 2; val cv = (v0 + v1) / 2; val hw = (u1 - u0) * 0.36f; val hh = (v1 - v0) * 0.42f
         val a0 = max(0, (cu - hw).toInt()); val a1 = min(f.width - 1, (cu + hw).toInt())
         val b0 = max(0, (cv - hh).toInt()); val b1 = min(f.height - 1, (cv + hh).toInt())
         val zs = ArrayList<Float>()
-        for (v in b0..b1) for (u in a0..a1) { val z = f.depth[v * f.width + u]; if (z > 0.1f) zs += z }
-        if (zs.size < 6) return null
-        zs.sort(); val med = zs[zs.size / 2]
+        for (v in b0..b1) for (u in a0..a1) { val z = f.depth[v * f.width + u]; if (z > 0.15f && z < 6f) zs += z }
+        if (zs.size < 10) return null
+        // capa más cercana con masa suficiente (histograma de 5 cm)
+        val bin = 0.05f; val nb = 120
+        val h = IntArray(nb); for (z in zs) h[min(nb - 1, (z / bin).toInt())]++
+        val sm = FloatArray(nb) { i -> (h[max(0, i - 1)] + h[i] + h[min(nb - 1, i + 1)]) / 3f }
+        val need = max(3f, 0.12f * zs.size / 3f)
+        var pk = -1
+        for (i in 0 until nb) if (sm[i] >= need && (i == 0 || sm[i] >= sm[i - 1]) && (i == nb - 1 || sm[i] >= sm[i + 1])) { pk = i; break }
+        if (pk < 0) return null
+        var lo = pk; var hi = pk
+        while (lo > 0 && sm[lo - 1] > 0.15f * sm[pk]) lo--
+        while (hi < nb - 1 && sm[hi + 1] > 0.15f * sm[pk]) hi++
+        val zLo = lo * bin - 0.05f; val zHi = min((hi + 1) * bin + 0.05f, (pk + 0.5f) * bin + 1.6f)
+        if ((pk + 0.5f) * bin > 4.5f) return null    // lejos: la profundidad del teléfono ya es muy ruidosa
+        val fr = arch?.frame
+        val wallGap = if ((FAMILY[d.cls] ?: d.cls) == "pantalla") 0.02f else 0.05f   // un televisor está pegado a la pared
         val out = ArrayList<FloatArray>()
         for (v in b0..b1) for (u in a0..a1) {
             val z = f.depth[v * f.width + u]
-            if (z <= 0.1f || abs(z - med) > max(0.25f, 0.15f * med)) continue
+            if (z < zLo || z > zHi) continue
             val c = f.camPoint(u + 0.5f, v + 0.5f, z); val p = f.pose.transform(c.x, c.y, c.z)
-            if (floorY != null && p.y < floorY + 0.03f) continue
-            var r = 0.6f; var g = 0.6f; var b = 0.6f
+            if (arch != null && fr != null) {
+                val r = fr.toRoom(p)
+                if (r.y < arch.floorY + 0.04f) continue
+                if (arch.ceilingY != null && r.y > arch.ceilingY - 0.06f) continue
+                if (arch.walls.any { w -> w.status == Status.MEASURED && abs((if (w.axis == 'x') r.x else r.z) - w.pos) < wallGap &&
+                        (if (w.axis == 'x') r.z else r.x).let { it > w.u0 - 0.1f && it < w.u1 + 0.1f } }) continue
+            }
+            var rr = 0.6f; var gg = 0.6f; var bb = 0.6f
             if (col != null) {
                 val iu = (d.x0 + (d.x1 - d.x0) * (u - u0) / max(1e-3f, u1 - u0)).toInt(); val iv = (d.y0 + (d.y1 - d.y0) * (v - v0) / max(1e-3f, v1 - v0)).toInt()
                 if (iu in 0 until col.width && iv in 0 until col.height) {
                     val i = (iv * col.width + iu) * 3
-                    r = (col.rgb[i].toInt() and 0xff) / 255f; g = (col.rgb[i + 1].toInt() and 0xff) / 255f; b = (col.rgb[i + 2].toInt() and 0xff) / 255f
+                    rr = (col.rgb[i].toInt() and 0xff) / 255f; gg = (col.rgb[i + 1].toInt() and 0xff) / 255f; bb = (col.rgb[i + 2].toInt() and 0xff) / 255f
                 }
             }
-            out += floatArrayOf(p.x, p.y, p.z, r, g, b)
+            out += floatArrayOf(p.x, p.y, p.z, rr, gg, bb)
         }
-        return if (out.size >= 6) out else null
-    }
-
-    private fun bounds(p: Collection<FloatArray>): FloatArray {
-        val b = floatArrayOf(1e9f, 1e9f, 1e9f, -1e9f, -1e9f, -1e9f)
-        for (q in p) for (k in 0..2) { b[k] = min(b[k], q[k]); b[k + 3] = max(b[k + 3], q[k]) }
-        return b
-    }
-
-    private fun closeCenters(a: FloatArray, b: FloatArray): Boolean {
-        val dx = (a[0] + a[3] - b[0] - b[3]) / 2; val dy = (a[1] + a[4] - b[1] - b[4]) / 2; val dz = (a[2] + a[5] - b[2] - b[5]) / 2
-        val size = max(max(a[3] - a[0], a[5] - a[2]), max(b[3] - b[0], b[5] - b[2]))
-        return sqrt(dx * dx + dz * dz) < max(0.3f, 0.5f * size) && abs(dy) < 0.4f
-    }
-
-    /** Superposición de huellas en planta (sobre la menor) si también se superponen en altura. */
-    private fun overlap(a: FloatArray, b: FloatArray): Float {
-        val gapY = max(a[1], b[1]) - min(a[4], b[4])
-        if (gapY > 0.15f) return 0f
-        val ix = min(a[3], b[3]) - max(a[0], b[0]); val iz = min(a[5], b[5]) - max(a[2], b[2])
-        if (ix <= 0 || iz <= 0) return 0f
-        val inter = ix * iz
-        val aa = max(1e-4f, (a[3] - a[0]) * (a[5] - a[2])); val ab = max(1e-4f, (b[3] - b[0]) * (b[5] - b[2]))
-        return max(inter / min(aa, ab) * 0.7f, inter / max(aa, ab) * 1.6f).coerceAtMost(1f)
+        if (out.size < 10) return null
+        val xs = out.map { it[0] }.sorted(); val zz = out.map { it[2] }.sorted()
+        fun q(v: List<Float>, f2: Double) = v[(v.size * f2).toInt().coerceIn(0, v.size - 1)]
+        val hx = (q(xs, 0.9) - q(xs, 0.1)) / 2; val hz = (q(zz, 0.9) - q(zz, 0.1)) / 2
+        return Obs(q(xs, 0.5), q(zz, 0.5), sqrt(hx * hx + hz * hz), partial, out)
     }
 
     /** Medidas, giro, frente y apoyo de cada objeto con la arquitectura actual. */
@@ -149,11 +198,10 @@ class ObjectTracker {
         val out = ArrayList<PlacedObject>()
         val fr = arch?.frame ?: YawFrame(0f)
         for (t in tracks) {
-            val pts = t.pts.values.toList()
+            val pts = t.reliable().map { floatArrayOf(it.x, it.y, it.z, it.r, it.g, it.b) }
             val cls = decideClass(t, pts)
-            val score = t.votes.values.sum() / t.observations
-            // un objeto visto una sola vez entra sólo si la detección fue muy segura
-            if (pts.size < 15 || (t.observations < minObs && score < 0.6f)) continue
+            // un objeto visto en un solo cuadro entra sólo si la detección fue muy segura
+            if (pts.size < 15 || (t.frames.size < minObs && t.score() < 0.7f)) continue
             // a marco de la habitación (paredes alineadas con X/Z)
             val R = pts.map { fr.toRoom(V3(it[0], it[1], it[2])) }
             val ys = R.map { it.y }.sorted()
@@ -170,7 +218,7 @@ class ObjectTracker {
                 ang += 3f
             }
             val notes = ArrayList<String>()
-            if (bestA < 12f * PI.toFloat() / 180f || bestA > 78f * PI.toFloat() / 180f) { bestA = 0f; notes += "alineado con las paredes" }
+            if (bestA < 20f * PI.toFloat() / 180f || bestA > 70f * PI.toFloat() / 180f) { bestA = 0f; notes += "alineado con las paredes" }
             val c = cos(bestA); val s = sin(bestA)
             val xs = R.map { c * it.x + s * it.z }.sorted(); val zs = R.map { -s * it.x + c * it.z }.sorted()
             val qx0 = xs[(xs.size * 0.03).toInt()]; val qx1 = xs[min(xs.size - 1, (xs.size * 0.97).toInt())]
@@ -220,10 +268,52 @@ class ObjectTracker {
             }
             val col = FloatArray(3); for (p in pts) for (k in 0..2) col[k] += p[3 + k] / pts.size
             val pos = fr.toWorld(V3(cx, bottom, cz))
-            out += PlacedObject(t.id, cls, Furniture.NAMES[cls] ?: cls, t.votes.values.sum() / t.observations, t.observations,
+            var po = PlacedObject(t.id, cls, Furniture.NAMES[cls] ?: cls, t.score(), t.frames.size,
                 pos, w, h, d, yawWorld, true, notes, col)
+            // estabilidad en pantalla: cambios chicos no mueven el mueble
+            last[t.id]?.let { prev ->
+                val moved = sqrt((prev.position.x - pos.x) * (prev.position.x - pos.x) + (prev.position.z - pos.z) * (prev.position.z - pos.z))
+                if (prev.cls == cls && moved < 0.08f && abs(prev.width - w) < 0.08f && abs(prev.depth - d) < 0.08f && abs(prev.height - h) < 0.08f)
+                    po = prev.copy(confidence = po.confidence, observations = po.observations)
+            }
+            last[t.id] = po
+            out += po
         }
-        out
+        suppress(out, fr)
+    }
+
+    /**
+     * Dos muebles grandes no ocupan el mismo lugar: si un objeto queda casi entero dentro de otro de distinta
+     * clase (una silla dentro de un sofá, una cama dentro de un sofá), queda el que tiene más evidencia.
+     * Se permiten los que suelen superponerse: sillas bajo una mesa y objetos chicos sobre muebles.
+     */
+    private fun suppress(objs: List<PlacedObject>, fr: YawFrame): List<PlacedObject> {
+        val big = setOf("asiento", "cama_asiento", "guardado", "electro", "mesa")
+        val ev = tracks.associate { it.id to it.evidence() }
+        fun rect(o: PlacedObject): FloatArray {
+            val c = fr.toRoom(o.position); val fw = fr.toRoom(V3(sin(o.yaw), 0f, cos(o.yaw)))
+            val alongX = abs(fw.x) > abs(fw.z)   // frente sobre X: el ancho va sobre Z
+            val hx = (if (alongX) o.depth else o.width) / 2; val hz = (if (alongX) o.width else o.depth) / 2
+            return floatArrayOf(c.x - hx, c.z - hz, c.x + hx, c.z + hz)
+        }
+        val drop = HashSet<String>()
+        for (i in objs.indices) for (j in i + 1 until objs.size) {
+            val a = objs[i]; val b = objs[j]
+            val fa = FAMILY[a.cls] ?: a.cls; val fb = FAMILY[b.cls] ?: b.cls
+            if (setOf(fa, fb) == setOf("asiento", "mesa")) continue
+            // mismo volumen: huellas superpuestas y alturas que se pisan (un objeto sobre una mesa no cuenta)
+            val ya0 = a.position.y; val ya1 = a.position.y + a.height; val yb0 = b.position.y; val yb1 = b.position.y + b.height
+            val iy = min(ya1, yb1) - max(ya0, yb0)
+            if (iy < 0.5f * min(a.height, b.height)) continue
+            val bothBig = fa in big && fb in big
+            val ra = rect(a); val rb = rect(b)
+            val ix = min(ra[2], rb[2]) - max(ra[0], rb[0]); val iz = min(ra[3], rb[3]) - max(ra[1], rb[1])
+            if (ix <= 0 || iz <= 0) continue
+            val small = min((ra[2] - ra[0]) * (ra[3] - ra[1]), (rb[2] - rb[0]) * (rb[3] - rb[1]))
+            if (ix * iz < (if (bothBig) 0.5f else 0.6f) * small) continue
+            drop += if ((ev[a.id] ?: 0f) >= (ev[b.id] ?: 0f)) b.id else a.id
+        }
+        return objs.filter { it.id !in drop }
     }
 
     private fun decideClass(t: Track, pts: List<FloatArray>): String {
@@ -264,4 +354,14 @@ class ObjectTracker {
             "toilet", "cabinet", "wardrobe", "lamp", "sink")
         val FRONT = setOf("couch", "chair", "bench", "bed", "tv", "cabinet", "wardrobe", "desk", "refrigerator", "oven")
     }
+}
+
+/** Mediana ponderada de la componente [k] (el peso está en la posición 2). */
+internal fun wmedian(v: List<FloatArray>, k: Int): Float {
+    if (v.isEmpty()) return 0f
+    val s = v.sortedBy { it[k] }
+    val tot = s.sumOf { it[2].toDouble() }
+    var acc = 0.0
+    for (e in s) { acc += e[2]; if (acc >= tot / 2) return e[k] }
+    return s.last()[k]
 }

@@ -31,7 +31,7 @@ object ScanStore {
     fun meta(name: String, type: String, d: DeclaredDims?, finished: Boolean): Map<String, Any?> = mapOf(
         "name" to name, "room_type" to type, "created_at" to System.currentTimeMillis(), "finished" to finished,
         "declared" to mapOf("width_m" to d?.width, "length_m" to d?.length, "height_m" to d?.height),
-        "app_version" to "0.3.0", "engine" to "en el teléfono (ARCore + motor en vivo)",
+        "app_version" to "0.3.1", "engine" to "en el teléfono (ARCore + motor en vivo)",
     )
 
     @Suppress("UNCHECKED_CAST")

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -230,7 +231,10 @@ fun LiveScanScreen(scanId: String, onBack: () -> Unit, onFinished: (String) -> U
                     if (s != null) {
                         Text("Cobertura del piso ${(s.floorCoverage * 100).roundToInt()} % · ${"%.1f".format(s.areaM2)} m² · ${s.triangles / 1000} mil triángulos",
                             color = HiColors.TextMuted, style = MaterialTheme.typography.bodySmall)
-                        s.pending.take(2).forEach { Text("• $it", color = HiColors.Warn, style = MaterialTheme.typography.bodySmall) }
+                        // espacio fijo para dos consejos: el panel no cambia de alto cuando aparecen o se van
+                        Column(Modifier.heightIn(min = 36.dp)) {
+                            s.pending.take(2).forEach { Text("• $it", color = HiColors.Warn, style = MaterialTheme.typography.bodySmall, maxLines = 1) }
+                        }
                     }
                     if (ui.objects.isNotEmpty()) Text("Muebles: " + ui.objects.take(5).joinToString(", "), color = HiColors.Accent, style = MaterialTheme.typography.bodySmall)
                     Text("Profundidad: ${ui.depthSource} · ${ui.integrateMs} ms por cuadro · detector ${controller.detectorStatus}",
