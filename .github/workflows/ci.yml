@@ -12,6 +12,8 @@ on:
 
 jobs:
   engine-windows:
+    # El motor de la PC no cambia en las ramas de desarrollo de la app: se prueba en main (ahorra minutos de CI).
+    if: github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[motor]')
     name: Motor en Windows con Python ${{ matrix.python }} (install.bat + prueba completa)
     runs-on: windows-latest
     timeout-minutes: 60
@@ -55,6 +57,8 @@ jobs:
             engine/e2e_out/results.json
 
   viewer:
+    # El motor de la PC no cambia en las ramas de desarrollo de la app: se prueba en main (ahorra minutos de CI).
+    if: github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[motor]')
     name: Visor web del motor (capturas reales en Chromium)
     runs-on: ubuntu-latest
     timeout-minutes: 40

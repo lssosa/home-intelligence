@@ -1,5 +1,9 @@
 # Arquitectura
 
+> La 0.3 suma el escaneo en vivo dentro del teléfono (ARCore + motor Kotlin `android/livecore` +
+> visor OpenGL ES 3 + EXPLORE). Su diseño está en [LIVE_0.3.md](LIVE_0.3.md). Lo que sigue describe el
+> modo de fotos + motor en la PC, que no cambió.
+
 ```
  Teléfono Android (Kotlin + Compose)                    PC Windows (Python 3.12 / 3.14)
  ┌──────────────────────────────────┐   REST / Wi-Fi   ┌─────────────────────────────────────────┐

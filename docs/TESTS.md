@@ -1,4 +1,34 @@
-# Resultados de pruebas (v0.2.0, 29/12/2026)
+# Resultados de pruebas
+
+## 0.3.0: escaneo en vivo (29/12/2026)
+
+Detalle de diseño y números en [LIVE_0.3.md](LIVE_0.3.md).
+
+| # | Prueba del pedido | Resultado | Dónde |
+|---|-------------------|-----------|-------|
+| 1 | Compilar el APK | ✅ compila (Kotlin 2.0.21, AGP 8.7.3, ARCore 1.46.0, ONNX Runtime 1.20.0) | GitHub Actions |
+| 2 | Instalar en un teléfono Android | ✅ emulador Android 14; ⛔ teléfono físico no disponible | `adb install` |
+| 3 | Comprobar compatibilidad ARCore | ✅ la pantalla de nueva habitación consulta ARCore y muestra seguimiento, profundidad y planos; ⛔ sin teléfono físico | app |
+| 4 | Iniciar un escaneo en vivo | ✅ | `LiveScanTest` |
+| 5 | Mover la cámara y ver la reconstrucción crecer | ✅ con la grabación de referencia; ⛔ cámara real | `LiveScanTest`, `LiveReplayTest` |
+| 6 | Paredes, piso y techo durante el movimiento | ✅ paredes 2/4 → 3/4 → 6/6 a los cuadros 27, 53 y 105 | `LiveReplayTest` |
+| 7 | Muebles durante el movimiento | ✅ 10 objetos al final (sofá ×2, silla ×2, mesa, televisor, planta, florero, bowl; 1 falso: inodoro) | ídem |
+| 8 | Precisión de la arquitectura | ✅ 6/6 superficies, error 0,0–2,0 cm paredes, 1,2 cm piso, 1,3 cm techo | ídem |
+| 9 | Finalizar escaneo con progreso | ✅ 5 pasos reales | ambas |
+| 10 | Guardar y volver a abrir | ✅ se guarda y EXPLORE lo lee del disco; la reapertura desde "Mis reconstrucciones" tras cerrar la app quedó a medio verificar (ver abajo) | ídem |
+| 11 | EXPLORE con joystick | ✅ primera persona, orbital, superior, arquitectónico | `LiveScanTest` |
+| 12 | Colisiones con paredes y muebles | ✅ 400 pasos sin salir de la habitación | `LiveReplayTest` |
+| 13 | Sin internet ni PC | ✅ la prueba del emulador corre con Wi-Fi y datos apagados | `e2e_emulator.sh` |
+| 14 | Exportar GLB / JSON | ✅ `escena_juego.glb` 5,8 MB + JSON en formato 0.2 | ambas |
+| 15 | Compatibilidad con la 0.2 | ✅ la prueba de la 0.2 (fotos + motor en la PC) sigue pasando en el mismo emulador | `EndToEndTest` |
+| 16 | Teléfono físico | ⛔ no hay un teléfono físico en el entorno de desarrollo | — |
+
+Reapertura: en la corrida del 29/12 13:49 UTC la prueba pasó escaneo, finalizar, resumen y EXPLORE, y
+falló al volver al inicio después de recrear la app (la prueba esperaba la pantalla de inicio y Android
+conserva la pantalla abierta). La prueba ya se corrigió, pero la corrida siguiente no arrancó porque se
+agotaron los minutos de GitHub Actions de la cuenta.
+
+# Resultados de pruebas de la 0.2.0
 
 Las pruebas corren en GitHub Actions (`.github/workflows/ci.yml`) en cada cambio. Ninguna usa
 resultados simulados: los modelos se ejecutan de verdad sobre las fotos.

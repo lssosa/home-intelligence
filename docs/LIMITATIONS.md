@@ -1,4 +1,12 @@
-# Limitaciones conocidas (v0.2.0)
+# Limitaciones conocidas
+
+## Escaneo en vivo (0.3.0)
+
+Ver la sección 7 de [LIVE_0.3.md](LIVE_0.3.md). Lo principal: no se probó en un teléfono físico; el
+detector no reconoce lámparas, armarios ni escritorios; "Continuar escaneo" sólo retoma el escaneo
+abierto en la misma sesión; sin Depth API sólo se reconstruyen superficies planas grandes.
+
+# Limitaciones de la 0.2.0
 
 ## Captura (teléfono)
 
