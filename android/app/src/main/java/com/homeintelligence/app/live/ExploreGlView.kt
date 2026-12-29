@@ -49,7 +49,7 @@ class ExploreGlView(context: Context, private val data: ProjectIO.Loaded, privat
             cam.eye = V3(cam.target.x, data.floorY + 1.6f, cam.target.z)
             val start = startPoint(cam.target)
             cam.eye = V3(start.first, data.floorY + 1.6f, start.second)
-            cam.lookYaw = openDirection(start.first, start.second); cam.lookPitch = -0.12f
+            cam.lookYaw = firstLook(start.first, start.second); cam.lookPitch = -0.2f
         }
         scene.showFused = false; scene.showCeiling = false
     }
@@ -64,6 +64,21 @@ class ExploreGlView(context: Context, private val data: ProjectIO.Loaded, privat
             if (d < bd && !walker.collides(x, z)) { bd = d; best = x to z }
         }
         return best
+    }
+
+    /** Primera vista: hacia los muebles si los hay (se ve la habitación amueblada), si no hacia el espacio libre. */
+    private fun firstLook(x: Float, z: Float): Float {
+        var sx = 0f; var sz = 0f; var n = 0
+        for (p in data.parts) if (p.kind == "mueble") {
+            val m = p.mesh; if (m.vertexCount == 0) continue
+            var cx = 0f; var cz = 0f
+            for (i in 0 until m.vertexCount) { cx += m.positions[i * 3]; cz += m.positions[i * 3 + 2] }
+            sx += cx / m.vertexCount; sz += cz / m.vertexCount; n++
+        }
+        if (n == 0) return openDirection(x, z)
+        val dx = sx / n - x; val dz = sz / n - z
+        if (dx * dx + dz * dz < 0.25f) return openDirection(x, z)
+        return kotlin.math.atan2(dx, -dz)   // adelante = (sin a, -cos a)
     }
 
     /** Mira hacia donde hay más espacio libre, así la primera vista muestra la habitación y no una pared de cerca. */

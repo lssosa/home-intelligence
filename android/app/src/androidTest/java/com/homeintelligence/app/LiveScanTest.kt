@@ -3,6 +3,7 @@ package com.homeintelligence.app
 import android.Manifest
 import android.util.Log
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -103,6 +104,7 @@ class LiveScanTest {
             tag("explore_joystick").performTouchInput { swipe(center, center + Offset(100f, -60f), 2500) }
             shot("L09_explore_caminando")
             tag("explore_mode_ORBIT").performClick(); Thread.sleep(3000); shot("L10_explore_orbital")
+            tag("explore_mode_ORBIT").assertIsSelected()   // el estado de la interfaz sigue al modo elegido
             tag("explore_mode_TOP").performClick(); Thread.sleep(3000); shot("L11_explore_superior")
             tag("explore_mode_ARCH").performClick(); Thread.sleep(3000); shot("L12_explore_arquitectonica")
             // colisiones con la escena guardada: caminar en círculos no atraviesa paredes
