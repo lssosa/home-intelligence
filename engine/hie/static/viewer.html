@@ -43,7 +43,12 @@
   section.tab.active { display: block; }
   #view3d { position: relative; height: calc(100vh - 260px); min-height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0e141b; }
   #view3d canvas { display: block; }
-  .toolbar { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+  .toolbar { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+  .toolbar.layers { top: 50px; }
+  .toolbar.modes button { font-weight: 600; }
+  .inspector { position: absolute; top: 92px; right: 12px; width: 290px; background: rgba(19,26,34,.94); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; z-index: 3; font-size: 12px; color: var(--muted); }
+  .inspector .row { padding: 2px 0; gap: 10px; }
+  .inspector .row b { text-align: right; }
   .toolbar button { background: rgba(19,26,34,.9); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 12px; }
   .toolbar button.on { border-color: var(--accent); color: var(--accent); }
   .legend { position: absolute; bottom: 12px; left: 12px; color: var(--muted); font-size: 12px; background: rgba(11,15,20,.8); padding: 6px 10px; border-radius: 8px; z-index: 2; }
@@ -191,25 +196,52 @@ function render3D(room, res) {
       <div class="row">Sacá más fotos moviéndote de costado y manteniendo parte de la foto anterior en cuadro.</div></div>`;
     return;
   }
-  sec.innerHTML = `<div id="view3d"><div class="toolbar">
-      <button data-k="cloud" class="on">Nube de puntos</button>
-      <button data-k="furniture" class="on">Muebles</button>
-      <button data-k="shell">Paredes</button>
-      <button data-k="boxes">Cajas</button>
-      <button data-k="tags" class="on">Etiquetas</button>
-      <button data-k="reset">Centrar</button>
-    </div><div class="legend">Arrastrá para girar · rueda para acercar · clic derecho para mover · ${esc(pc.units || '')}</div></div>`;
-  viewer = new Viewer($('#view3d'), room, res);
-  sec.querySelectorAll('.toolbar button').forEach(b => b.onclick = () => {
-    if (b.dataset.k === 'reset') { viewer.fit(); return; }
-    b.classList.toggle('on');
-    viewer.toggle(b.dataset.k, b.classList.contains('on'));
+  const hasArch = !!glb.game;
+  sec.innerHTML = `<div id="view3d">
+    <div class="toolbar modes">
+      ${hasArch ? `<button data-m="A">A · Fotos y nube</button><button data-m="B">B · Reconstrucción</button>
+      <button data-m="C">C · Arquitectura y objetos</button><button data-m="D" class="on">D · Escenario completo</button>` : ''}
+    </div>
+    <div class="toolbar layers">
+      <button data-k="cloud">Nube</button>
+      ${res.reconstruction?.tsdf ? '<button data-k="tsdf">Malla de fotos</button>' : ''}
+      ${hasArch ? `<button data-k="floor">Suelo</button><button data-k="walls">Paredes</button><button data-k="ceiling">Techo</button>
+      <button data-k="openings">Aberturas</button><button data-k="estimated">Estimado</button>` : '<button data-k="shell">Paredes</button>'}
+      <button data-k="furniture">Muebles</button><button data-k="boxes">Cajas</button>
+      ${hasArch ? '<button data-k="nav">Transitable</button><button data-k="interact">Interacción</button><button data-k="collision">Colisiones</button>' : ''}
+      <button data-k="cams">Cámaras</button><button data-k="tags">Etiquetas</button><button data-k="dims">Medidas</button>
+      <button data-a="top">Desde arriba</button><button data-a="reset">Centrar</button>
+    </div>
+    <div class="inspector" id="insp"><b>Tocá</b> una pared, el piso o un mueble para ver sus medidas y qué tan confiable es.</div>
+    <div class="legend">Arrastrá para girar · rueda para acercar · clic derecho para mover · ${esc(pc.units || '')}
+      ${hasArch ? ' · <span style="color:#f5b748">naranja = estimado (no se vio en las fotos)</span>' : ''}</div></div>`;
+  viewer = new Viewer($('#view3d'), room, res, hasArch);
+  const syncButtons = () => sec.querySelectorAll('.layers button[data-k]').forEach(b => b.classList.toggle('on', viewer.isOn(b.dataset.k)));
+  viewer.onReady = syncButtons;
+  sec.querySelectorAll('.layers button').forEach(b => b.onclick = () => {
+    if (b.dataset.a === 'reset') { viewer.fit(); return; }
+    if (b.dataset.a === 'top') { viewer.top(); return; }
+    viewer.toggle(b.dataset.k, !viewer.isOn(b.dataset.k)); syncButtons();
+  });
+  sec.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+    sec.querySelectorAll('.modes button').forEach(x => x.classList.toggle('on', x === b));
+    viewer.mode(b.dataset.m); syncButtons();
   });
 }
 
+const MODES = {
+  A: { cloud: 1, cams: 1, tags: 0, dims: 0 },
+  B: { tsdf: 1, cams: 0, tags: 0 },
+  C: { floor: 1, walls: 1, openings: 1, estimated: 1, furniture: 1, boxes: 1, tags: 1, dims: 1, textured: 0 },
+  D: { floor: 1, walls: 1, openings: 0, furniture: 1, tags: 0, textured: 1, estimated: 0 },
+};
+const ALL_LAYERS = ['cloud', 'tsdf', 'floor', 'walls', 'ceiling', 'openings', 'estimated', 'furniture', 'boxes', 'nav',
+  'interact', 'collision', 'cams', 'tags', 'dims', 'shell'];
+
 class Viewer {
-  constructor(el, room, res) {
-    this.el = el; this.room = room; this.res = res; this.tags = [];
+  constructor(el, room, res, hasArch) {
+    this.el = el; this.room = room; this.res = res; this.hasArch = hasArch; this.tags = []; this.dimTags = [];
+    this.on = {}; this.textured = true;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
     el.appendChild(this.renderer.domElement);
@@ -220,13 +252,17 @@ class Viewer {
     this.controls.enableDamping = true;
     this.dirty = true;
     this.controls.addEventListener('change', () => { this.dirty = true; });
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.2));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(3, 6, 2); this.scene.add(sun);
-    this.groups = { cloud: new THREE.Group(), furniture: new THREE.Group(), shell: new THREE.Group(), boxes: new THREE.Group() };
-    Object.values(this.groups).forEach(g => this.scene.add(g));
-    this.groups.shell.visible = false; this.groups.boxes.visible = false;
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.0));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(3, 6, 2); this.scene.add(sun);
+    this.groups = {};
+    for (const k of ALL_LAYERS) { if (k === 'tags' || k === 'dims') continue; this.groups[k] = new THREE.Group(); this.scene.add(this.groups[k]); }
     this.grid = new THREE.GridHelper(20, 20, 0x2a3644, 0x1b2430); this.scene.add(this.grid);
-    this.showTags = true;
+    this.pickables = [];
+    this.raycaster = new THREE.Raycaster();
+    this.renderer.domElement.addEventListener('pointerdown', e => { this.down = [e.clientX, e.clientY]; });
+    this.renderer.domElement.addEventListener('pointerup', e => {
+      if (this.down && Math.hypot(e.clientX - this.down[0], e.clientY - this.down[1]) < 5) this.pick(e);
+    });
     this.load();
     this.onResize = () => this.resize();
     window.addEventListener('resize', this.onResize);
@@ -236,29 +272,117 @@ class Viewer {
     const loop = () => { if (!this.running) return; this.controls.update(); if (this.dirty && this.el.clientWidth) { this.dirty = false; this.renderer.render(this.scene, this.camera); this.updateTags(); } requestAnimationFrame(loop); };
     loop();
   }
+  isOn(k) { return !!this.on[k]; }
   async load() {
-    const pc = this.res.point_cloud || {}; const id = this.room.id;
+    const res = this.res, id = this.room.id, pc = res.point_cloud || {}, glb = res.reconstruction?.glb || {};
     const cloudFile = pc.dense?.file || pc.sparse?.file;
-    if (cloudFile) {
-      const geo = await new PLYLoader().loadAsync(file(id, cloudFile));
+    const jobs = [];
+    if (cloudFile) jobs.push(new PLYLoader().loadAsync(file(id, cloudFile)).then(geo => {
       // WebGL no acepta datos de 64 bits (PLY con "double" de versiones anteriores del motor)
       for (const [name, attr] of Object.entries(geo.attributes)) {
         if (attr.array instanceof Float64Array) geo.setAttribute(name, new THREE.Float32BufferAttribute(Float32Array.from(attr.array), attr.itemSize));
       }
-      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: pc.dense ? 0.018 : 0.04, vertexColors: geo.hasAttribute('color'), sizeAttenuation: true }));
-      this.groups.cloud.add(pts);
-      geo.computeBoundingBox(); this.bbox = geo.boundingBox.clone();
+      this.groups.cloud.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: pc.dense ? 0.02 : 0.04, vertexColors: geo.hasAttribute('color'), sizeAttenuation: true })));
+      geo.computeBoundingBox(); this.cloudBox = geo.boundingBox.clone();
+    }).catch(() => {}));
+    if (res.reconstruction?.tsdf?.file) jobs.push(new GLTFLoader().loadAsync(file(id, res.reconstruction.tsdf.file)).then(g => {
+      g.scene.traverse(n => { if (n.isMesh) { n.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }); } });
+      this.groups.tsdf.add(g.scene);
+    }).catch(() => {}));
+    if (this.hasArch) {
+      jobs.push(getJSON(file(id, 'reconstruction/architecture.json')).then(a => { this.arch = a; }).catch(() => {}));
+      jobs.push(new GLTFLoader().loadAsync(file(id, 'reconstruction/' + glb.game)).then(g => { this.game = g.scene; }));
+    } else if (glb.ok) {
+      jobs.push(new GLTFLoader().loadAsync(file(id, 'reconstruction/room_visual.glb')).then(g => {
+        g.scene.children.slice().forEach(c => (/^(Piso|Pared)/.test(c.name) ? this.groups.shell : this.groups.furniture).add(c));
+      }));
     }
-    const glb = this.res.reconstruction?.glb;
-    if (glb?.ok) {
-      const gltf = await new GLTFLoader().loadAsync(file(id, 'reconstruction/room_visual.glb'));
-      gltf.scene.traverse(n => { if (n.isMesh) n.material.transparent = false; });
-      const shell = [], furn = [];
-      gltf.scene.children.slice().forEach(c => (/^(Piso|Pared)/.test(c.name) ? shell : furn).push(c));
-      shell.forEach(c => this.groups.shell.add(c));
-      furn.forEach(c => this.groups.furniture.add(c));
-      this.groups.shell.traverse(n => { if (n.isMesh) { n.material = n.material.clone(); n.material.transparent = true; n.material.opacity = 0.25; } });
+    jobs.push(getJSON(file(id, 'camera_data.json')).then(c => { this.camData = c; }).catch(() => {}));
+    await Promise.all(jobs);
+    if (this.game) this.buildFromGame();
+    this.buildBoxesAndTags();
+    this.buildCameras();
+    this.bbox = this.archBox || this.cloudBox || new THREE.Box3().setFromObject(this.groups.furniture);
+    if (this.bbox.isEmpty()) this.bbox = new THREE.Box3(new THREE.Vector3(-2, 0, -2), new THREE.Vector3(2, 2.5, 2));
+    this.mode(this.hasArch ? 'D' : null);
+    this.fit();
+    this.onReady && this.onReady();
+  }
+  buildFromGame() {
+    const byName = {};
+    this.game.traverse(n => { byName[n.name] = n; });
+    const arch = byName['Arquitectura'];
+    const walls = {};
+    (this.arch?.walls || []).forEach(w => { walls[w.id.replace('pared', 'Pared')] = w; });
+    const plainMat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, side: THREE.FrontSide });
+    const estMat = new THREE.MeshStandardMaterial({ color: 0xf5b748, roughness: 0.9, transparent: true, opacity: 0.55 });
+    const take = (node, group, info) => {
+      if (!node) return;
+      node.traverse(m => {
+        if (!m.isMesh) return;
+        m.userData.info = info;
+        m.userData.texMat = m.material;
+        m.userData.plainMat = plainMat(info.kind === 'Suelo' ? 0x8a7a66 : info.kind === 'Techo' ? 0xd9d9d4 : 0xcfcfca);
+        m.userData.estMat = estMat;
+        m.userData.estimated = info.estado && info.estado !== 'medida' && info.estado !== 'medido';
+        this.pickables.push(m);
+      });
+      group.add(node);
+    };
+    if (arch) {
+      for (const c of arch.children.slice()) {
+        const ex = c.userData || {};
+        if (c.name === 'Suelo') take(c, this.groups.floor, { kind: 'Suelo', estado: this.arch?.floor?.status, ...ex });
+        else if (c.name === 'Techo') take(c, this.groups.ceiling, { kind: 'Techo', estado: this.arch?.ceiling?.status, ...ex });
+        else if (c.name.startsWith('Pared')) { const w = walls[c.name]; take(c, this.groups.walls, { kind: 'Pared', name: c.name, estado: w?.status, wall: w }); }
+        else if (c.name.startsWith('Columna')) take(c, this.groups.walls, { kind: 'Columna', name: c.name });
+        else if (c.name === 'Exterior') take(c, this.groups.walls, { kind: 'Exterior' });
+      }
     }
+    const muebles = byName['Muebles'];
+    if (muebles) for (const c of muebles.children.slice()) {
+      const oid = c.name.slice(0, 7);
+      const o = this.res.objects.find(x => x.id === oid);
+      c.traverse(m => { if (m.isMesh) { m.userData.info = { kind: 'Mueble', obj: o }; this.pickables.push(m); } });
+      this.groups.furniture.add(c);
+    }
+    const nav = byName['Navegacion'];
+    if (nav) { nav.traverse(m => { if (m.isMesh) m.material = new THREE.MeshBasicMaterial({ color: 0x3cc878, transparent: true, opacity: 0.45, depthWrite: false }); }); nav.position.y += 0.005; this.groups.nav.add(nav); }
+    const col = byName['Colisiones'];
+    if (col) { col.traverse(m => { if (m.isMesh) m.material = new THREE.MeshBasicMaterial({ color: 0xff00ff, wireframe: true, transparent: true, opacity: 0.35 }); }); this.groups.collision.add(col); }
+    const inter = byName['Interaccion'];
+    if (inter) for (const c of inter.children) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfad246 }));
+      c.getWorldPosition(s.position); s.userData.info = { kind: 'Interacción', name: c.name, extras: c.userData };
+      this.pickables.push(s); this.groups.interact.add(s);
+      this.addTag(c.name.replace(/_obj_\d+/, '').replace(/_/g, ' '), s.position.clone().add(new THREE.Vector3(0, 0.12, 0)), '#7a6a1e', 'interact');
+    }
+    // aberturas: marco de color sobre la pared
+    for (const o of this.arch?.openings || []) {
+      const w = (this.arch.walls || []).find(x => x.id === o.wall); if (!w) continue;
+      const ax = w.axis === 'x' ? 0 : 2, oth = ax === 0 ? 2 : 0;
+      const pts = [[o.u_range[0], o.y_range[0]], [o.u_range[1], o.y_range[0]], [o.u_range[1], o.y_range[1]], [o.u_range[0], o.y_range[1]], [o.u_range[0], o.y_range[0]]]
+        .map(([u, y]) => { const p = [0, y, 0]; p[ax] = w.pos + w.normal[ax] * 0.02; p[oth] = u; return new THREE.Vector3(...p); });
+      const color = o.kind === 'ventana' ? 0x5ac8ff : 0x5adc6e;
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color }));
+      this.groups.openings.add(line);
+      this.addTag(`${o.kind} ${fmt(o.width_m)} × ${fmt(o.height_m)} m (${o.confidence})`, new THREE.Vector3(...o.center).add(new THREE.Vector3(0, o.height_m / 2 + 0.08, 0)),
+        o.kind === 'ventana' ? '#1f6f99' : '#237a3a', 'openings');
+    }
+    // medidas: largo de cada pared y alto
+    for (const w of this.arch?.walls || []) {
+      const a = new THREE.Vector3(...w.start), b = new THREE.Vector3(...w.end);
+      const mid = a.clone().add(b).multiplyScalar(0.5).add(new THREE.Vector3(...w.normal).multiplyScalar(0.15)); mid.y = 0.05;
+      this.addTag(`${fmt(w.length_m)} m${w.status !== 'medida' ? ' (estimada)' : ''}`, mid, w.status !== 'medida' ? '#9a6b12' : '#2c3e50', 'dims');
+    }
+    if (this.arch) {
+      const p = this.arch.polygon; const c = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]);
+      this.addTag(`alto ${fmt(this.arch.height_m)} m · ${fmt(this.arch.area_m2)} m²`, new THREE.Vector3(c[0], this.arch.height_m, c[1]), '#2c3e50', 'dims');
+      const xs = p.map(q => q[0]), zs = p.map(q => q[1]);
+      this.archBox = new THREE.Box3(new THREE.Vector3(Math.min(...xs), 0, Math.min(...zs)), new THREE.Vector3(Math.max(...xs), this.arch.height_m, Math.max(...zs)));
+    }
+  }
+  buildBoxesAndTags() {
     for (const o of this.res.objects) {
       const p = o.position_m || (o.position && o.position.xyz);
       if (!p) continue;
@@ -266,36 +390,114 @@ class Viewer {
       const size = o.size_m || [0.3, 0.3, 0.3];
       const y = o.position_m ? p[1] + size[1] / 2 : p[1];
       const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...size)), new THREE.LineBasicMaterial({ color }));
-      box.position.set(p[0], y, p[2]);
+      box.position.set(p[0], y, p[2]); box.rotation.y = o.yaw_rad || 0;
       this.groups.boxes.add(box);
-      const tag = document.createElement('div');
-      tag.className = 'tag3d'; tag.style.background = color;
-      tag.textContent = `${o.id.slice(4)} ${o.label}`;
-      this.el.appendChild(tag);
-      this.tags.push({ el: tag, pos: new THREE.Vector3(p[0], y + size[1] / 2 + 0.05, p[2]) });
+      this.addTag(`${o.id.slice(4)} ${o.label}${o.size_m ? ` · ${o.size_m.map(fmt).join('×')} m` : ''}`, new THREE.Vector3(p[0], y + size[1] / 2 + 0.05, p[2]), color, 'tags');
     }
-    if (!this.bbox) this.bbox = new THREE.Box3().setFromObject(this.groups.furniture);
-    this.grid.position.y = 0;
-    this.fit();
+  }
+  buildCameras() {
+    const imgs = this.camData?.images || {};
+    for (const [iid, c] of Object.entries(imgs)) {
+      if (!c.pose_room) continue;
+      const R = c.pose_room.R_cam_from_room, ctr = new THREE.Vector3(...c.pose_room.center_room);
+      const K = c.K, w = c.width, h = c.height, d = 0.25;
+      const corners = [[0, 0], [w, 0], [w, h], [0, h]].map(([u, v]) => {
+        const x = (u - K[0][2]) / K[0][0] * d, y = (v - K[1][2]) / K[1][1] * d;
+        // punto en la cámara -> habitación: R^T * p + c
+        const p = [x, y, d];
+        return new THREE.Vector3(R[0][0] * p[0] + R[1][0] * p[1] + R[2][0] * p[2], R[0][1] * p[0] + R[1][1] * p[1] + R[2][1] * p[2], R[0][2] * p[0] + R[1][2] * p[1] + R[2][2] * p[2]).add(ctr);
+      });
+      const segs = [];
+      corners.forEach((q, i) => { segs.push(ctr, q, q, corners[(i + 1) % 4]); });
+      this.groups.cams.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs), new THREE.LineBasicMaterial({ color: 0x4fd1c5 })));
+    }
+  }
+  addTag(text, pos, color, layer) {
+    const tag = document.createElement('div');
+    tag.className = 'tag3d'; tag.style.background = color; tag.textContent = text;
+    this.el.appendChild(tag);
+    this.tags.push({ el: tag, pos, layer });
+  }
+  mode(m) {
+    const set = m ? MODES[m] : { cloud: 1, furniture: 1, tags: 1, shell: 1 };
+    for (const k of ALL_LAYERS) this.setOn(k, !!set[k]);
+    this.textured = set.textured !== undefined ? !!set.textured : true;
+    this.applyMaterials();
+  }
+  setOn(k, v) {
+    this.on[k] = v;
+    if (this.groups[k]) this.groups[k].visible = v;
     this.dirty = true;
+  }
+  toggle(k, v) { this.setOn(k, v); if (k === 'estimated') this.applyMaterials(); }
+  applyMaterials() {
+    for (const m of this.pickables) {
+      if (!m.userData.texMat) continue;
+      let mat = this.textured ? m.userData.texMat : m.userData.plainMat;
+      if (this.on.estimated && m.userData.estimated) mat = m.userData.estMat;
+      m.material = mat;
+    }
+    this.dirty = true;
+  }
+  pick(e) {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const vis = this.pickables.filter(m => { let n = m; while (n) { if (!n.visible) return false; n = n.parent; } return true; });
+    const hit = this.raycaster.intersectObjects(vis, false)[0];
+    const box = $('#insp');
+    if (!hit) { box.innerHTML = '<b>Nada seleccionado.</b>'; return; }
+    const info = hit.object.userData.info || {};
+    if (this.sel) { this.sel.material = this.selPrev; }
+    this.sel = hit.object; this.selPrev = hit.object.material;
+    const hl = hit.object.material.clone(); hl.emissive = new THREE.Color(0x2a6f6a); hit.object.material = hl; this.dirty = true;
+    const rows = [];
+    if (info.kind === 'Pared' && info.wall) {
+      const w = info.wall;
+      rows.push(['Pared', w.id], ['Largo', `${fmt(w.length_m)} m`], ['Alto', `${fmt(w.height_m)} m`],
+        ['Estado', w.status === 'medida' ? 'medida en las fotos' : 'estimada (no se vio lo suficiente)'],
+        ['Superficie observada', `${Math.round(w.coverage * 100)} %`],
+        ['Desvío del plano', w.plane_residual_m != null ? `${Math.round(w.plane_residual_m * 1000)} mm` : '—']);
+      if (w.source) rows.push(['Origen', w.source]);
+      const ops = (this.arch.openings || []).filter(o => o.wall === w.id);
+      if (ops.length) rows.push(['Aberturas', ops.map(o => `${o.kind} ${fmt(o.width_m)}×${fmt(o.height_m)} m`).join(', ')]);
+    } else if (info.kind === 'Suelo') {
+      rows.push(['Suelo', ''], ['Superficie', `${fmt(this.arch.area_m2)} m²`], ['Planta', `${fmt(this.arch.bbox_m.x)} × ${fmt(this.arch.bbox_m.z)} m`], ['Estado', this.arch.floor.status]);
+    } else if (info.kind === 'Techo') {
+      rows.push(['Techo', ''], ['Alto', `${fmt(this.arch.height_m)} m`], ['Estado', this.arch.ceiling.status]);
+      if (this.arch.ceiling.note) rows.push(['Nota', this.arch.ceiling.note]);
+    } else if (info.kind === 'Mueble' && info.obj) {
+      const o = info.obj;
+      rows.push([o.label, `${o.id.slice(4)} · ${Math.round(o.confidence * 100)} %`], ['Medidas', o.size_m ? `${o.size_m.map(fmt).join(' × ')} m (ancho × alto × prof.)` : '—'],
+        ['Giro', o.yaw_deg != null ? `${Math.round(o.yaw_deg)}° (${esc(o.orientation || '')})` : '—'], ['Fotos', o.views],
+        ['Modelo', o.model ? `${o.model.name}${o.model.generic ? ' (genérico)' : ''}` : '—'], ['Medidas desde', o.size_source || '—']);
+      if (o.notes?.length) rows.push(['Notas', o.notes.join(' · ')]);
+    } else {
+      rows.push([info.kind || 'Elemento', info.name || '']);
+      if (info.extras) Object.entries(info.extras).forEach(([k, v]) => rows.push([k, typeof v === 'object' ? JSON.stringify(v) : v]));
+    }
+    box.innerHTML = rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
   }
   fit() {
     if (!this.bbox) return;
     const c = this.bbox.getCenter(new THREE.Vector3()), s = this.bbox.getSize(new THREE.Vector3());
     const r = Math.max(s.x, s.z, 1);
     this.controls.target.copy(c);
-    this.camera.position.set(c.x + r * 0.55, c.y + r * 0.85, c.z + r * 0.75);
+    this.camera.position.set(c.x + r * 0.55, c.y + r * 0.95, c.z + r * 0.8);
     this.camera.near = r / 500; this.camera.far = r * 20; this.camera.updateProjectionMatrix();
     this.controls.update(); this.dirty = true;
   }
-  toggle(k, on) {
-    if (k === 'tags') { this.showTags = on; this.tags.forEach(t => t.el.style.display = on ? '' : 'none'); this.dirty = true; return; }
-    this.groups[k].visible = on; this.dirty = true;
+  top() {
+    if (!this.bbox) return;
+    const c = this.bbox.getCenter(new THREE.Vector3()), s = this.bbox.getSize(new THREE.Vector3());
+    this.controls.target.set(c.x, 0, c.z);
+    this.camera.position.set(c.x, Math.max(s.x, s.z) * 1.6 + 1, c.z + 0.001);
+    this.controls.update(); this.dirty = true;
   }
   updateTags() {
-    if (!this.showTags) return;
     const w = this.el.clientWidth, h = this.el.clientHeight;
     for (const t of this.tags) {
+      if (!this.on[t.layer]) { t.el.style.display = 'none'; continue; }
       const v = t.pos.clone().project(this.camera);
       const visible = v.z < 1 && v.z > -1;
       t.el.style.display = visible ? '' : 'none';
@@ -325,10 +527,12 @@ function renderObjects(room, res) {
       <td>${o.views}</td>
       <td>${p ? p.map(fmt).join(' / ') : '<span class="chip">sin posición</span>'}</td>
       <td>${o.size_m ? `${o.size_m.map(fmt).join(' × ')} m <span class="chip ${o.size_confidence === 'media' ? 'ok' : 'warn'}">${o.size_confidence}</span>` : '<span class="chip">no disponible</span>'}</td>
+      <td>${o.yaw_deg != null ? `${Math.round(o.yaw_deg)}°` : '—'}</td>
+      <td>${o.model ? esc(o.model.name) : '—'}</td>
       <td><span class="swatch" style="background:rgb(${(o.color_rgb || [80,80,80]).join(',')})"></span></td>
     </tr>`;
   }).join('');
-  sec.innerHTML = `<table><thead><tr><th>#</th><th>Objeto</th><th>Confianza</th><th>Fotos</th><th>Posición (x / y / z)</th><th>Medidas (ancho × alto × prof.)</th><th>Color</th></tr></thead><tbody>${rows}</tbody></table>
+  sec.innerHTML = `<table><thead><tr><th>#</th><th>Objeto</th><th>Confianza</th><th>Fotos</th><th>Posición (x / y / z)</th><th>Medidas (ancho × alto × prof.)</th><th>Giro</th><th>Modelo</th><th>Color</th></tr></thead><tbody>${rows}</tbody></table>
     <p style="color:var(--muted)">Tocá una fila para ver la foto donde mejor se ve. La profundidad monocular es relativa; las medidas sólo existen si hay escala.</p>`;
   sec.querySelectorAll('tr.obj').forEach(tr => tr.onclick = () => {
     const o = res.objects.find(x => x.id === tr.dataset.id);
@@ -364,9 +568,13 @@ function renderReport(project, room, res) {
       <a href="/projects/${project.id}/export">Exportación completa (ZIP)</a>
       ${res.point_cloud?.dense ? `<a href="${file(room.id, res.point_cloud.dense.file)}" download>Nube densificada (PLY)</a>` : ''}
       ${res.point_cloud?.sparse ? `<a href="${file(room.id, res.point_cloud.sparse.file)}" download>Nube de COLMAP (PLY)</a>` : ''}
-      ${rec.glb?.ok ? `<a href="${file(room.id, 'reconstruction/room_visual.glb')}" download>GLB visual (Godot)</a>
+      ${rec.glb?.game ? `<a href="${file(room.id, 'reconstruction/' + rec.glb.game)}" download>Escena para juegos (GLB, Godot 4)</a>` : ''}
+      ${rec.glb?.ok ? `<a href="${file(room.id, 'reconstruction/room_visual.glb')}" download>GLB visual</a>
       <a href="${file(room.id, 'reconstruction/room_collision.glb')}" download>GLB de colisión</a>` : ''}
+      ${res.architecture?.ok ? `<a href="${file(room.id, 'reconstruction/architecture.json')}" download>Arquitectura (JSON)</a>` : ''}
     </div></div>
+    ${archBox(res)}
+    ${qualityBox(res)}
     <div class="box"><h3>Reconstrucción</h3>
       <div class="row">Fotos ubicadas por COLMAP <b>${rec.registered} de ${rec.total}</b></div>
       <div class="row">Escala <b>${sc ? `estimada (${esc(sc.method)}), confianza ${esc(sc.confidence)}` : 'no disponible'}</b></div>
@@ -381,6 +589,35 @@ function renderReport(project, room, res) {
       <div class="row">Segmentación <b>${esc(res.models?.segmentation)}</b></div>
       <div class="row">Tiempo total <b>${Math.round(res.summary.processing_seconds)} s</b></div>
     </div>`;
+}
+
+function archBox(res) {
+  const a = res.architecture;
+  if (!a?.ok) return a ? `<div class="box"><h3>Arquitectura</h3><div class="row">${esc(a.reason || 'no disponible')}</div></div>` : '';
+  const ops = a.openings.map(o => `<div class="row">${esc(cap(o.kind))} en ${esc(o.wall)} <b>${fmt(o.width_m)} × ${fmt(o.height_m)} m · confianza ${esc(o.confidence)}</b></div>`).join('');
+  return `<div class="box"><h3>Arquitectura</h3>
+    <div class="row">Planta <b>${fmt(a.bbox_m.x)} × ${fmt(a.bbox_m.z)} m · ${fmt(a.area_m2)} m²</b></div>
+    <div class="row">Alto <b>${fmt(a.height_m)} m (techo ${esc(a.ceiling)}, piso ${esc(a.floor)})</b></div>
+    <div class="row">Paredes <b>${a.walls_measured} medidas, ${a.walls_estimated} estimadas</b></div>
+    <div class="row">Columnas · esquinas <b>${a.columns} · ${a.corners}</b></div>
+    <div class="row">Sólido cerrado (sin agujeros) <b>${a.solid?.watertight ? 'sí' : 'no'}</b></div>
+    ${ops || '<div class="row">No se encontraron aberturas.</div>'}</div>`;
+}
+
+function qualityBox(res) {
+  const q = res.quality; if (!q) return '';
+  const o = q.objects || {}, f = q.fusion || {}, a = q.architecture || {}, sc = q.scale || {};
+  return `<div class="box"><h3>Calidad de la reconstrucción</h3>
+    ${a.walls_measured ? `<div class="row">Paredes medidas <b>${esc(a.walls_measured)}</b></div>
+    <div class="row">Superficie de pared observada (media) <b>${Math.round((a.wall_coverage_mean || 0) * 100)} %</b></div>
+    <div class="row">Desvío típico de los planos <b>${a.plane_residual_median_m != null ? Math.round(a.plane_residual_median_m * 1000) + ' mm' : '—'}</b></div>` : ''}
+    ${f.views ? `<div class="row">Píxeles de profundidad que coinciden entre fotos <b>${Math.round((f.kept_fraction_median || 0) * 100)} %</b></div>
+    <div class="row">Fotos descartadas por no coincidir <b>${(f.excluded_views || []).length}</b></div>` : ''}
+    <div class="row">Objetos ubicados en 3D <b>${o.placed_in_3d ?? '—'} de ${o.objects ?? '—'} (${o.multi_view ?? 0} vistos en varias fotos)</b></div>
+    <div class="row">Medidas ajustadas al rango típico <b>${o.adjusted_sizes ?? 0}</b></div>
+    ${sc.method ? `<div class="row">Escala <b>${esc(sc.method)} · confianza ${esc(sc.confidence)}</b></div>` : ''}
+    ${(sc.declared_mismatch || []).map(m => `<div class="row" style="color:var(--warn)">Medida cargada distinta de la reconstruida: ${esc(m)}</div>`).join('')}
+  </div>`;
 }
 
 function showLightbox(src) { const lb = $('#lightbox'); $('img', lb).src = src; lb.style.display = 'grid'; }

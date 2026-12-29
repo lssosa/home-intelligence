@@ -45,7 +45,7 @@ jobs:
       - name: Datos de prueba
         run: .venv\Scripts\python ../.github/scripts/prepare_test_images.py ../test_images
       - name: Prueba completa del motor (63 fotos de un living)
-        run: .venv\Scripts\python tests/e2e_local.py --images ../test_images/livingroom --focal-px 525 --dims 5.4 8.9 3.0 --out e2e_out
+        run: .venv\Scripts\python tests/e2e_local.py --images ../test_images/livingroom --focal-px 525 --dims 4.94 4.98 2.5 --out e2e_out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,7 +79,16 @@ jobs:
           python ../.github/scripts/prepare_test_images.py ../test_images
           nohup python -m hie --port 8765 --no-browser > ../engine.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8765/health && break; sleep 2; done
-          python tests/e2e_local.py --url http://127.0.0.1:8765 --images ../test_images/livingroom --focal-px 525 --dims 5.4 8.9 3.0 --out e2e_out
+          python tests/e2e_local.py --url http://127.0.0.1:8765 --images ../test_images/livingroom --focal-px 525 --dims 4.94 4.98 2.5 --out e2e_out
+      - name: Prueba de referencia (modelo exacto del living)
+        working-directory: engine
+        run: |
+          python ../.github/scripts/prepare_benchmark_data.py ../bench_data
+          ROOM=$(ls -d data/projects/*/rooms/* | head -1)
+          mkdir -p ../viewer_screens
+          python tests/benchmark/bench_livingroom.py --room-dir "$ROOM" --frames-dir ../test_images/livingroom \
+            --dataset-dir ../bench_data --out ../viewer_screens/benchmark.json --label "0.2" \
+            --plan-png ../viewer_screens/planta-vs-referencia.png
       - name: Capturas del visor
         run: python .github/scripts/viewer_screens.py http://127.0.0.1:8765 viewer_screens
       - name: Publicar capturas en la rama ci-viewer

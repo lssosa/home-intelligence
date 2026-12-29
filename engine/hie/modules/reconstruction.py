@@ -71,10 +71,11 @@ def _observations(img, rec) -> list:
         if p2.has_point3D():
             obs.append([float(p2.xy[0]), float(p2.xy[1]), int(p2.point3D_id)])
     # Guardamos coordenadas 3D directamente para no depender del objeto de COLMAP.
+    # [x, y, X, Y, Z, id del punto 3D] (el id permite asociar objetos entre fotos por sus puntos)
     out = []
     for x, y, pid in obs:
         xyz = rec.points3D[pid].xyz
-        out.append([x, y, float(xyz[0]), float(xyz[1]), float(xyz[2])])
+        out.append([x, y, float(xyz[0]), float(xyz[1]), float(xyz[2]), pid])
     return out
 
 
@@ -93,14 +94,14 @@ def horizontal_basis(up: np.ndarray, pts: np.ndarray):
     """Base ortonormal (e1, e2) del plano horizontal orientada con las direcciones principales de la nube."""
     a = np.array([1.0, 0, 0]) if abs(up[0]) < 0.9 else np.array([0, 1.0, 0])
     e1 = np.cross(up, a); e1 /= np.linalg.norm(e1)
-    e2 = np.cross(up, e1)
+    e2 = np.cross(e1, up)  # marco dextrógiro (x, y=arriba, z)
     if len(pts) >= 10:
         P = np.stack([pts @ e1, pts @ e2], 1)
         P -= P.mean(0)
         _, _, vt = np.linalg.svd(P, full_matrices=False)
         d = vt[0]
         e1n = d[0] * e1 + d[1] * e2
-        e2n = np.cross(up, e1n)
+        e2n = np.cross(e1n, up)
         e1, e2 = e1n / np.linalg.norm(e1n), e2n / np.linalg.norm(e2n)
     return e1, e2
 
@@ -159,7 +160,7 @@ def refine_frame(pts: np.ndarray, up0: np.ndarray) -> Optional[dict]:
     else:
         e1, _ = horizontal_basis(up, np.asarray(pc.points))
     e1 /= np.linalg.norm(e1)
-    e2 = np.cross(up, e1)
+    e2 = np.cross(e1, up)  # dextrógiro: en la 0.1 era up x e1 y la habitación salía espejada
     P = np.asarray(pc.points)
     return {"up": up, "e1": e1, "e2": e2, "floor": floor, "floor_found": floor_found, "walls_found": bool(walls_found),
             "planes": measure_planes(P, N, up, e1, e2, floor if floor_found else None, ext)}
@@ -251,7 +252,7 @@ def align_depth(disp: np.ndarray, observations: list, min_points: int = 12) -> O
         return None
     h, w = disp.shape
     xs, inv_z = [], []
-    for x, y, X, Y, Z in observations:
+    for x, y, X, Y, Z, *_ in observations:
         xi, yi = int(round(x)), int(round(y))
         if 0 <= xi < w and 0 <= yi < h:
             xs.append(disp[yi, xi])

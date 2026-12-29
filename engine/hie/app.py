@@ -293,14 +293,18 @@ def export_project(project_id: str, include_photos: bool = False):
             cameras[r.id] = storage.read_json(cf)
         report["rooms"][r.id] = {"name": r.name, "processed": True, "summary": res["summary"],
                                  "reconstruction": res["reconstruction"], "capture": res["capture"],
+                                 "architecture": res.get("architecture"), "quality": res.get("quality"),
                                  "models": res["models"], "timings_s": res["timings_s"], "notes": res["notes"],
                                  "images": res["images"]}
         for sub in ("depth_maps", "segmentation_masks", "point_cloud", "reconstruction", "annotated"):
             src = res_dir / sub
             if src.exists():
                 if sub == "reconstruction":
-                    for g in src.glob("*.glb"):
+                    # sin la base de datos interna de COLMAP (pesada y sin utilidad fuera del motor)
+                    for g in list(src.glob("*.glb")) + list(src.glob("*.json")):
                         entries[f"reconstruction/{r.id}/{g.name}"] = g
+                    if (src / "texturas").exists():
+                        entries[f"reconstruction/{r.id}/texturas"] = src / "texturas"
                 else:
                     entries[f"{sub}/{r.id}"] = src
         if include_photos:

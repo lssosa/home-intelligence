@@ -120,3 +120,97 @@ def associate(detections: list[dict], images: list[np.ndarray], centers3d: Optio
     for k in range(len(detections)):
         groups.setdefault(uf.find(k), []).append(k)
     return list(groups.values())
+
+
+# ---------------------------------------------------------------- versión 0.2
+def _family(cls: str) -> str:
+    from .objects3d import FAMILY
+    return FAMILY.get(cls, cls)
+
+
+def track_ids_in_masks(observations: list, masks: list[np.ndarray]) -> list[set]:
+    """Ids de puntos 3D de COLMAP cuyas observaciones caen dentro de cada máscara de la foto."""
+    out = [set() for _ in masks]
+    if not observations or not masks:
+        return out
+    obs = np.array([[o[0], o[1], o[5]] for o in observations if len(o) >= 6])
+    if len(obs) == 0:
+        return out
+    for k, m in enumerate(masks):
+        h, w = m.shape
+        xi = np.clip(np.round(obs[:, 0]).astype(int), 0, w - 1)
+        yi = np.clip(np.round(obs[:, 1]).astype(int), 0, h - 1)
+        inside = m[yi, xi]
+        out[k] = set(obs[inside, 2].astype(int).tolist())
+    return out
+
+
+def associate_v2(detections: list[dict], images: list[np.ndarray], boxes3d: list, track_ids: list[set],
+                 min_shared_tracks: int = 6) -> tuple[list[list[int]], dict]:
+    """Asociación entre fotos con cuatro evidencias reales, de más a menos fuerte:
+    1. puntos 3D de COLMAP compartidos (la misma marca física vista en las dos fotos dentro de las
+       dos máscaras);
+    2. puntos ORB emparejados con RANSAC dentro de las dos cajas;
+    3. superposición de las cajas 3D de cada detección;
+    4. caja proyectada con la homografía del par (objetos chicos).
+    Clases compatibles = misma familia (sillón y silla se confunden seguido)."""
+    from .objects3d import iou3d, inside
+    n = len(detections)
+    uf = UnionFind(n)
+    evidence: dict[tuple[int, int], tuple[str, float]] = {}
+
+    def compatible(a, b):
+        return _family(detections[a]["class"]) == _family(detections[b]["class"])
+
+    # 1. pistas de COLMAP
+    for a in range(n):
+        if not track_ids[a]:
+            continue
+        for b in range(a + 1, n):
+            if detections[a]["image_index"] == detections[b]["image_index"] or not compatible(a, b):
+                continue
+            sh = len(track_ids[a] & track_ids[b])
+            if sh >= min_shared_tracks:
+                evidence[(a, b)] = ("puntos 3D compartidos", 100.0 + sh)
+    # 2 y 4. ORB / homografía
+    by_img: dict[int, list[int]] = {}
+    for k, d in enumerate(detections):
+        by_img.setdefault(d["image_index"], []).append(k)
+    for (i, j), (pa, pb, H) in match_pairs(images).items():
+        for a in by_img.get(i, []):
+            for b in by_img.get(j, []):
+                if (a, b) in evidence or not compatible(a, b):
+                    continue
+                da, db = detections[a], detections[b]
+                shared = sum(1 for p, q in zip(pa, pb) if _inside(p, da["bbox"]) and _inside(q, db["bbox"]))
+                if shared >= 6:
+                    evidence[(a, b)] = ("puntos ORB compartidos", 50.0 + shared)
+                elif H is not None and len(pa) >= 30:
+                    iou = _iou(_warp_box(da["bbox"], H), db["bbox"])
+                    if iou >= 0.5:
+                        evidence[(a, b)] = ("caja proyectada", 10.0 + iou)
+    # 3. cajas 3D
+    for a in range(n):
+        if boxes3d[a] is None:
+            continue
+        for b in range(a + 1, n):
+            if (a, b) in evidence or boxes3d[b] is None or not compatible(a, b):
+                continue
+            if detections[a]["image_index"] == detections[b]["image_index"]:
+                continue
+            A, B = boxes3d[a], boxes3d[b]
+            if iou3d(A, B) >= 0.25 or inside(A["center"], B, 0.05) or inside(B["center"], A, 0.05):
+                evidence[(a, b)] = ("cajas 3D superpuestas", 20.0 + iou3d(A, B))
+    groups_imgs = {k: {detections[k]["image_index"]} for k in range(n)}
+    used = {"puntos 3D compartidos": 0, "puntos ORB compartidos": 0, "cajas 3D superpuestas": 0, "caja proyectada": 0}
+    for (a, b), (kind, score) in sorted(evidence.items(), key=lambda kv: -kv[1][1]):
+        ra, rb = uf.find(a), uf.find(b)
+        if ra == rb or groups_imgs[ra] & groups_imgs[rb]:
+            continue
+        uf.union(a, b)
+        groups_imgs[uf.find(a)] = groups_imgs[ra] | groups_imgs[rb]
+        used[kind] += 1
+    groups: dict[int, list[int]] = {}
+    for k in range(n):
+        groups.setdefault(uf.find(k), []).append(k)
+    return list(groups.values()), used
