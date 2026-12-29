@@ -10,7 +10,20 @@ Las fotos de una vivienda son información privada. En la versión 0.1:
 - La app no tiene analíticas, publicidad ni reportes de errores a terceros.
 - Las copias de seguridad en la nube de Android están desactivadas para la app.
 
-## Qué se guarda y dónde
+## Escaneo en vivo (0.3)
+
+- Corre entero en el teléfono. No usa la red: no envía nada a la PC ni a internet.
+- **No guarda fotos ni video.** Las imágenes de la cámara se usan en memoria para reconocer muebles y
+  dar color a la superficie, y se descartan.
+- Guarda, por reconstrucción, en `files/scans/scan_<id>/`: medidas y nombre, arquitectura, muebles,
+  recorrido de la cámara (posición y orientación), malla con colores y la escena GLB.
+- ARCore es de Google (Servicios de Google Play para RA). La app no activa funciones de ARCore en la
+  nube (anclas en la nube, Geospatial), así que ARCore procesa la cámara en el teléfono.
+  Google describe en su política de ARCore qué datos de uso recoge el propio servicio.
+- Borrar: **Mis reconstrucciones** → tocar una → Borrar. Desinstalar la app borra todo.
+- Exportar: el ZIP se arma en la memoria de la app y se comparte sólo si elegís a dónde mandarlo.
+
+## Qué se guarda y dónde (modo fotos + PC)
 
 ### Teléfono (memoria privada de la app; se borra al desinstalar)
 

@@ -174,7 +174,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: home-intelligence-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -225,7 +225,8 @@ jobs:
         run: |
           set -x
           mkdir -p /tmp/out/screens
-          cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/HomeIntelligence-0.3.0-debug.apk || true
+          cp android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk /tmp/out/HomeIntelligence-0.3.0-debug.apk || true
+          ls -la android/app/build/outputs/apk/debug/ || true
           cp live-instrument.txt /tmp/out/ 2>/dev/null || true
           cp -r screens/. /tmp/out/screens/ 2>/dev/null || true
           cp e2e-instrument.txt engine.log /tmp/out/ 2>/dev/null || true

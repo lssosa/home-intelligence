@@ -1,7 +1,11 @@
-# Home Intelligence 0.2.0
+# Home Intelligence 0.3.0
 
-Prototipo para fotografiar una vivienda habitación por habitación con el teléfono y procesar las fotos
-con inteligencia artificial open source en una PC de la misma red Wi-Fi.
+Prototipo para reconstruir una vivienda en 3D con el teléfono. Tiene dos modos:
+
+- **Escaneo en vivo (nuevo en 0.3, sólo el teléfono)**: abrís la cámara, caminás por la habitación y ves
+  cómo se arma en 3D en la pantalla, sin sacar fotos. Al terminar la recorrés con un joystick (EXPLORE).
+  Usa ARCore y corre entero en el teléfono, sin PC ni internet. Ver [Escaneo en vivo 0.3](docs/LIVE_0.3.md).
+- **Fotos + motor en la PC (0.2)**: sacás fotos guiadas y las procesa el motor Python de tu PC.
 
 - **App Android** (`android/`): Kotlin, Jetpack Compose, CameraX. Crea viviendas y habitaciones
   (medidas, puertas, ventanas, conexiones), guía la captura con los sensores del teléfono, controla
@@ -36,10 +40,26 @@ fotos anotadas, profundidad, informe y descargas. Funciona sin internet.
 
 La documentación interactiva de la API queda en `http://localhost:8765/docs`.
 
-### 2. App en el teléfono
+### Escaneo en vivo (sin PC)
 
-1. Copiá `HomeIntelligence-0.1.0-debug.apk` al teléfono e instalalo (Android pide permitir
-   "instalar apps desconocidas" para el explorador de archivos que uses).
+1. Copiá `HomeIntelligence-0.3.0-debug.apk` al teléfono e instalalo (Android pide permitir
+   "instalar apps desconocidas" para el explorador de archivos que uses). Si ya tenías la 0.1, se
+   actualiza encima y conserva tus viviendas.
+2. El teléfono necesita **Servicios de Google Play para RA** (ARCore). Si no está, la app ofrece
+   instalarlo desde Play Store la primera vez.
+3. **Nueva habitación** → nombre, tipo y, si querés, medidas aproximadas → **Abrir escáner**.
+   La pantalla muestra qué funciones de ARCore tiene tu teléfono (seguimiento, profundidad, planos).
+4. Caminá despacio por el borde de la habitación apuntando a las paredes de enfrente. Vas a ver la
+   reconstrucción crecer; el panel indica estado del seguimiento, cobertura, paredes, piso, techo,
+   objetos y qué zonas faltan. El botón de la esquina alterna entre cámara grande y 3D grande.
+5. **Finalizar escaneo** → resumen → **Explorar**: joystick a la izquierda, arrastre a la derecha,
+   modos primera persona, orbital, superior y arquitectónico.
+6. **Mis reconstrucciones** guarda cada habitación en el teléfono para abrirla, exportarla (ZIP con
+   GLB para Godot 4 y JSON) o borrarla.
+
+### 2. App en el teléfono (modo fotos + PC)
+
+1. Instalá el mismo APK de arriba.
 2. Abrí la app → engranaje → escribí la dirección de la PC → **Guardar y probar conexión**.
 3. **Crear nueva vivienda** → **Agregar habitación** (nombre, tipo, medidas aproximadas, puertas,
    ventanas y conexiones).
@@ -61,6 +81,8 @@ La documentación interactiva de la API queda en `http://localhost:8765/docs`.
 
 ```
 android/   Proyecto de Android Studio (abrí esta carpeta en Android Studio)
+  app/       App (Compose; escaneo en vivo en app/.../live/)
+  livecore/  Motor en vivo en Kotlin puro: fusión, arquitectura, muebles, GLB, colisiones (se prueba en la PC)
 engine/    Motor Python (hie/), install.bat, Iniciar motor.bat, pruebas
 docs/      Arquitectura, licencias, privacidad, pruebas y limitaciones
 .github/   Compilación del APK y pruebas automáticas (GitHub Actions)
@@ -73,6 +95,7 @@ En Android Studio: abrir `android/` → Build → Build APK(s). Por línea de co
 
 ## Documentación
 
+- [Escaneo en vivo 0.3: diseño, rendimiento, pruebas y límites](docs/LIVE_0.3.md)
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Licencias de herramientas y modelos](docs/LICENSES.md)
 - [Privacidad y datos guardados](docs/PRIVACY.md)

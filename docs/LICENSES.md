@@ -14,6 +14,21 @@ Los pesos se descargan desde las releases oficiales en GitHub y se verifica el S
 Los modelos se entrenaron con COCO (YOLOX) y con datos sintéticos y reales (Depth Anything V2); no se
 entrenó nada desde cero.
 
+## Agregados en la 0.3 (app, escaneo en vivo)
+
+| Componente | Licencia | Uso |
+|------------|----------|-----|
+| ARCore SDK para Android (`com.google.ar:core` 1.46.0) | Términos del SDK de ARCore de Google (sin costo; el código de ejemplo es Apache-2.0) | Seguimiento, profundidad y planos. Requiere Servicios de Google Play para RA en el teléfono. Sin funciones en la nube ni claves. |
+| ONNX Runtime para Android (`onnxruntime-android` 1.20.0) | MIT | Ejecuta YOLOX-Tiny en el teléfono |
+| YOLOX-Tiny (`yolox_tiny.onnx`, release oficial 0.1.1rc0) | Apache-2.0 (código y pesos) | Detector en el teléfono, SHA-256 `427cc366…b0f7`, se descarga al compilar |
+| Augmented ICL-NUIM livingroom1 (Open3D) | ver "Datos de prueba" abajo | Sólo para pruebas: va en el APK de prueba del emulador, no en la app instalable |
+| Motor en vivo, renderizador y modelos de muebles en Kotlin | propio | — |
+
+Descartado para la 0.3: D-FINE / RT-DETR con pesos Objects365 (detectarían lámparas, armarios y
+escritorios), porque el propio repositorio advierte que los pesos entrenados con Objects365 pueden
+estar sujetos a los términos de ese dataset y no deben asumirse aptos para uso comercial.
+Godot 4 embebido: evaluado (licencia MIT, compatible) y no integrado por razones técnicas, ver LIVE_0.3.md.
+
 ## Evaluados y no integrados (o integrados como opcionales)
 
 | Herramienta | Código | Pesos | Decisión |

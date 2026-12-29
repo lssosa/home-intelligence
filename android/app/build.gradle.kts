@@ -36,8 +36,18 @@ android {
     buildFeatures { compose = true }
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        jniLibs { useLegacyPackaging = true }
     }
     androidResources { noCompress += "onnx" }
+    // Un APK por arquitectura: arm64-v8a para teléfonos reales (como el Samsung A55) y x86_64 para el emulador.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
+        }
+    }
 }
 
 dependencies {

@@ -119,6 +119,13 @@ class LiveScanTest {
             // cerrar y volver a abrir: la reconstrucción sigue disponible
             rule.activityRule.scenario.recreate()
             Thread.sleep(3000)
+            shot("L13a_tras_recrear")
+            // la navegación se conserva al recrear: se vuelve al inicio con el botón Atrás
+            repeat(6) {
+                if (rule.onAllNodes(hasTestTag("live_list"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+                    device.pressBack(); Thread.sleep(1500)
+                }
+            }
             waitTag("live_list"); tag("live_list").performClick()
             waitTag("scan_Living de prueba", 30_000)
             shot("L13_mis_reconstrucciones")
