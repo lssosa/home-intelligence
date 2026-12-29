@@ -1,0 +1,1344 @@
+INFO:     Started server process [2803]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8765 (Press CTRL+C to quit)
+
+Home Intelligence Engine 0.2.0
+En la app del teléfono, usá una de estas direcciones:
+    http://10.1.0.149:8765
+Visor de resultados en esta PC: http://localhost:8765/viewer
+Documentación de la API: http://localhost:8765/docs
+
+INFO:     127.0.0.1:42146 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "POST /projects HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:42156 - "POST /rooms/room_ea98fa1b99a7/process HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+[0;93m2026-12-29 13:38:30.598776884 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+W20261229 13:41:42.872781 140246654121664 feature_extraction.cc:445] Your current options use the maximum number of threads on the machine to extract features. Extracting SIFT features on the CPU can consume a lot of RAM per thread for large images. Consider reducing the maximum image size and/or the first octave or manually limit the number of extraction threads. Ignore this warning, if your machine has sufficient memory for the current settings.
+I20261229 13:41:42.873014 140245781706432 feature_extraction.cc:498] === Feature extraction ===
+I20261229 13:41:42.873326 140244976400064 sift.cc:764] Creating SIFT CPU feature extractor
+I20261229 13:41:42.873346 140244959618752 sift.cc:764] Creating SIFT CPU feature extractor
+I20261229 13:41:43.171781 140244842182336 feature_extraction.cc:270] Processed file [1/63]
+I20261229 13:41:43.171830 140244842182336 feature_extraction.cc:273]   Name:            img_044866e45c8d.jpg
+I20261229 13:41:43.171836 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:43.171842 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:43.171849 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:43.171862 140244842182336 feature_extraction.cc:294]   Features:        315 (SIFT)
+I20261229 13:41:43.228835 140244842182336 feature_extraction.cc:270] Processed file [2/63]
+I20261229 13:41:43.228885 140244842182336 feature_extraction.cc:273]   Name:            img_0b6b4fe1c490.jpg
+I20261229 13:41:43.228892 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:43.228898 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:43.228905 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:43.228918 140244842182336 feature_extraction.cc:294]   Features:        501 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:43.543676 140244842182336 feature_extraction.cc:270] Processed file [3/63]
+I20261229 13:41:43.543728 140244842182336 feature_extraction.cc:273]   Name:            img_0d4691ce3fa4.jpg
+I20261229 13:41:43.543764 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:43.543771 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:43.543778 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:43.543791 140244842182336 feature_extraction.cc:294]   Features:        1635 (SIFT)
+I20261229 13:41:43.588975 140244842182336 feature_extraction.cc:270] Processed file [4/63]
+I20261229 13:41:43.589016 140244842182336 feature_extraction.cc:273]   Name:            img_17abd6ed08c6.jpg
+I20261229 13:41:43.589021 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:43.589025 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:43.589031 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:43.589042 140244842182336 feature_extraction.cc:294]   Features:        1386 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:43.820676 140244842182336 feature_extraction.cc:270] Processed file [5/63]
+I20261229 13:41:43.820717 140244842182336 feature_extraction.cc:273]   Name:            img_183d12f08732.jpg
+I20261229 13:41:43.820726 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:43.820733 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:43.820742 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:43.820757 140244842182336 feature_extraction.cc:294]   Features:        886 (SIFT)
+I20261229 13:41:43.891435 140244842182336 feature_extraction.cc:270] Processed file [6/63]
+I20261229 13:41:43.891482 140244842182336 feature_extraction.cc:273]   Name:            img_18e42668538a.jpg
+I20261229 13:41:43.891487 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:43.891491 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:43.891497 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:43.891508 140244842182336 feature_extraction.cc:294]   Features:        506 (SIFT)
+I20261229 13:41:44.114836 140244842182336 feature_extraction.cc:270] Processed file [7/63]
+I20261229 13:41:44.114883 140244842182336 feature_extraction.cc:273]   Name:            img_1bbda50fd4c5.jpg
+I20261229 13:41:44.114912 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:44.114916 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:44.114922 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:44.114933 140244842182336 feature_extraction.cc:294]   Features:        1093 (SIFT)
+I20261229 13:41:44.180215 140244842182336 feature_extraction.cc:270] Processed file [8/63]
+I20261229 13:41:44.180260 140244842182336 feature_extraction.cc:273]   Name:            img_257516961f0b.jpg
+I20261229 13:41:44.180265 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:44.180270 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:44.180275 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:44.180286 140244842182336 feature_extraction.cc:294]   Features:        743 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:44.369676 140244842182336 feature_extraction.cc:270] Processed file [9/63]
+I20261229 13:41:44.369729 140244842182336 feature_extraction.cc:273]   Name:            img_2dcc00179aeb.jpg
+I20261229 13:41:44.369736 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:44.369742 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:44.369749 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:44.369778 140244842182336 feature_extraction.cc:294]   Features:        570 (SIFT)
+I20261229 13:41:44.543179 140244842182336 feature_extraction.cc:270] Processed file [10/63]
+I20261229 13:41:44.543225 140244842182336 feature_extraction.cc:273]   Name:            img_2fbe5175e37f.jpg
+I20261229 13:41:44.543230 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:44.543234 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:44.543240 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:44.543251 140244842182336 feature_extraction.cc:294]   Features:        1449 (SIFT)
+I20261229 13:41:44.649677 140244842182336 feature_extraction.cc:270] Processed file [11/63]
+I20261229 13:41:44.649718 140244842182336 feature_extraction.cc:273]   Name:            img_34fe251ab567.jpg
+I20261229 13:41:44.649728 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:44.649735 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:44.649745 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:44.649760 140244842182336 feature_extraction.cc:294]   Features:        779 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:44.798342 140244842182336 feature_extraction.cc:270] Processed file [12/63]
+I20261229 13:41:44.798389 140244842182336 feature_extraction.cc:273]   Name:            img_37a41c02068a.jpg
+I20261229 13:41:44.798395 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:44.798399 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:44.798405 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:44.798416 140244842182336 feature_extraction.cc:294]   Features:        169 (SIFT)
+I20261229 13:41:45.000916 140244842182336 feature_extraction.cc:270] Processed file [13/63]
+I20261229 13:41:45.000965 140244842182336 feature_extraction.cc:273]   Name:            img_43cdf09e9d41.jpg
+I20261229 13:41:45.000971 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.000975 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.000981 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.000992 140244842182336 feature_extraction.cc:294]   Features:        1481 (SIFT)
+I20261229 13:41:45.065678 140244842182336 feature_extraction.cc:270] Processed file [14/63]
+I20261229 13:41:45.065732 140244842182336 feature_extraction.cc:273]   Name:            img_456f882ca6c0.jpg
+I20261229 13:41:45.065739 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.065744 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.065752 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.065765 140244842182336 feature_extraction.cc:294]   Features:        608 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:45.285971 140244842182336 feature_extraction.cc:270] Processed file [15/63]
+I20261229 13:41:45.286015 140244842182336 feature_extraction.cc:273]   Name:            img_477a80f935f9.jpg
+I20261229 13:41:45.286020 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.286024 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.286030 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.286040 140244842182336 feature_extraction.cc:294]   Features:        837 (SIFT)
+I20261229 13:41:45.361675 140244842182336 feature_extraction.cc:270] Processed file [16/63]
+I20261229 13:41:45.361726 140244842182336 feature_extraction.cc:273]   Name:            img_492425096a39.jpg
+I20261229 13:41:45.361751 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.361757 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.361763 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.361776 140244842182336 feature_extraction.cc:294]   Features:        895 (SIFT)
+I20261229 13:41:45.498170 140244842182336 feature_extraction.cc:270] Processed file [17/63]
+I20261229 13:41:45.498218 140244842182336 feature_extraction.cc:273]   Name:            img_4b01f6eb18fd.jpg
+I20261229 13:41:45.498223 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.498227 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.498233 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.498243 140244842182336 feature_extraction.cc:294]   Features:        104 (SIFT)
+I20261229 13:41:45.663676 140244842182336 feature_extraction.cc:270] Processed file [18/63]
+I20261229 13:41:45.663731 140244842182336 feature_extraction.cc:273]   Name:            img_537af5c7db2d.jpg
+I20261229 13:41:45.663740 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.663747 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.663755 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.663771 140244842182336 feature_extraction.cc:294]   Features:        1014 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:45.871545 140244842182336 feature_extraction.cc:270] Processed file [19/63]
+I20261229 13:41:45.871591 140244842182336 feature_extraction.cc:273]   Name:            img_581b3ef766f6.jpg
+I20261229 13:41:45.871596 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.871601 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.871606 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.871617 140244842182336 feature_extraction.cc:294]   Features:        1239 (SIFT)
+I20261229 13:41:45.935504 140244842182336 feature_extraction.cc:270] Processed file [20/63]
+I20261229 13:41:45.935543 140244842182336 feature_extraction.cc:273]   Name:            img_5b112b11fdfb.jpg
+I20261229 13:41:45.935553 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:45.935561 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:45.935569 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:45.935613 140244842182336 feature_extraction.cc:294]   Features:        771 (SIFT)
+I20261229 13:41:46.154813 140244842182336 feature_extraction.cc:270] Processed file [21/63]
+I20261229 13:41:46.154862 140244842182336 feature_extraction.cc:273]   Name:            img_5b251a4ee58f.jpg
+I20261229 13:41:46.154867 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:46.154871 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:46.154877 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:46.154888 140244842182336 feature_extraction.cc:294]   Features:        723 (SIFT)
+I20261229 13:41:46.233677 140244842182336 feature_extraction.cc:270] Processed file [22/63]
+I20261229 13:41:46.233718 140244842182336 feature_extraction.cc:273]   Name:            img_5bd62e0d801d.jpg
+I20261229 13:41:46.233726 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:46.233734 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:46.233742 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:46.233776 140244842182336 feature_extraction.cc:294]   Features:        1028 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:46.495677 140244842182336 feature_extraction.cc:270] Processed file [23/63]
+I20261229 13:41:46.495718 140244842182336 feature_extraction.cc:273]   Name:            img_5f037f6956ba.jpg
+I20261229 13:41:46.495728 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:46.495734 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:46.495743 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:46.495758 140244842182336 feature_extraction.cc:294]   Features:        576 (SIFT)
+I20261229 13:41:46.580450 140244842182336 feature_extraction.cc:270] Processed file [24/63]
+I20261229 13:41:46.580496 140244842182336 feature_extraction.cc:273]   Name:            img_5de92150bad8.jpg
+I20261229 13:41:46.580503 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:46.580507 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:46.580513 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:46.580525 140244842182336 feature_extraction.cc:294]   Features:        1984 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:46.825679 140244842182336 feature_extraction.cc:270] Processed file [25/63]
+I20261229 13:41:46.825730 140244842182336 feature_extraction.cc:273]   Name:            img_6779efef7279.jpg
+I20261229 13:41:46.825737 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:46.825743 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:46.825750 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:46.825763 140244842182336 feature_extraction.cc:294]   Features:        1197 (SIFT)
+I20261229 13:41:46.853093 140244842182336 feature_extraction.cc:270] Processed file [26/63]
+I20261229 13:41:46.853136 140244842182336 feature_extraction.cc:273]   Name:            img_6fc7905a0aa8.jpg
+I20261229 13:41:46.853141 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:46.853145 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:46.853151 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:46.853162 140244842182336 feature_extraction.cc:294]   Features:        490 (SIFT)
+I20261229 13:41:47.135672 140244842182336 feature_extraction.cc:270] Processed file [27/63]
+I20261229 13:41:47.135705 140244842182336 feature_extraction.cc:273]   Name:            img_72eb3705bfeb.jpg
+I20261229 13:41:47.135710 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:47.135734 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:47.135739 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:47.135749 140244842182336 feature_extraction.cc:294]   Features:        721 (SIFT)
+I20261229 13:41:47.172676 140244842182336 feature_extraction.cc:270] Processed file [28/63]
+I20261229 13:41:47.172724 140244842182336 feature_extraction.cc:273]   Name:            img_72c7093c3de8.jpg
+I20261229 13:41:47.172731 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:47.172736 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:47.172743 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:47.172756 140244842182336 feature_extraction.cc:294]   Features:        1082 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:47.390443 140244842182336 feature_extraction.cc:270] Processed file [29/63]
+I20261229 13:41:47.390510 140244842182336 feature_extraction.cc:273]   Name:            img_73553c91bed4.jpg
+I20261229 13:41:47.390516 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:47.390520 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:47.390526 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:47.390538 140244842182336 feature_extraction.cc:294]   Features:        410 (SIFT)
+I20261229 13:41:47.463686 140244842182336 feature_extraction.cc:270] Processed file [30/63]
+I20261229 13:41:47.463736 140244842182336 feature_extraction.cc:273]   Name:            img_7485aacbb765.jpg
+I20261229 13:41:47.463743 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:47.463749 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:47.463757 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:47.463770 140244842182336 feature_extraction.cc:294]   Features:        847 (SIFT)
+I20261229 13:41:47.697580 140244842182336 feature_extraction.cc:270] Processed file [31/63]
+I20261229 13:41:47.697627 140244842182336 feature_extraction.cc:273]   Name:            img_74f52f30fa59.jpg
+I20261229 13:41:47.697632 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:47.697636 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:47.697641 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:47.697669 140244842182336 feature_extraction.cc:294]   Features:        922 (SIFT)
+I20261229 13:41:47.733699 140244842182336 feature_extraction.cc:270] Processed file [32/63]
+I20261229 13:41:47.733771 140244842182336 feature_extraction.cc:273]   Name:            img_76ab724f7e7d.jpg
+I20261229 13:41:47.733785 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:47.733795 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:47.733809 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:47.733831 140244842182336 feature_extraction.cc:294]   Features:        661 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:48.006927 140244842182336 feature_extraction.cc:270] Processed file [33/63]
+I20261229 13:41:48.006976 140244842182336 feature_extraction.cc:273]   Name:            img_796a1172c17a.jpg
+I20261229 13:41:48.006981 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.006986 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.006991 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.007002 140244842182336 feature_extraction.cc:294]   Features:        631 (SIFT)
+I20261229 13:41:48.032679 140244842182336 feature_extraction.cc:270] Processed file [34/63]
+I20261229 13:41:48.032761 140244842182336 feature_extraction.cc:273]   Name:            img_7bf22a17ed71.jpg
+I20261229 13:41:48.032768 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.032774 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.032781 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.032794 140244842182336 feature_extraction.cc:294]   Features:        977 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:48.330676 140244842182336 feature_extraction.cc:270] Processed file [35/63]
+I20261229 13:41:48.330717 140244842182336 feature_extraction.cc:273]   Name:            img_82096cdc7161.jpg
+I20261229 13:41:48.330725 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.330732 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.330759 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.330773 140244842182336 feature_extraction.cc:294]   Features:        866 (SIFT)
+I20261229 13:41:48.355166 140244842182336 feature_extraction.cc:270] Processed file [36/63]
+I20261229 13:41:48.355195 140244842182336 feature_extraction.cc:273]   Name:            img_81bdee87b166.jpg
+I20261229 13:41:48.355200 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.355204 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.355209 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.355218 140244842182336 feature_extraction.cc:294]   Features:        1217 (SIFT)
+I20261229 13:41:48.648676 140244842182336 feature_extraction.cc:270] Processed file [37/63]
+I20261229 13:41:48.648718 140244842182336 feature_extraction.cc:273]   Name:            img_86279a09c5aa.jpg
+I20261229 13:41:48.648727 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.648736 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.648745 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.648760 140244842182336 feature_extraction.cc:294]   Features:        1207 (SIFT)
+I20261229 13:41:48.655874 140244842182336 feature_extraction.cc:270] Processed file [38/63]
+I20261229 13:41:48.655889 140244842182336 feature_extraction.cc:273]   Name:            img_86f66650d153.jpg
+I20261229 13:41:48.655893 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.655897 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.655902 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.655908 140244842182336 feature_extraction.cc:294]   Features:        811 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:48.886674 140244842182336 feature_extraction.cc:270] Processed file [39/63]
+I20261229 13:41:48.886709 140244842182336 feature_extraction.cc:273]   Name:            img_886ab5923858.jpg
+I20261229 13:41:48.886714 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.886721 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.886730 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.886745 140244842182336 feature_extraction.cc:294]   Features:        376 (SIFT)
+I20261229 13:41:48.914040 140244842182336 feature_extraction.cc:270] Processed file [40/63]
+I20261229 13:41:48.914089 140244842182336 feature_extraction.cc:273]   Name:            img_8b262f448b02.jpg
+I20261229 13:41:48.914095 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:48.914100 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:48.914106 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:48.914140 140244842182336 feature_extraction.cc:294]   Features:        497 (SIFT)
+I20261229 13:41:49.267833 140244842182336 feature_extraction.cc:270] Processed file [41/63]
+I20261229 13:41:49.267886 140244842182336 feature_extraction.cc:273]   Name:            img_9fe141520f6f.jpg
+I20261229 13:41:49.267892 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:49.267896 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:49.267901 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:49.267914 140244842182336 feature_extraction.cc:294]   Features:        1343 (SIFT)
+I20261229 13:41:49.290689 140244842182336 feature_extraction.cc:270] Processed file [42/63]
+I20261229 13:41:49.290730 140244842182336 feature_extraction.cc:273]   Name:            img_9d60caf039c3.jpg
+I20261229 13:41:49.290755 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:49.290763 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:49.290773 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:49.290787 140244842182336 feature_extraction.cc:294]   Features:        1742 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:49.556023 140244842182336 feature_extraction.cc:270] Processed file [43/63]
+I20261229 13:41:49.556073 140244842182336 feature_extraction.cc:273]   Name:            img_a0c4ee562ee3.jpg
+I20261229 13:41:49.556078 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:49.556082 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:49.556088 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:49.556098 140244842182336 feature_extraction.cc:294]   Features:        639 (SIFT)
+I20261229 13:41:49.595677 140244842182336 feature_extraction.cc:270] Processed file [44/63]
+I20261229 13:41:49.595727 140244842182336 feature_extraction.cc:273]   Name:            img_a2683837505b.jpg
+I20261229 13:41:49.595734 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:49.595740 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:49.595747 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:49.595761 140244842182336 feature_extraction.cc:294]   Features:        1078 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:49.832678 140244842182336 feature_extraction.cc:270] Processed file [45/63]
+I20261229 13:41:49.832728 140244842182336 feature_extraction.cc:273]   Name:            img_b32f0e7ae5ed.jpg
+I20261229 13:41:49.832736 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:49.832741 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:49.832749 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:49.832761 140244842182336 feature_extraction.cc:294]   Features:        329 (SIFT)
+I20261229 13:41:49.844672 140244842182336 feature_extraction.cc:270] Processed file [46/63]
+I20261229 13:41:49.844691 140244842182336 feature_extraction.cc:273]   Name:            img_a7de0e3d2ae8.jpg
+I20261229 13:41:49.844696 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:49.844700 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:49.844705 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:49.844712 140244842182336 feature_extraction.cc:294]   Features:        677 (SIFT)
+I20261229 13:41:50.091809 140244842182336 feature_extraction.cc:270] Processed file [47/63]
+I20261229 13:41:50.091859 140244842182336 feature_extraction.cc:273]   Name:            img_be49eeeeda2b.jpg
+I20261229 13:41:50.091864 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.091868 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.091916 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.091935 140244842182336 feature_extraction.cc:294]   Features:        391 (SIFT)
+I20261229 13:41:50.171684 140244842182336 feature_extraction.cc:270] Processed file [48/63]
+I20261229 13:41:50.171725 140244842182336 feature_extraction.cc:273]   Name:            img_bb107dfbcbb7.jpg
+I20261229 13:41:50.171733 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.171741 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.171767 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.171783 140244842182336 feature_extraction.cc:294]   Features:        1180 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:50.373698 140244842182336 feature_extraction.cc:270] Processed file [49/63]
+I20261229 13:41:50.373732 140244842182336 feature_extraction.cc:273]   Name:            img_c0a99e3a0f24.jpg
+I20261229 13:41:50.373737 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.373741 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.373746 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.373756 140244842182336 feature_extraction.cc:294]   Features:        612 (SIFT)
+I20261229 13:41:50.506678 140244842182336 feature_extraction.cc:270] Processed file [50/63]
+I20261229 13:41:50.506728 140244842182336 feature_extraction.cc:273]   Name:            img_c1fa126c1e26.jpg
+I20261229 13:41:50.506735 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.506739 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.506745 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.506757 140244842182336 feature_extraction.cc:294]   Features:        1169 (SIFT)
+I20261229 13:41:50.639673 140244842182336 feature_extraction.cc:270] Processed file [51/63]
+I20261229 13:41:50.639707 140244842182336 feature_extraction.cc:273]   Name:            img_c82ba7111f9d.jpg
+I20261229 13:41:50.639712 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.639716 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.639721 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.639731 140244842182336 feature_extraction.cc:294]   Features:        600 (SIFT)
+I20261229 13:41:50.752680 140244842182336 feature_extraction.cc:270] Processed file [52/63]
+I20261229 13:41:50.752782 140244842182336 feature_extraction.cc:273]   Name:            img_cc6b7456632b.jpg
+I20261229 13:41:50.752788 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.752793 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.752799 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.752809 140244842182336 feature_extraction.cc:294]   Features:        371 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:50.861677 140244842182336 feature_extraction.cc:270] Processed file [53/63]
+I20261229 13:41:50.861730 140244842182336 feature_extraction.cc:273]   Name:            img_ce7e9d4ae481.jpg
+I20261229 13:41:50.861737 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:50.861743 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:50.861750 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:50.861763 140244842182336 feature_extraction.cc:294]   Features:        271 (SIFT)
+I20261229 13:41:51.014688 140244842182336 feature_extraction.cc:270] Processed file [54/63]
+I20261229 13:41:51.014735 140244842182336 feature_extraction.cc:273]   Name:            img_dc736003421f.jpg
+I20261229 13:41:51.014763 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.014768 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.014773 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.014784 140244842182336 feature_extraction.cc:294]   Features:        561 (SIFT)
+I20261229 13:41:51.128675 140244842182336 feature_extraction.cc:270] Processed file [55/63]
+I20261229 13:41:51.128739 140244842182336 feature_extraction.cc:273]   Name:            img_dc9fe5685166.jpg
+I20261229 13:41:51.128745 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.128750 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.128756 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.128769 140244842182336 feature_extraction.cc:294]   Features:        350 (SIFT)
+I20261229 13:41:51.254747 140244842182336 feature_extraction.cc:270] Processed file [56/63]
+I20261229 13:41:51.254798 140244842182336 feature_extraction.cc:273]   Name:            img_e29dfe185f72.jpg
+I20261229 13:41:51.254802 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.254807 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.254812 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.254823 140244842182336 feature_extraction.cc:294]   Features:        345 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:51.346690 140244842182336 feature_extraction.cc:270] Processed file [57/63]
+I20261229 13:41:51.346752 140244842182336 feature_extraction.cc:273]   Name:            img_e4037178d3bd.jpg
+I20261229 13:41:51.346761 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.346766 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.346773 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.346785 140244842182336 feature_extraction.cc:294]   Features:        214 (SIFT)
+I20261229 13:41:51.524900 140244842182336 feature_extraction.cc:270] Processed file [58/63]
+I20261229 13:41:51.524947 140244842182336 feature_extraction.cc:273]   Name:            img_e4dc03ada591.jpg
+I20261229 13:41:51.524951 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.524956 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.524961 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.524972 140244842182336 feature_extraction.cc:294]   Features:        639 (SIFT)
+I20261229 13:41:51.669687 140244842182336 feature_extraction.cc:270] Processed file [59/63]
+I20261229 13:41:51.669738 140244842182336 feature_extraction.cc:273]   Name:            img_e60ad088a06e.jpg
+I20261229 13:41:51.669745 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.669750 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.669758 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.669770 140244842182336 feature_extraction.cc:294]   Features:        1288 (SIFT)
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:51.899685 140244842182336 feature_extraction.cc:270] Processed file [60/63]
+I20261229 13:41:51.899734 140244842182336 feature_extraction.cc:273]   Name:            img_e93aeb0c4236.jpg
+I20261229 13:41:51.899741 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.899747 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.899755 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.899768 140244842182336 feature_extraction.cc:294]   Features:        1484 (SIFT)
+I20261229 13:41:51.928259 140244842182336 feature_extraction.cc:270] Processed file [61/63]
+I20261229 13:41:51.928287 140244842182336 feature_extraction.cc:273]   Name:            img_f4a733a5cd66.jpg
+I20261229 13:41:51.928292 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:51.928296 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:51.928312 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:51.928322 140244842182336 feature_extraction.cc:294]   Features:        564 (SIFT)
+I20261229 13:41:52.191698 140244842182336 feature_extraction.cc:270] Processed file [62/63]
+I20261229 13:41:52.191743 140244842182336 feature_extraction.cc:273]   Name:            img_fcc6d5a4e3e5.jpg
+I20261229 13:41:52.191749 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:52.191753 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:52.191758 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:52.191769 140244842182336 feature_extraction.cc:294]   Features:        571 (SIFT)
+I20261229 13:41:52.227246 140244842182336 feature_extraction.cc:270] Processed file [63/63]
+I20261229 13:41:52.227287 140244842182336 feature_extraction.cc:273]   Name:            img_f9e84d7999cd.jpg
+I20261229 13:41:52.227292 140244842182336 feature_extraction.cc:282]   Dimensions:      640 x 480
+I20261229 13:41:52.227297 140244842182336 feature_extraction.cc:285]   Camera:          #1 - SIMPLE_RADIAL
+I20261229 13:41:52.227302 140244842182336 feature_extraction.cc:289]   Focal Length:    525.00px (Prior)
+I20261229 13:41:52.227312 140244842182336 feature_extraction.cc:294]   Features:        1149 (SIFT)
+I20261229 13:41:52.233635 140245781706432 timer.cc:90] Elapsed time: 0.156 [minutes]
+I20261229 13:41:52.250504 140245781706432 feature_matching.cc:196] === Feature matching & geometric verification ===
+I20261229 13:41:52.250728 140245764925120 sift.cc:1685] Creating SIFT CPU feature matcher
+I20261229 13:41:52.250751 140244842182336 sift.cc:1685] Creating SIFT CPU feature matcher
+I20261229 13:41:52.250910 140245781706432 pairing.cc:181] Generating exhaustive image pairs...
+I20261229 13:41:52.250918 140245781706432 pairing.cc:214] Processing block [1/2, 1/2]
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:41:59.599278 140245781706432 feature_matching.cc:218] in 7.348s
+I20261229 13:41:59.599313 140245781706432 pairing.cc:214] Processing block [1/2, 2/2]
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:00.037540 140245781706432 feature_matching.cc:218] in 0.438s
+I20261229 13:42:00.037574 140245781706432 pairing.cc:214] Processing block [2/2, 1/2]
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:02.268576 140245781706432 feature_matching.cc:218] in 2.231s
+I20261229 13:42:02.268609 140245781706432 pairing.cc:214] Processing block [2/2, 2/2]
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:02.495845 140245781706432 feature_matching.cc:218] in 0.227s
+I20261229 13:42:02.495888 140245781706432 timer.cc:90] Elapsed time: 0.171 [minutes]
+I20261229 13:42:02.504608 140246654121664 incremental_pipeline.cc:353] Loading database
+I20261229 13:42:02.504681 140246654121664 database_cache.cc:82] Loading rigs...
+I20261229 13:42:02.504710 140246654121664 database_cache.cc:92]  1 in 0.000s
+I20261229 13:42:02.504717 140246654121664 database_cache.cc:100] Loading cameras...
+I20261229 13:42:02.504729 140246654121664 database_cache.cc:118]  1 in 0.000s
+I20261229 13:42:02.504732 140246654121664 database_cache.cc:126] Loading frames...
+I20261229 13:42:02.504786 140246654121664 database_cache.cc:136]  63 in 0.000s
+I20261229 13:42:02.504790 140246654121664 database_cache.cc:144] Loading matches...
+I20261229 13:42:02.505390 140246654121664 database_cache.cc:163]  381 in 0.001s
+I20261229 13:42:02.505394 140246654121664 database_cache.cc:171] Loading images...
+I20261229 13:42:02.506606 140246654121664 database_cache.cc:268]  63 in 0.001s (connected 63, loaded 63)
+I20261229 13:42:02.506620 140246654121664 database_cache.cc:282] Loading pose priors...
+I20261229 13:42:02.506628 140246654121664 database_cache.cc:290]  0 in 0.000s
+I20261229 13:42:02.506643 140246654121664 database_cache.cc:298] Building correspondence graph...
+I20261229 13:42:02.509211 140246654121664 database_cache.cc:327]  in 0.003s (ignored 0)
+I20261229 13:42:02.509226 140246654121664 timer.cc:90] Elapsed time: 0.000 [minutes]
+I20261229 13:42:02.509504 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:02.607529 140246654121664 incremental_pipeline.cc:492] Registering initial image pair #42 and #20
+I20261229 13:42:02.608265 140246654121664 incremental_pipeline.cc:510] Global bundle adjustment
+I20261229 13:42:02.619863 140246654121664 incremental_pipeline.cc:620] Registering image #27 (num_reg_frames=2)
+I20261229 13:42:02.619891 140246654121664 incremental_pipeline.cc:623] => Image sees 68 / 528 points
+I20261229 13:42:02.619927 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.619929 140246654121664 incremental_pipeline.cc:620] Registering image #28 (num_reg_frames=2)
+I20261229 13:42:02.619932 140246654121664 incremental_pipeline.cc:623] => Image sees 64 / 569 points
+I20261229 13:42:02.619969 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.619971 140246654121664 incremental_pipeline.cc:620] Registering image #24 (num_reg_frames=2)
+I20261229 13:42:02.619974 140246654121664 incremental_pipeline.cc:623] => Image sees 66 / 1329 points
+I20261229 13:42:02.620037 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620040 140246654121664 incremental_pipeline.cc:620] Registering image #50 (num_reg_frames=2)
+I20261229 13:42:02.620043 140246654121664 incremental_pipeline.cc:623] => Image sees 61 / 833 points
+I20261229 13:42:02.620085 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620087 140246654121664 incremental_pipeline.cc:620] Registering image #60 (num_reg_frames=2)
+I20261229 13:42:02.620090 140246654121664 incremental_pipeline.cc:623] => Image sees 53 / 1005 points
+I20261229 13:42:02.620140 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620144 140246654121664 incremental_pipeline.cc:620] Registering image #24 (num_reg_frames=2)
+I20261229 13:42:02.620147 140246654121664 incremental_pipeline.cc:623] => Image sees 66 / 1329 points
+I20261229 13:42:02.620150 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.620152 140246654121664 incremental_pipeline.cc:631] => Image sees 650 / 3219 correspondences
+I20261229 13:42:02.620211 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620214 140246654121664 incremental_pipeline.cc:620] Registering image #60 (num_reg_frames=2)
+I20261229 13:42:02.620228 140246654121664 incremental_pipeline.cc:623] => Image sees 53 / 1005 points
+I20261229 13:42:02.620231 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.620234 140246654121664 incremental_pipeline.cc:631] => Image sees 490 / 2677 correspondences
+I20261229 13:42:02.620279 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620282 140246654121664 incremental_pipeline.cc:620] Registering image #50 (num_reg_frames=2)
+I20261229 13:42:02.620284 140246654121664 incremental_pipeline.cc:623] => Image sees 61 / 833 points
+I20261229 13:42:02.620287 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.620290 140246654121664 incremental_pipeline.cc:631] => Image sees 421 / 2327 correspondences
+I20261229 13:42:02.620327 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620329 140246654121664 incremental_pipeline.cc:620] Registering image #28 (num_reg_frames=2)
+I20261229 13:42:02.620332 140246654121664 incremental_pipeline.cc:623] => Image sees 64 / 569 points
+I20261229 13:42:02.620342 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.620345 140246654121664 incremental_pipeline.cc:631] => Image sees 373 / 1680 correspondences
+I20261229 13:42:02.620378 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620380 140246654121664 incremental_pipeline.cc:620] Registering image #27 (num_reg_frames=2)
+I20261229 13:42:02.620383 140246654121664 incremental_pipeline.cc:623] => Image sees 68 / 528 points
+I20261229 13:42:02.620385 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.620388 140246654121664 incremental_pipeline.cc:631] => Image sees 300 / 1576 correspondences
+I20261229 13:42:02.620413 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.620415 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.626446 140246654121664 incremental_pipeline.cc:620] Registering image #27 (num_reg_frames=2)
+I20261229 13:42:02.626460 140246654121664 incremental_pipeline.cc:623] => Image sees 68 / 528 points
+I20261229 13:42:02.626491 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626494 140246654121664 incremental_pipeline.cc:620] Registering image #28 (num_reg_frames=2)
+I20261229 13:42:02.626496 140246654121664 incremental_pipeline.cc:623] => Image sees 64 / 569 points
+I20261229 13:42:02.626532 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626534 140246654121664 incremental_pipeline.cc:620] Registering image #24 (num_reg_frames=2)
+I20261229 13:42:02.626537 140246654121664 incremental_pipeline.cc:623] => Image sees 66 / 1329 points
+I20261229 13:42:02.626600 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626603 140246654121664 incremental_pipeline.cc:620] Registering image #50 (num_reg_frames=2)
+I20261229 13:42:02.626605 140246654121664 incremental_pipeline.cc:623] => Image sees 61 / 833 points
+I20261229 13:42:02.626648 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626664 140246654121664 incremental_pipeline.cc:620] Registering image #60 (num_reg_frames=2)
+I20261229 13:42:02.626667 140246654121664 incremental_pipeline.cc:623] => Image sees 53 / 1005 points
+I20261229 13:42:02.626716 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626721 140246654121664 incremental_pipeline.cc:620] Registering image #24 (num_reg_frames=2)
+I20261229 13:42:02.626723 140246654121664 incremental_pipeline.cc:623] => Image sees 66 / 1329 points
+I20261229 13:42:02.626733 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.626735 140246654121664 incremental_pipeline.cc:631] => Image sees 650 / 3219 correspondences
+I20261229 13:42:02.626792 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626795 140246654121664 incremental_pipeline.cc:620] Registering image #60 (num_reg_frames=2)
+I20261229 13:42:02.626798 140246654121664 incremental_pipeline.cc:623] => Image sees 53 / 1005 points
+I20261229 13:42:02.626800 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.626803 140246654121664 incremental_pipeline.cc:631] => Image sees 490 / 2677 correspondences
+I20261229 13:42:02.626847 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626850 140246654121664 incremental_pipeline.cc:620] Registering image #50 (num_reg_frames=2)
+I20261229 13:42:02.626852 140246654121664 incremental_pipeline.cc:623] => Image sees 61 / 833 points
+I20261229 13:42:02.626855 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.626864 140246654121664 incremental_pipeline.cc:631] => Image sees 421 / 2327 correspondences
+I20261229 13:42:02.626901 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626904 140246654121664 incremental_pipeline.cc:620] Registering image #28 (num_reg_frames=2)
+I20261229 13:42:02.626906 140246654121664 incremental_pipeline.cc:623] => Image sees 64 / 569 points
+I20261229 13:42:02.626909 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.626911 140246654121664 incremental_pipeline.cc:631] => Image sees 373 / 1680 correspondences
+I20261229 13:42:02.626944 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626946 140246654121664 incremental_pipeline.cc:620] Registering image #27 (num_reg_frames=2)
+I20261229 13:42:02.626949 140246654121664 incremental_pipeline.cc:623] => Image sees 68 / 528 points
+I20261229 13:42:02.626951 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:02.626954 140246654121664 incremental_pipeline.cc:631] => Image sees 300 / 1576 correspondences
+I20261229 13:42:02.626979 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:02.626992 140246654121664 incremental_pipeline.cc:826] Keeping successful reconstruction
+I20261229 13:42:02.627833 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:02.639471 140246654121664 incremental_pipeline.cc:492] Registering initial image pair #59 and #48
+I20261229 13:42:02.640485 140246654121664 incremental_pipeline.cc:510] Global bundle adjustment
+I20261229 13:42:02.654187 140246654121664 incremental_pipeline.cc:620] Registering image #31 (num_reg_frames=2)
+I20261229 13:42:02.654200 140246654121664 incremental_pipeline.cc:623] => Image sees 51 / 360 points
+I20261229 13:42:02.666820 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.671380 140246654121664 incremental_pipeline.cc:620] Registering image #41 (num_reg_frames=3)
+I20261229 13:42:02.671393 140246654121664 incremental_pipeline.cc:623] => Image sees 84 / 492 points
+I20261229 13:42:02.697571 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.705854 140246654121664 incremental_pipeline.cc:620] Registering image #34 (num_reg_frames=4)
+I20261229 13:42:02.705867 140246654121664 incremental_pipeline.cc:623] => Image sees 102 / 454 points
+I20261229 13:42:02.719214 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.728679 140246654121664 incremental_pipeline.cc:620] Registering image #22 (num_reg_frames=5)
+I20261229 13:42:02.728702 140246654121664 incremental_pipeline.cc:623] => Image sees 138 / 439 points
+I20261229 13:42:02.756054 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.768375 140246654121664 incremental_pipeline.cc:620] Registering image #7 (num_reg_frames=6)
+I20261229 13:42:02.768388 140246654121664 incremental_pipeline.cc:623] => Image sees 138 / 417 points
+I20261229 13:42:02.782440 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.797692 140246654121664 incremental_pipeline.cc:620] Registering image #38 (num_reg_frames=7)
+I20261229 13:42:02.797705 140246654121664 incremental_pipeline.cc:623] => Image sees 91 / 286 points
+I20261229 13:42:02.809836 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.853082 140246654121664 incremental_pipeline.cc:620] Registering image #15 (num_reg_frames=8)
+I20261229 13:42:02.853112 140246654121664 incremental_pipeline.cc:623] => Image sees 106 / 297 points
+I20261229 13:42:02.872794 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.900321 140246654121664 incremental_pipeline.cc:620] Registering image #5 (num_reg_frames=9)
+I20261229 13:42:02.900335 140246654121664 incremental_pipeline.cc:623] => Image sees 110 / 308 points
+I20261229 13:42:02.914421 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:02.950695 140246654121664 incremental_pipeline.cc:620] Registering image #35 (num_reg_frames=10)
+I20261229 13:42:02.950714 140246654121664 incremental_pipeline.cc:623] => Image sees 109 / 291 points
+I20261229 13:42:02.961252 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:02.993870 140246654121664 incremental_pipeline.cc:620] Registering image #44 (num_reg_frames=11)
+I20261229 13:42:02.993888 140246654121664 incremental_pipeline.cc:623] => Image sees 88 / 288 points
+I20261229 13:42:03.005683 140246654121664 incremental_pipeline.cc:620] Registering image #18 (num_reg_frames=12)
+I20261229 13:42:03.005696 140246654121664 incremental_pipeline.cc:623] => Image sees 64 / 355 points
+I20261229 13:42:03.014396 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.033673 140246654121664 incremental_pipeline.cc:620] Registering image #36 (num_reg_frames=13)
+I20261229 13:42:03.033686 140246654121664 incremental_pipeline.cc:623] => Image sees 79 / 448 points
+I20261229 13:42:03.045531 140246654121664 incremental_pipeline.cc:620] Registering image #4 (num_reg_frames=14)
+I20261229 13:42:03.045545 140246654121664 incremental_pipeline.cc:623] => Image sees 109 / 471 points
+I20261229 13:42:03.060560 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.138137 140246654121664 incremental_pipeline.cc:620] Registering image #19 (num_reg_frames=15)
+I20261229 13:42:03.138166 140246654121664 incremental_pipeline.cc:623] => Image sees 105 / 479 points
+I20261229 13:42:03.152306 140246654121664 incremental_pipeline.cc:620] Registering image #10 (num_reg_frames=16)
+I20261229 13:42:03.152319 140246654121664 incremental_pipeline.cc:623] => Image sees 110 / 410 points
+I20261229 13:42:03.166888 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.256280 140246654121664 incremental_pipeline.cc:620] Registering image #13 (num_reg_frames=17)
+I20261229 13:42:03.256308 140246654121664 incremental_pipeline.cc:623] => Image sees 113 / 420 points
+I20261229 13:42:03.282306 140246654121664 incremental_pipeline.cc:620] Registering image #30 (num_reg_frames=18)
+I20261229 13:42:03.282324 140246654121664 incremental_pipeline.cc:623] => Image sees 104 / 334 points
+I20261229 13:42:03.305159 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.349313 140246654121664 incremental_pipeline.cc:620] Registering image #37 (num_reg_frames=19)
+I20261229 13:42:03.349341 140246654121664 incremental_pipeline.cc:623] => Image sees 131 / 400 points
+I20261229 13:42:03.367431 140246654121664 incremental_pipeline.cc:620] Registering image #3 (num_reg_frames=20)
+I20261229 13:42:03.367457 140246654121664 incremental_pipeline.cc:623] => Image sees 105 / 440 points
+I20261229 13:42:03.378917 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.403913 140246654121664 incremental_pipeline.cc:620] Registering image #23 (num_reg_frames=21)
+I20261229 13:42:03.403940 140246654121664 incremental_pipeline.cc:623] => Image sees 64 / 163 points
+I20261229 13:42:03.417314 140246654121664 incremental_pipeline.cc:620] Registering image #42 (num_reg_frames=22)
+I20261229 13:42:03.417334 140246654121664 incremental_pipeline.cc:623] => Image sees 65 / 803 points
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:03.432282 140246654121664 incremental_pipeline.cc:620] Registering image #24 (num_reg_frames=23)
+I20261229 13:42:03.432308 140246654121664 incremental_pipeline.cc:623] => Image sees 109 / 1329 points
+I20261229 13:42:03.451335 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.479315 140246654121664 incremental_pipeline.cc:620] Registering image #60 (num_reg_frames=24)
+I20261229 13:42:03.479348 140246654121664 incremental_pipeline.cc:623] => Image sees 105 / 1005 points
+I20261229 13:42:03.502929 140246654121664 incremental_pipeline.cc:620] Registering image #63 (num_reg_frames=25)
+I20261229 13:42:03.502957 140246654121664 incremental_pipeline.cc:623] => Image sees 93 / 363 points
+I20261229 13:42:03.524332 140246654121664 incremental_pipeline.cc:620] Registering image #61 (num_reg_frames=26)
+I20261229 13:42:03.524347 140246654121664 incremental_pipeline.cc:623] => Image sees 81 / 181 points
+I20261229 13:42:03.537153 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.576916 140246654121664 incremental_pipeline.cc:620] Registering image #50 (num_reg_frames=27)
+I20261229 13:42:03.576946 140246654121664 incremental_pipeline.cc:623] => Image sees 98 / 833 points
+I20261229 13:42:03.607189 140246654121664 incremental_pipeline.cc:620] Registering image #58 (num_reg_frames=28)
+I20261229 13:42:03.607218 140246654121664 incremental_pipeline.cc:623] => Image sees 54 / 239 points
+I20261229 13:42:03.621794 140246654121664 incremental_pipeline.cc:620] Registering image #14 (num_reg_frames=29)
+I20261229 13:42:03.621822 140246654121664 incremental_pipeline.cc:623] => Image sees 46 / 322 points
+I20261229 13:42:03.630984 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.760128 140246654121664 incremental_pipeline.cc:620] Registering image #49 (num_reg_frames=30)
+I20261229 13:42:03.760159 140246654121664 incremental_pipeline.cc:623] => Image sees 48 / 171 points
+I20261229 13:42:03.771995 140246654121664 incremental_pipeline.cc:620] Registering image #33 (num_reg_frames=31)
+I20261229 13:42:03.772009 140246654121664 incremental_pipeline.cc:623] => Image sees 62 / 350 points
+I20261229 13:42:03.784726 140246654121664 incremental_pipeline.cc:620] Registering image #2 (num_reg_frames=32)
+I20261229 13:42:03.784739 140246654121664 incremental_pipeline.cc:623] => Image sees 62 / 305 points
+I20261229 13:42:03.795791 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:03.869469 140246654121664 incremental_pipeline.cc:620] Registering image #45 (num_reg_frames=33)
+I20261229 13:42:03.869504 140246654121664 incremental_pipeline.cc:623] => Image sees 39 / 108 points
+I20261229 13:42:03.885491 140246654121664 incremental_pipeline.cc:620] Registering image #39 (num_reg_frames=34)
+I20261229 13:42:03.885510 140246654121664 incremental_pipeline.cc:623] => Image sees 47 / 168 points
+I20261229 13:42:03.895445 140246654121664 incremental_pipeline.cc:620] Registering image #46 (num_reg_frames=35)
+I20261229 13:42:03.895457 140246654121664 incremental_pipeline.cc:623] => Image sees 50 / 247 points
+I20261229 13:42:03.905315 140246654121664 incremental_pipeline.cc:620] Registering image #62 (num_reg_frames=36)
+I20261229 13:42:03.905328 140246654121664 incremental_pipeline.cc:623] => Image sees 49 / 228 points
+I20261229 13:42:03.906112 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:03.906119 140246654121664 incremental_pipeline.cc:620] Registering image #56 (num_reg_frames=36)
+I20261229 13:42:03.906123 140246654121664 incremental_pipeline.cc:623] => Image sees 42 / 77 points
+I20261229 13:42:03.913089 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:03.988324 140246654121664 incremental_pipeline.cc:620] Registering image #32 (num_reg_frames=37)
+I20261229 13:42:03.988354 140246654121664 incremental_pipeline.cc:623] => Image sees 40 / 293 points
+I20261229 13:42:03.999485 140246654121664 incremental_pipeline.cc:620] Registering image #43 (num_reg_frames=38)
+I20261229 13:42:03.999501 140246654121664 incremental_pipeline.cc:623] => Image sees 48 / 264 points
+I20261229 13:42:04.012183 140246654121664 incremental_pipeline.cc:620] Registering image #29 (num_reg_frames=39)
+I20261229 13:42:04.012198 140246654121664 incremental_pipeline.cc:623] => Image sees 61 / 223 points
+I20261229 13:42:04.021626 140246654121664 incremental_pipeline.cc:620] Registering image #1 (num_reg_frames=40)
+I20261229 13:42:04.021638 140246654121664 incremental_pipeline.cc:623] => Image sees 94 / 213 points
+I20261229 13:42:04.031224 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:04.096905 140246654121664 incremental_pipeline.cc:620] Registering image #9 (num_reg_frames=41)
+I20261229 13:42:04.096934 140246654121664 incremental_pipeline.cc:623] => Image sees 94 / 217 points
+I20261229 13:42:04.109059 140246654121664 incremental_pipeline.cc:620] Registering image #47 (num_reg_frames=42)
+I20261229 13:42:04.109072 140246654121664 incremental_pipeline.cc:623] => Image sees 101 / 199 points
+I20261229 13:42:04.123370 140246654121664 incremental_pipeline.cc:620] Registering image #55 (num_reg_frames=43)
+I20261229 13:42:04.123382 140246654121664 incremental_pipeline.cc:623] => Image sees 113 / 212 points
+I20261229 13:42:04.136664 140246654121664 incremental_pipeline.cc:620] Registering image #26 (num_reg_frames=44)
+I20261229 13:42:04.136676 140246654121664 incremental_pipeline.cc:623] => Image sees 94 / 235 points
+I20261229 13:42:04.150944 140246654121664 incremental_pipeline.cc:620] Registering image #57 (num_reg_frames=45)
+I20261229 13:42:04.150959 140246654121664 incremental_pipeline.cc:623] => Image sees 84 / 116 points
+I20261229 13:42:04.161637 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:04.236116 140246654121664 incremental_pipeline.cc:620] Registering image #11 (num_reg_frames=46)
+I20261229 13:42:04.236149 140246654121664 incremental_pipeline.cc:623] => Image sees 60 / 186 points
+I20261229 13:42:04.251542 140246654121664 incremental_pipeline.cc:620] Registering image #6 (num_reg_frames=47)
+I20261229 13:42:04.251564 140246654121664 incremental_pipeline.cc:623] => Image sees 54 / 139 points
+I20261229 13:42:04.262900 140246654121664 incremental_pipeline.cc:620] Registering image #25 (num_reg_frames=48)
+I20261229 13:42:04.262919 140246654121664 incremental_pipeline.cc:623] => Image sees 66 / 124 points
+I20261229 13:42:04.274193 140246654121664 incremental_pipeline.cc:620] Registering image #16 (num_reg_frames=49)
+I20261229 13:42:04.274206 140246654121664 incremental_pipeline.cc:623] => Image sees 35 / 482 points
+I20261229 13:42:04.295850 140246654121664 incremental_pipeline.cc:620] Registering image #52 (num_reg_frames=50)
+I20261229 13:42:04.295867 140246654121664 incremental_pipeline.cc:623] => Image sees 77 / 222 points
+I20261229 13:42:04.306599 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:04.393269 140246654121664 incremental_pipeline.cc:620] Registering image #28 (num_reg_frames=51)
+I20261229 13:42:04.393303 140246654121664 incremental_pipeline.cc:623] => Image sees 72 / 569 points
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:04.439936 140246654121664 incremental_pipeline.cc:620] Registering image #27 (num_reg_frames=52)
+I20261229 13:42:04.439967 140246654121664 incremental_pipeline.cc:623] => Image sees 56 / 528 points
+I20261229 13:42:04.486510 140246654121664 incremental_pipeline.cc:620] Registering image #20 (num_reg_frames=53)
+I20261229 13:42:04.486538 140246654121664 incremental_pipeline.cc:623] => Image sees 31 / 359 points
+I20261229 13:42:04.486984 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:04.486990 140246654121664 incremental_pipeline.cc:620] Registering image #62 (num_reg_frames=53)
+I20261229 13:42:04.486994 140246654121664 incremental_pipeline.cc:623] => Image sees 126 / 228 points
+I20261229 13:42:04.500066 140246654121664 incremental_pipeline.cc:620] Registering image #20 (num_reg_frames=54)
+I20261229 13:42:04.500079 140246654121664 incremental_pipeline.cc:623] => Image sees 31 / 359 points
+I20261229 13:42:04.500564 140246654121664 incremental_pipeline.cc:646] => Could not register, trying another image.
+I20261229 13:42:04.500570 140246654121664 incremental_pipeline.cc:620] Registering image #20 (num_reg_frames=54)
+I20261229 13:42:04.500573 140246654121664 incremental_pipeline.cc:623] => Image sees 31 / 359 points
+I20261229 13:42:04.500576 140246654121664 incremental_pipeline.cc:629] Registering image with structure-less fallback
+I20261229 13:42:04.500579 140246654121664 incremental_pipeline.cc:631] => Image sees 1067 / 1067 correspondences
+I20261229 13:42:04.683220 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+W20261229 13:42:04.837024 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.841097 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.853928 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.857997 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.883750 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.890681 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.918888 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.922984 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+W20261229 13:42:04.946088 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.950157 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.971857 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.975974 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:04.998247 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.002310 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.015168 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.027933 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.031975 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.053687 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.066619 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+W20261229 13:42:05.070681 140246654121664 levenberg_marquardt_strategy.cc:123] Linear solver failure. Failed to compute a step: CHOLMOD warning: Matrix not positive definite.
+I20261229 13:42:05.204718 140246654121664 incremental_pipeline.cc:88] Retriangulation and Global bundle adjustment
+I20261229 13:42:05.414965 140246654121664 incremental_pipeline.cc:826] Keeping successful reconstruction
+I20261229 13:42:05.419642 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.423317 140246654121664 incremental_pipeline.cc:472] => No good initial image pair found.
+I20261229 13:42:05.423333 140246654121664 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+I20261229 13:42:05.423393 140246654121664 incremental_pipeline.cc:429] => Relaxing the initialization constraints.
+I20261229 13:42:05.423761 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.428151 140246654121664 incremental_pipeline.cc:472] => No good initial image pair found.
+I20261229 13:42:05.428172 140246654121664 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+I20261229 13:42:05.428241 140246654121664 incremental_pipeline.cc:442] => Relaxing the initialization constraints.
+I20261229 13:42:05.428537 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.432801 140246654121664 incremental_pipeline.cc:472] => No good initial image pair found.
+I20261229 13:42:05.432820 140246654121664 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+I20261229 13:42:05.432887 140246654121664 incremental_pipeline.cc:429] => Relaxing the initialization constraints.
+I20261229 13:42:05.433182 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+I20261229 13:42:05.448571 140246654121664 incremental_pipeline.cc:492] Registering initial image pair #21 and #53
+I20261229 13:42:05.448803 140246654121664 incremental_pipeline.cc:510] Global bundle adjustment
+I20261229 13:42:05.450530 140246654121664 incremental_pipeline.cc:791] Discarding reconstruction due to bad initial pair
+I20261229 13:42:05.450948 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.451186 140246654121664 incremental_pipeline.cc:472] => No good initial image pair found.
+I20261229 13:42:05.451197 140246654121664 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+I20261229 13:42:05.451242 140246654121664 incremental_pipeline.cc:442] => Relaxing the initialization constraints.
+I20261229 13:42:05.451471 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.460446 140246654121664 incremental_pipeline.cc:492] Registering initial image pair #51 and #12
+I20261229 13:42:05.460702 140246654121664 incremental_pipeline.cc:510] Global bundle adjustment
+I20261229 13:42:05.462678 140246654121664 incremental_pipeline.cc:791] Discarding reconstruction due to bad initial pair
+I20261229 13:42:05.463155 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.469082 140246654121664 incremental_pipeline.cc:492] Registering initial image pair #21 and #53
+I20261229 13:42:05.469277 140246654121664 incremental_pipeline.cc:510] Global bundle adjustment
+I20261229 13:42:05.471034 140246654121664 incremental_pipeline.cc:791] Discarding reconstruction due to bad initial pair
+I20261229 13:42:05.471475 140246654121664 incremental_pipeline.cc:465] Finding good initial image pair
+I20261229 13:42:05.471757 140246654121664 incremental_pipeline.cc:472] => No good initial image pair found.
+I20261229 13:42:05.471772 140246654121664 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+I20261229 13:42:05.471821 140246654121664 timer.cc:90] Elapsed time: 0.049 [minutes]
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /jobs/job_f3ad2d67d1c8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /projects/prj_f70086a48575/export HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/point_cloud/preview.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_c0a99e3a0f24.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/depth_maps/img_c0a99e3a0f24_preview.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_456f882ca6c0.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/depth_maps/img_456f882ca6c0_preview.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_0b6b4fe1c490.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42156 - "GET /rooms/room_ea98fa1b99a7/files/depth_maps/img_0b6b4fe1c490_preview.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47086 - "GET /projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47102 - "GET /projects/prj_f70086a48575 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47118 - "GET /viewer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47118 - "GET /static/vendor/three/build/three.module.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47138 - "GET /static/vendor/three/examples/jsm/loaders/GLTFLoader.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47152 - "GET /static/vendor/three/examples/jsm/loaders/PLYLoader.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /static/vendor/three/examples/jsm/controls/OrbitControls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47118 - "GET /static/vendor/three/examples/jsm/utils/BufferGeometryUtils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /static/vendor/three/examples/jsm/utils/SkeletonUtils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /static/vendor/three/build/three.core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /projects/prj_f70086a48575 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /rooms/room_ea98fa1b99a7/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47118 - "GET /rooms/room_ea98fa1b99a7/results HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47126 - "GET /rooms/room_ea98fa1b99a7/files/reconstruction/malla_fotogrametrica.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47118 - "GET /rooms/room_ea98fa1b99a7/files/point_cloud/dense.ply HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47138 - "GET /rooms/room_ea98fa1b99a7/files/reconstruction/architecture.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47164 - "GET /rooms/room_ea98fa1b99a7/files/camera_data.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47152 - "GET /rooms/room_ea98fa1b99a7/files/reconstruction/escena_juego.glb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_0b6b4fe1c490.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_86279a09c5aa.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_796a1172c17a.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_456f882ca6c0.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_c0a99e3a0f24.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_581b3ef766f6.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_7485aacbb765.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_5f037f6956ba.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_e4dc03ada591.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_a0c4ee562ee3.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_a7de0e3d2ae8.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_be49eeeeda2b.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_76ab724f7e7d.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_6fc7905a0aa8.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_2dcc00179aeb.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_e4037178d3bd.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_044866e45c8d.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_73553c91bed4.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_dc9fe5685166.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_fcc6d5a4e3e5.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_34fe251ab567.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_6779efef7279.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_18e42668538a.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_886ab5923858.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_e29dfe185f72.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_f4a733a5cd66.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_b32f0e7ae5ed.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_f9e84d7999cd.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_9d60caf039c3.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_e93aeb0c4236.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_72eb3705bfeb.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_c1fa126c1e26.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_5de92150bad8.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_72c7093c3de8.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_cc6b7456632b.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_5b112b11fdfb.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_492425096a39.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_4b01f6eb18fd.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_37a41c02068a.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_257516961f0b.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_c82ba7111f9d.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_dc736003421f.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_8b262f448b02.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_ce7e9d4ae481.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_5b251a4ee58f.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_74f52f30fa59.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_e60ad088a06e.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_9fe141520f6f.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_bb107dfbcbb7.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_7bf22a17ed71.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_5bd62e0d801d.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_86f66650d153.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_1bbda50fd4c5.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_477a80f935f9.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_183d12f08732.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_a2683837505b.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_82096cdc7161.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_537af5c7db2d.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50854 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_81bdee87b166.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50848 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_17abd6ed08c6.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50806 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_2fbe5175e37f.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50824 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_43cdf09e9d41.jpg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50818 - "GET /rooms/room_ea98fa1b99a7/files/annotated/img_0d4691ce3fa4.jpg HTTP/1.1" 200 OK

@@ -1,0 +1,235 @@
+{
+  "label": "0.2",
+  "engine_version": "0.2.0",
+  "images": 63,
+  "cameras": {
+    "registered": 55,
+    "mirrored_room_frame": false,
+    "scale_error": -0.0089,
+    "scale_error_note": "positivo = el modelo es más grande que la realidad",
+    "ate_m_after_scale": 0.0143,
+    "camera_error_median_m": 0.0098,
+    "cameras_off_by_more_than_30cm": 0,
+    "up_error_deg": 0.85
+  },
+  "depth": {
+    "images": 55,
+    "abs_rel_median": 0.0227,
+    "abs_rel_worst": 0.1702,
+    "note": "error relativo de la profundidad por foto después de corregir la escala global"
+  },
+  "reference": {
+    "structural_points_visible": 56782,
+    "structural_points_total": 78014
+  },
+  "dense_cloud": {
+    "points": 160096,
+    "median_error_m": 0.0262,
+    "p90_error_m": 0.1005,
+    "floating_fraction_gt_10cm": 0.1006,
+    "structural_coverage_10cm": 0.5247
+  },
+  "tsdf_mesh": {
+    "median_error_m": 0.0238,
+    "floating_fraction_gt_10cm": 0.0619,
+    "structural_coverage_10cm": 0.478
+  },
+  "architecture": {
+    "source": "architecture.glb",
+    "pieces": 7,
+    "plane_offsets_m": {
+      "piso": {
+        "metric": 0.014,
+        "after_scale": -0.001
+      },
+      "techo": {
+        "metric": 0.048,
+        "after_scale": 0.055
+      },
+      "pared x-": {
+        "metric": -0.078,
+        "after_scale": -0.099
+      },
+      "pared x+": {
+        "metric": -0.074,
+        "after_scale": -0.051
+      },
+      "pared z-": {
+        "metric": 0.024,
+        "after_scale": 0.0
+      },
+      "pared z+": {
+        "metric": -0.023,
+        "after_scale": -0.002
+      }
+    },
+    "planes_found": "6 de 6",
+    "mean_abs_plane_error_m": 0.044,
+    "mean_abs_plane_error_after_scale_m": 0.035,
+    "structural_coverage_10cm": 0.9204,
+    "structural_coverage_10cm_metric": 0.9603,
+    "surface_far_from_reference_fraction": 0.0025,
+    "closed_surface": true,
+    "open_pieces": [],
+    "boundary_edges": 0,
+    "floating_pieces": []
+  },
+  "openings": {
+    "reference": 2,
+    "found": 1,
+    "matched": [
+      {
+        "reference": "ventana",
+        "found_as": "puerta",
+        "width_m": 1.35,
+        "height_m": 2.3,
+        "reference_width_m": 2.16,
+        "reference_height_m": 2.18
+      },
+      {
+        "reference": "puerta",
+        "found_as": null
+      }
+    ]
+  },
+  "objects": {
+    "reported": 16,
+    "placed_in_3d": 10,
+    "without_position": 6,
+    "reference_visible": 12,
+    "reference_visible_ids": [
+      "sofa_a",
+      "sofa_b",
+      "aparador",
+      "tv",
+      "mesa_ratona",
+      "silla_a",
+      "silla_b",
+      "lampara_a",
+      "lampara_b",
+      "planta",
+      "cortinas",
+      "bowl"
+    ],
+    "found": 8,
+    "omitted": [],
+    "not_detectable_with_current_model": [
+      "aparador",
+      "lampara_a",
+      "lampara_b",
+      "cortinas"
+    ],
+    "duplicates": 1,
+    "false_positives": [
+      "obj_005 vase"
+    ],
+    "mean_position_error_m": 0.22,
+    "floating_or_sunken": [],
+    "matches": [
+      {
+        "reference": "sofa_b",
+        "found": "obj_001",
+        "class": "couch",
+        "position_error_m": 0.186,
+        "position_error_metric_m": 0.202,
+        "size_error_m": [
+          0.16,
+          0.04,
+          0.25
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "silla_b",
+        "found": "obj_002",
+        "class": "chair",
+        "position_error_m": 0.043,
+        "position_error_metric_m": 0.061,
+        "size_error_m": [
+          0.16,
+          0.18,
+          0.22
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "silla_a",
+        "found": "obj_003",
+        "class": "chair",
+        "position_error_m": 0.478,
+        "position_error_metric_m": 0.455,
+        "size_error_m": [
+          0.12,
+          0.03,
+          0.09
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "sofa_a",
+        "found": "obj_006",
+        "class": "couch",
+        "position_error_m": 0.311,
+        "position_error_metric_m": 0.327,
+        "size_error_m": [
+          0.31,
+          0.24,
+          0.36
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "mesa_ratona",
+        "found": "obj_007",
+        "class": "dining table",
+        "position_error_m": 0.014,
+        "position_error_metric_m": 0.014,
+        "size_error_m": [
+          0.04,
+          0.15,
+          0.04
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "planta",
+        "found": "obj_009",
+        "class": "potted plant",
+        "position_error_m": 0.567,
+        "position_error_metric_m": 0.543,
+        "size_error_m": [
+          0.31,
+          0.19,
+          0.35
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "tv",
+        "found": "obj_012",
+        "class": "tv",
+        "position_error_m": 0.112,
+        "position_error_metric_m": 0.096,
+        "size_error_m": [
+          0.16,
+          0.07,
+          0.15
+        ],
+        "extra_copies": 0
+      },
+      {
+        "reference": "bowl",
+        "found": "obj_014",
+        "class": "bowl",
+        "position_error_m": 0.046,
+        "position_error_metric_m": 0.045,
+        "size_error_m": [
+          0.1,
+          0.05,
+          0.11
+        ],
+        "extra_copies": 1
+      }
+    ]
+  }
+}
