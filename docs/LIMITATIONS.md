@@ -1,4 +1,4 @@
-# Limitaciones conocidas (v0.1.0)
+# Limitaciones conocidas (v0.2.0)
 
 ## Captura (teléfono)
 
@@ -44,8 +44,43 @@
 
 - COLMAP necesita textura y movimiento: paredes lisas, poca luz o girar en el lugar hacen que falle
   o ubique pocas fotos. En ese caso el motor lo dice y entrega igual reconocimiento y profundidad.
-- La nube densificada combina profundidad monocular alineada: es aproximada y puede tener "capas"
-  duplicadas en paredes.
+- La nube densa de la 0.2 sale de la fusión TSDF: tiene muchos menos puntos flotantes (8 % contra 18 %)
+  pero cubre menos superficie que la de la 0.1 (48 % contra 87 % de la superficie estructural vista),
+  porque descarta lo que no coincide entre fotos y lo que se vio en menos de 3 fotos.
+- Una foto que COLMAP ubica mal se detecta (casi no coincide con sus vecinas) y se deja afuera de la
+  reconstrucción; se avisa en las notas.
+
+## Arquitectura (0.2)
+
+- Sólo paredes **perpendiculares entre sí** (habitaciones rectangulares, en L, en U, etc.). Paredes en
+  ángulo, curvas, techos inclinados, escaleras y desniveles no se reconstruyen todavía.
+- Una pared que casi no aparece en las fotos queda **estimada** (naranja en el visor). Si se cargaron
+  ancho y largo, se ubica con esas medidas; si no, en el borde de lo observado.
+- **Aberturas**: se detectan cuando las fotos ven a través de la pared (otro ambiente, el exterior).
+  Una puerta **cerrada** al ras de la pared casi no se distingue: se busca su marco en la textura y,
+  si aparece, se marca con confianza baja. En el living de prueba la puerta cerrada no se encontró y
+  la ventana de 3 hojas apareció como una ventana más chica (0,75 × 1,04 m contra 2,16 × 2,18 m).
+- **Columnas**: sólo las que van del piso al techo y no están pegadas a una pared.
+- Una pared de vidrio o un espejo pueden aparecer como abertura.
+- La escala sigue dependiendo de las medidas cargadas (o, sin medidas, de suponer el teléfono a 1,40 m
+  del piso, con confianza baja).
+
+## Muebles (0.2)
+
+- Los modelos son **procedurales** (sofá, silla, mesa, cama, armario, televisor, escritorio, lámpara y
+  otros): tienen las medidas, la posición, el giro y el color estimados, pero no copian la forma real.
+- El detector sigue siendo COCO: **armario, escritorio y lámpara** tienen modelo en la biblioteca, pero el
+  detector todavía no los reconoce (no son clases de COCO). Para eso hace falta un detector con más
+  clases (por ejemplo uno entrenado con Objects365) con licencia compatible.
+- El frente de cada mueble se infiere (contrario a la pared más cercana o hacia el centro); puede quedar
+  al revés en muebles en el medio de la habitación.
+- Un objeto visto en una foto que COLMAP no ubicó queda sin posición y puede repetir otro de la lista.
+
+## Texturas e iluminación (0.2)
+
+- Las texturas de paredes, piso y techo salen de las fotos y **conservan la luz del momento**. La versión
+  "plana" quita la luz de baja frecuencia de forma aproximada; no es una separación física.
+- Lo que ninguna foto vio queda con el color medio de la superficie.
 - Procesar ~60 fotos tarda ~2 minutos en una PC de escritorio y ~5 minutos en una máquina de 2 núcleos.
   Todo corre en CPU (sin GPU).
 
@@ -58,6 +93,7 @@
 
 ## Exportación
 
-- El GLB usa muebles procedurales simples (no copia la forma real). Sin medidas cargadas no se genera.
+- `escena_juego.glb` está pensado para Godot 4: los sufijos `-colonly` y `-navmesh` y los `extras`
+  (metadatos) se leen al importar en Godot 4.3 o posterior. No se probó todavía dentro de Godot.
 - El ZIP no incluye las fotos originales salvo que se pida por API (`include_photos=true`); la app no
   ofrece esa opción todavía.

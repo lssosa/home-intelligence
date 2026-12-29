@@ -160,9 +160,14 @@ def tsdf(views: list[View], voxel: float, trunc: float, exclude_objects: bool = 
     import open3d as o3d
     import open3d.core as o3c
     dev = o3c.Device("CPU:0")
+    res = 16
+    # memoria: se reservan sólo los bloques que tocan las superficies vistas (antes se reservaban
+    # 60.000 bloques fijos, unos 5 GB, y una PC con poca RAM se quedaba sin memoria)
+    count = _estimate_blocks(views, voxel * res, trunc)
     vbg = o3d.t.geometry.VoxelBlockGrid(
         attr_names=("tsdf", "weight", "color"), attr_dtypes=(o3c.float32, o3c.float32, o3c.float32),
-        attr_channels=((1), (1), (3)), voxel_size=voxel, block_resolution=16, block_count=60000, device=dev)
+        attr_channels=((1), (1), (3)), voxel_size=voxel, block_resolution=res,
+        block_count=int(count * 1.5) + 2000, device=dev)
     for v in views:
         d = v.depth.copy()
         if exclude_objects:
@@ -181,6 +186,20 @@ def tsdf(views: list[View], voxel: float, trunc: float, exclude_objects: bool = 
         blocks = vbg.compute_unique_block_coordinates(depth, K, E, 1.0, depth_trunc, trunc_voxel_multiplier=trunc / voxel)
         vbg.integrate(blocks, depth, color, K, K, E, 1.0, depth_trunc, trunc_voxel_multiplier=trunc / voxel)
     return vbg
+
+
+def _estimate_blocks(views, block: float, trunc: float) -> int:
+    keys = set()
+    for v in views:
+        P, _, _ = backproject(v, 4)
+        if len(P) == 0:
+            continue
+        for off in (-trunc, 0.0, trunc):
+            d = P - v.center
+            d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+            q = np.floor((P + d * off) / block).astype(np.int64)
+            keys.update(map(tuple, np.unique(q, axis=0)))
+    return max(1000, len(keys))
 
 
 def clean_mesh(mesh, min_fraction: float = 0.002):
@@ -213,12 +232,14 @@ def run(views: list[View], metric: bool, extent: float) -> dict:
     mesh = vol_all.extract_triangle_mesh(weight_threshold=WEIGHT_MIN).to_legacy()
     mesh, islands = clean_mesh(mesh)
     mesh.compute_vertex_normals()
+    full_pc = vol_all.extract_point_cloud(weight_threshold=WEIGHT_MIN).to_legacy()
+    del vol_all
     vol_struct = tsdf(views, voxel, trunc, exclude_objects=True)
     struct_pc = vol_struct.extract_point_cloud(weight_threshold=WEIGHT_MIN).to_legacy()
+    del vol_struct
     if len(struct_pc.points) and not struct_pc.has_normals():
         import open3d as o3d
         struct_pc.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=4 * voxel, max_nn=30))
-    full_pc = vol_all.extract_point_cloud(weight_threshold=WEIGHT_MIN).to_legacy()
     kept = [v.stats.get("kept_fraction", 0) for v in views]
     return {"mesh": mesh, "structure_cloud": struct_pc, "cloud": full_pc, "voxel": voxel,
             "stats": {"views": len(views), "voxel_m" if metric else "voxel": voxel,

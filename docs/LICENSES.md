@@ -28,7 +28,17 @@ entrenó nada desde cero.
 | onnxruntime | MIT | — | Integrado. |
 | FastAPI / Uvicorn / Pydantic | MIT / BSD-3 / MIT | — | Integrado. |
 | trimesh | MIT | — | Integrado. |
+| manifold3d (0.2) | Apache-2.0 | — | Integrado: operaciones booleanas que garantizan sólidos cerrados (paredes con huecos). |
+| Shapely (0.2) | BSD-3-Clause | — | Integrado: planta, huellas de muebles, superficie transitable. |
+| mapbox-earcut (0.2) | ISC | — | Integrado: triangulación de polígonos (lo usa trimesh). |
+| three.js (visor) | MIT | — | Incluido en `engine/hie/static/vendor/three` (sin internet). |
 | NumPy / SciPy / Pillow | BSD-3 / BSD-3 / MIT-CMU (HPND) | — | Integrado. |
+
+## Modelos 3D de muebles (0.2)
+
+Los 17 modelos de la biblioteca (`hie/modules/furniture_library.py`) son procedurales y están escritos
+en este proyecto: no se descargó ningún modelo de terceros, así que no hay licencias externas que
+cumplir. Si más adelante se suman modelos libres (por ejemplo CC0), van aparte y con su licencia.
 
 ## App Android
 
