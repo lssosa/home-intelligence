@@ -14,6 +14,14 @@ adb install -r -g android/app/build/outputs/apk/debug/app-universal-debug.apk
 adb install -r android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w -r -e serverUrl 10.0.2.2:8765 -e photos 8 \
   -e class $APP.EndToEndTest $APP.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-instrument.txt
+# La cámara virtual del emulador a veces no entrega cuadros en el primer intento: se reintenta una vez (queda en el registro).
+if ! grep -q "OK (1 test)" e2e-instrument.txt; then
+  echo "reintento de la prueba de fotos (cámara virtual del emulador)"
+  cp e2e-instrument.txt e2e-instrument-intento1.txt
+  adb shell am force-stop $APP; sleep 20
+  adb shell am instrument -w -r -e serverUrl 10.0.2.2:8765 -e photos 8 \
+    -e class $APP.EndToEndTest $APP.test/androidx.test.runner.AndroidJUnitRunner | tee e2e-instrument.txt
+fi
 # 0.3: escaneo en vivo, EXPLORE y reapertura, sin red (sin PC ni internet)
 adb shell svc wifi disable || true
 adb shell svc data disable || true
