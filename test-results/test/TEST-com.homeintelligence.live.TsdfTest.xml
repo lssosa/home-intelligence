@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.homeintelligence.live.TsdfTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-29T21:25:22.098Z" hostname="runnervmee2he" time="0.593">
+  <properties/>
+  <testcase name="livingRoomFusionSpeedAndExtent" classname="com.homeintelligence.live.TsdfTest" time="0.562"/>
+  <testcase name="planeIsMeshedWhereItIs" classname="com.homeintelligence.live.TsdfTest" time="0.031"/>
+  <system-out><![CDATA[fusión: 32 cuadros, 1 ms por cuadro, 1578 bloques, malla 37860 triángulos en 48 ms
+plano: 4161 vértices, z medio -2.000, normal z media 1.00
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

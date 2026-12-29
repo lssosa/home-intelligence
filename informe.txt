@@ -1,0 +1,19 @@
+cuadro 27/156: 766 bloques, 32384 triángulos, paredes 1/4, piso true, techo false, aberturas 0, objetos 2, piso visto 40 %
+cuadro 53/156: 858 bloques, 46346 triángulos, paredes 2/4, piso true, techo true, aberturas 0, objetos 2, piso visto 49 %
+cuadro 105/156: 1614 bloques, 93762 triángulos, paredes 4/4, piso true, techo true, aberturas 0, objetos 4, piso visto 42 %
+cuadro 156/156: 1780 bloques, 124278 triángulos, paredes 6/6, piso true, techo true, aberturas 0, objetos 7, piso visto 70 %
+tiempos medios por llamada (PC): integrar 3 ms, mallar 27 ms, arquitectura 36 ms, detección+objetos 120 ms
+finalizar: Fusionando la geometría pendiente (10 %)
+finalizar: Consolidando paredes, piso y techo (35 %)
+finalizar: Resolviendo muebles duplicados y refinando (60 %)
+finalizar: Generando colisiones y superficie transitable (80 %)
+finalizar: Listo (100 %)
+giro de la habitación: 0.3° (referencia alineada con los ejes: 0 o ±90)
+error por superficie (m): x- 0.007, x+ 0.009, z- -0.003, z+ 0.020, piso 0.013, techo -0.012
+paredes: pared_01 medida 4.92 m, pared_02 medida 4.98 m, pared_03 medida 4.40 m, pared_04 medida 0.10 m, pared_05 medida 0.52 m, pared_06 medida 4.88 m
+aberturas: abertura 0.60x0.80 (media)
+notas: 
+objetos: obj_001 sofá 1.89x0.82x0.92 en (1.80, 0.86) obs 16, obj_002 silla 0.66x0.75x0.52 en (0.91, 2.40) obs 7, obj_004 televisor 0.86x0.58x0.17 en (-2.38, 0.85) obs 2, obj_005 silla 0.90x0.92x0.45 en (-1.97, 2.06) obs 3, obj_006 sofá 1.80x0.86x0.86 en (-0.26, -1.25) obs 4, obj_007 mesa 1.39x0.52x1.09 en (-0.21, 0.73) obs 8, obj_010 vase 0.36x0.33x0.26 en (-2.17, 0.77) obs 1
+guardado: architecture.json 1 KB, escena_juego.glb 4849 KB, fused.bin 4597 KB, objects.json 2 KB, scan.json 0 KB, scene.bin 217 KB, trajectory.json 13 KB
+EXPLORE arranca en (1.50, -1.42) mirando -144°
+recorrido de 400 pasos con colisiones: nunca salió de la habitación

@@ -1,0 +1,5 @@
+teléfono simulado: 156 cuadros, profundidad con error de escala y ruido, pose con temblor y deriva
+error por pared (m): x- -0.015, x+ 0.014, z- -0.010, z+ 0.004
+cambios en la cantidad de paredes durante el escaneo: 1; techo visto desde el cuadro 12, perdido después 0 veces
+objetos: sofá (1.83, 0.92) 1.88 m, silla (0.95, 2.45) 0.79 m, televisor (-2.36, 0.90) 0.76 m, silla (-1.92, 2.15) 0.90 m, vase (-2.13, 0.78) 0.45 m, sofá (-0.25, -1.37) 1.79 m, planta (-2.08, -0.57) 1.20 m, mesa (-0.22, 0.71) 1.40 m
+duplicados: 0; fuera de la habitación: 0
