@@ -8,6 +8,8 @@ echo === Home Intelligence Engine: instalacion ===
 echo.
 REM Usa el Python que ya tengas: 3.14, 3.13 o 3.12 (no hace falta bajar de version).
 set "PYV="
+REM Opcional: forzar una version, por ejemplo  install.bat 3.12
+if not "%~1"=="" py -%~1 -c "import sys" >nul 2>nul && set "PYV=%~1"
 where py >nul 2>nul
 if errorlevel 1 goto nopython
 for %%v in (3.14 3.13 3.12) do (

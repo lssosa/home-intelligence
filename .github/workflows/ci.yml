@@ -36,7 +36,7 @@ jobs:
       - name: Instalar con install.bat (igual que en la PC del usuario)
         shell: cmd
         run: |
-          echo. | call install.bat > install.log 2>&1
+          echo. | call install.bat ${{ matrix.python }} > install.log 2>&1
           type install.log
           findstr /C:"Usando Python ${{ matrix.python }}" install.log || exit /b 1
           findstr /C:"Instalacion completa" install.log || exit /b 1
