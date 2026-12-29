@@ -1,3 +1,6 @@
+import java.net.URI
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -87,10 +90,10 @@ val modelFile = layout.projectDirectory.file("src/main/assets/models/yolox_tiny.
 val downloadModels by tasks.registering {
     outputs.file(modelFile)
     doLast {
-        fun sha(f: java.io.File) = java.security.MessageDigest.getInstance("SHA-256").digest(f.readBytes()).joinToString("") { "%02x".format(it) }
+        fun sha(f: File) = MessageDigest.getInstance("SHA-256").digest(f.readBytes()).joinToString("") { "%02x".format(it) }
         if (modelFile.exists() && sha(modelFile) == modelSha) return@doLast
         modelFile.parentFile.mkdirs()
-        java.net.URI(modelUrl).toURL().openStream().use { i -> modelFile.outputStream().use { o -> i.copyTo(o) } }
+        URI(modelUrl).toURL().openStream().use { i -> modelFile.outputStream().use { o -> i.copyTo(o) } }
         check(sha(modelFile) == modelSha) { "SHA-256 del modelo no coincide" }
     }
 }
