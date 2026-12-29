@@ -45,7 +45,7 @@ android {
             isEnable = true
             reset()
             include("arm64-v8a", "x86_64")
-            isUniversalApk = false
+            isUniversalApk = true   // el universal es el que se prueba en el emulador
         }
     }
 }
