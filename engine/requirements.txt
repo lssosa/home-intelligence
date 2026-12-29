@@ -1,4 +1,4 @@
-# Home Intelligence Engine — dependencias probadas con Python 3.12 (Windows y Linux).
+# Home Intelligence Engine — dependencias probadas con Python 3.12 y 3.14 (Windows) y 3.12 (Linux).
 fastapi==0.170.1
 uvicorn[standard]==0.58.0
 python-multipart==0.0.37

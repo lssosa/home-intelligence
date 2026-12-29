@@ -12,9 +12,13 @@ on:
 
 jobs:
   engine-windows:
-    name: Motor en Windows (instalación + prueba completa)
+    name: Motor en Windows con Python ${{ matrix.python }} (install.bat + prueba completa)
     runs-on: windows-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.14", "3.12"]
     defaults:
       run:
         working-directory: engine
@@ -22,29 +26,33 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
+      - name: Pythons visibles para el lanzador py
+        run: py -0p
       - uses: actions/cache@v4
         with:
           path: engine/models
           key: models-${{ hashFiles('engine/hie/models_catalog.py') }}
-      - name: Instalar dependencias
-        run: python -m pip install -r requirements.txt pytest
-      - name: Descargar modelos (verifica SHA-256)
-        run: python -m hie.models_catalog
+      - name: Instalar con install.bat (igual que en la PC del usuario)
+        shell: cmd
+        run: |
+          echo. | call install.bat > install.log 2>&1
+          type install.log
+          findstr /C:"Usando Python ${{ matrix.python }}" install.log || exit /b 1
+          findstr /C:"Instalacion completa" install.log || exit /b 1
       - name: Pruebas de la API
-        run: python -m pytest -q tests/test_api.py
+        run: .venv\Scripts\python -m pip install -q pytest; .venv\Scripts\python -m pytest -q tests/test_api.py
       - name: Datos de prueba
-        run: python ../.github/scripts/prepare_test_images.py ../test_images
+        run: .venv\Scripts\python ../.github/scripts/prepare_test_images.py ../test_images
       - name: Prueba completa del motor (63 fotos de un living)
-        run: python tests/e2e_local.py --images ../test_images/livingroom --focal-px 525 --dims 5.4 8.9 3.0 --out e2e_out
+        run: .venv\Scripts\python tests/e2e_local.py --images ../test_images/livingroom --focal-px 525 --dims 5.4 8.9 3.0 --out e2e_out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: engine-windows-results
+          name: engine-windows-${{ matrix.python }}
           path: |
+            engine/install.log
             engine/e2e_out/results.json
-            engine/e2e_out/*.png
-            engine/e2e_out/*.jpg
 
   android:
     name: APK + prueba de punta a punta en emulador

@@ -16,8 +16,8 @@ Todo corre en tu teléfono y tu PC. No hay servicios pagos ni servidores externo
 
 ### 1. Motor en la PC
 
-1. Instalá **Python 3.12** desde <https://www.python.org/downloads/> (marcá "Add python.exe to PATH"),
-   o en una terminal: `winget install Python.Python.3.12`.
+1. Necesitás **Python 3.12, 3.13 o 3.14** (probado con 3.12 y 3.14). Si ya tenés uno, no hace falta
+   instalar otro. Si no, instalalo desde <https://www.python.org/downloads/> marcando "Add python.exe to PATH".
 2. Abrí la carpeta `engine` y ejecutá **`install.bat`**. Crea un entorno aislado (`engine\.venv`),
    instala las dependencias y descarga los modelos (unos 190 MB; se verifica el SHA-256 de cada uno).
 3. Ejecutá **`Iniciar motor.bat`**. La ventana muestra la dirección para el teléfono, por ejemplo

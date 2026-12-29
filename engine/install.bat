@@ -6,14 +6,21 @@ set PYTHONUTF8=1
 echo.
 echo === Home Intelligence Engine: instalacion ===
 echo.
+REM Usa el Python que ya tengas: 3.14, 3.13 o 3.12 (no hace falta bajar de version).
+set "PYV="
 where py >nul 2>nul
 if errorlevel 1 goto nopython
-py -3.12 -c "import sys; print(sys.version)" >nul 2>nul
-if errorlevel 1 goto nopython
+for %%v in (3.14 3.13 3.12) do (
+  if not defined PYV (
+    py -%%v -c "import sys" >nul 2>nul && set "PYV=%%v"
+  )
+)
+if not defined PYV goto nopython
+echo Usando Python %PYV%
 
 if not exist .venv (
-  echo Creando entorno de Python 3.12 en .venv ...
-  py -3.12 -m venv .venv || goto fail
+  echo Creando entorno de Python %PYV% en .venv ...
+  py -%PYV% -m venv .venv || goto fail
 )
 call .venv\Scripts\activate.bat || goto fail
 python -m pip install --upgrade pip || goto fail
@@ -27,9 +34,8 @@ pause
 exit /b 0
 
 :nopython
-echo No se encontro Python 3.12.
-echo Instalalo desde https://www.python.org/downloads/ (version 3.12, marcando "Add python.exe to PATH")
-echo o con este comando en una terminal:  winget install Python.Python.3.12
+echo No se encontro Python 3.12, 3.13 ni 3.14.
+echo Instalalo desde https://www.python.org/downloads/ marcando "Add python.exe to PATH"
 echo y despues volve a abrir install.bat.
 pause
 exit /b 1
