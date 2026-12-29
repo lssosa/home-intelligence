@@ -284,12 +284,25 @@ def fit_inverse_depth(d: np.ndarray, z: np.ndarray, iters: int = 200, tol: float
 
 
 def save_ply(path: Path, pts: np.ndarray, cols: np.ndarray) -> None:
-    import open3d as o3d
-    pc = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(pts.astype(np.float64)))
-    if cols is not None and len(cols):
-        pc.colors = o3d.utility.Vector3dVector(cols.astype(np.float64) / 255.0)
+    """PLY binario con coordenadas float32 (lo leen Open3D, Blender, Godot y el visor web)."""
+    pts = np.asarray(pts, dtype=np.float32).reshape(-1, 3)
+    has_col = cols is not None and len(cols) == len(pts)
+    dt = [("x", "<f4"), ("y", "<f4"), ("z", "<f4")]
+    if has_col:
+        dt += [("red", "u1"), ("green", "u1"), ("blue", "u1")]
+    arr = np.empty(len(pts), dtype=dt)
+    arr["x"], arr["y"], arr["z"] = pts[:, 0], pts[:, 1], pts[:, 2]
+    head = ["ply", "format binary_little_endian 1.0", "comment Home Intelligence",
+            f"element vertex {len(pts)}", "property float x", "property float y", "property float z"]
+    if has_col:
+        c = np.clip(np.asarray(cols), 0, 255).astype(np.uint8).reshape(-1, 3)
+        arr["red"], arr["green"], arr["blue"] = c[:, 0], c[:, 1], c[:, 2]
+        head += ["property uchar red", "property uchar green", "property uchar blue"]
+    head.append("end_header")
     path.parent.mkdir(parents=True, exist_ok=True)
-    o3d.io.write_point_cloud(str(path), pc)
+    with open(path, "wb") as f:
+        f.write(("\n".join(head) + "\n").encode("ascii"))
+        f.write(arr.tobytes())
 
 
 def clean_cloud(pts: np.ndarray, cols: np.ndarray, voxel: float):

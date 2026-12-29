@@ -238,6 +238,10 @@ class Viewer {
     const cloudFile = pc.dense?.file || pc.sparse?.file;
     if (cloudFile) {
       const geo = await new PLYLoader().loadAsync(file(id, cloudFile));
+      // WebGL no acepta datos de 64 bits (PLY con "double" de versiones anteriores del motor)
+      for (const [name, attr] of Object.entries(geo.attributes)) {
+        if (attr.array instanceof Float64Array) geo.setAttribute(name, new THREE.Float32BufferAttribute(Float32Array.from(attr.array), attr.itemSize));
+      }
       const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: pc.dense ? 0.018 : 0.04, vertexColors: geo.hasAttribute('color'), sizeAttenuation: true }));
       this.groups.cloud.add(pts);
       geo.computeBoundingBox(); this.bbox = geo.boundingBox.clone();
@@ -346,6 +350,7 @@ function renderDepth(room, res) {
   $('#tdep').querySelectorAll('img').forEach(i => i.onclick = () => showLightbox(i.src));
 }
 
+const cap = t => t ? t[0].toUpperCase() + t.slice(1).replace(/\.$/, '') : '';
 function renderReport(project, room, res) {
   const rec = res.reconstruction || {}, sc = rec.scale;
   const recs = res.capture?.recommendations || [];
@@ -363,7 +368,7 @@ function renderReport(project, room, res) {
       <div class="row">Modelo GLB <b>${rec.glb?.ok ? `habitación + ${rec.glb.objects_placed} muebles` : esc(rec.glb?.reason || 'no generado')}</b></div>
       ${rec.reason ? `<div class="row">${esc(rec.reason)}</div>` : ''}
     </div>
-    <div class="box"><h3>Recomendaciones de captura</h3>${recs.length ? recs.slice(0, 30).map(r => `<div class="row">Foto ${r.image_index + 1}: ${esc(r.action)}. ${esc(r.reason)}</div>`).join('') : '<div class="row">Todas las fotos pasaron el control.</div>'}</div>
+    <div class="box"><h3>Recomendaciones de captura</h3>${recs.length ? recs.slice(0, 30).map(r => `<div class="row">Foto ${r.image_index + 1}: ${esc(cap(r.action))}. ${esc(cap(r.reason))}.</div>`).join('') : '<div class="row">Todas las fotos pasaron el control.</div>'}</div>
     <div class="box"><h3>Notas del motor</h3>${res.notes.map(n => `<div class="row">${esc(n)}</div>`).join('')}</div>
     <div class="box"><h3>Modelos y tiempos</h3>
       <div class="row">Detector <b>${esc(res.models?.detector?.name)} · ${esc(res.models?.detector?.weights_license)}</b></div>

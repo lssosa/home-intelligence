@@ -24,6 +24,10 @@ Todo corre en tu teléfono y tu PC. No hay servicios pagos ni servidores externo
    `http://192.168.0.23:8765`.
 4. Si Windows pregunta por el Firewall, permití el acceso en **Redes privadas**.
 
+Al iniciar, el motor abre el **visor de resultados** en el navegador de la PC
+(`http://localhost:8765/viewer`): vista 3D girable (nube de puntos, muebles, paredes), tabla de objetos,
+fotos anotadas, profundidad, informe y descargas. Funciona sin internet.
+
 La documentación interactiva de la API queda en `http://localhost:8765/docs`.
 
 ### 2. App en el teléfono
