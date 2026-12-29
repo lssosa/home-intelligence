@@ -35,6 +35,20 @@ def _inside(pt, box, pad=0.0):
     return box[0] - pad * w <= x <= box[2] + pad * w and box[1] - pad * h <= y <= box[3] + pad * h
 
 
+def _warp_box(box, H):
+    pts = np.float32([[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]).reshape(-1, 1, 2)
+    w = cv2.perspectiveTransform(pts, H).reshape(-1, 2)
+    return [float(w[:, 0].min()), float(w[:, 1].min()), float(w[:, 0].max()), float(w[:, 1].max())]
+
+
+def _iou(a, b) -> float:
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union > 0 else 0.0
+
+
 def match_pairs(images: list[np.ndarray], max_pairs: int = 400):
     """Devuelve, para cada par de fotos con correspondencias, la lista de puntos (pa, pb) inliers."""
     orb = cv2.ORB_create(nfeatures=3000)
@@ -58,7 +72,8 @@ def match_pairs(images: list[np.ndarray], max_pairs: int = 400):
         pb = np.float32([kb[m.trainIdx].pt for m in good])
         keep = _geometric_inliers(pa, pb)
         if keep.sum() >= 12:
-            out[(i, j)] = (pa[keep], pb[keep])
+            H, _ = cv2.findHomography(pa[keep], pb[keep], cv2.RANSAC, 4.0)
+            out[(i, j)] = (pa[keep], pb[keep], H)
     return out
 
 
@@ -70,7 +85,7 @@ def associate(detections: list[dict], images: list[np.ndarray], centers3d: Optio
     for k, d in enumerate(detections):
         by_img.setdefault(d["image_index"], []).append(k)
     evidence = {}
-    for (i, j), (pa, pb) in match_pairs(images).items():
+    for (i, j), (pa, pb, H) in match_pairs(images).items():
         for a in by_img.get(i, []):
             for b in by_img.get(j, []):
                 da, db = detections[a], detections[b]
@@ -79,6 +94,11 @@ def associate(detections: list[dict], images: list[np.ndarray], centers3d: Optio
                 shared = sum(1 for p, q in zip(pa, pb) if _inside(p, da["bbox"]) and _inside(q, db["bbox"]))
                 if shared >= min_shared:
                     evidence[(a, b)] = ("puntos compartidos", shared)
+                elif H is not None and len(pa) >= 30:
+                    # objetos chicos con pocos puntos: se proyecta la caja con la homografía del par
+                    iou = _iou(_warp_box(da["bbox"], H), db["bbox"])
+                    if iou >= 0.5:
+                        evidence[(a, b)] = ("caja proyectada", iou)
     if centers3d is not None and dist_threshold:
         for a in range(len(detections)):
             for b in range(a + 1, len(detections)):
