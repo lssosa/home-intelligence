@@ -78,9 +78,22 @@ class EndToEndTest {
         shot("02_conexion")
         tag("back").performClick()
 
-        tag("new_house").performClick()
-        tag("house_name").performTextReplacement("Casa de prueba")
-        tag("house_create").performClick()
+        // En el emulador de CI pueden aparecer avisos del sistema que cierran el cuadro: se reintenta.
+        var created = false
+        for (attempt in 1..3) {
+            dismissSystemDialogs()
+            tag("new_house").performClick()
+            waitTag("house_name")
+            try {
+                tag("house_name").performTextReplacement("Casa de prueba")
+                tag("house_create").performClick()
+                created = true
+                break
+            } catch (e: AssertionError) {
+                Log.w("E2E", "reintento al crear la vivienda: ${e.message}")
+            }
+        }
+        assertTrue("no se pudo crear la vivienda", created)
         waitTag("add_room")
         tag("add_room").performClick()
         tag("room_name").performTextReplacement("Living")

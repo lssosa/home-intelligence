@@ -101,6 +101,8 @@ fun HomeScreen(vm: AppViewModel, onOpenHouse: (String) -> Unit, onSettings: () -
                 }, modifier = Modifier.testTag("house_create")) { Text("Crear") }
             },
             dismissButton = { TextButton(onClick = { newHouse = false }) { Text("Cancelar") } },
+            // un toque fuera del cuadro no borra lo escrito
+            properties = androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false),
         )
     }
 }
