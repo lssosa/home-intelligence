@@ -54,6 +54,43 @@ jobs:
             engine/install.log
             engine/e2e_out/results.json
 
+  viewer:
+    name: Visor web del motor (capturas reales en Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/cache@v4
+        with:
+          path: engine/models
+          key: models-${{ hashFiles('engine/hie/models_catalog.py') }}
+      - name: Motor + living de prueba
+        working-directory: engine
+        run: |
+          sudo apt-get install -y -qq libegl1 libgl1 libgomp1
+          python -m pip install -q -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+          python -m hie.models_catalog
+          python ../.github/scripts/prepare_test_images.py ../test_images
+          nohup python -m hie --port 8765 --no-browser > ../engine.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8765/health && break; sleep 2; done
+          python tests/e2e_local.py --url http://127.0.0.1:8765 --images ../test_images/livingroom --focal-px 525 --dims 5.4 8.9 3.0 --out e2e_out
+      - name: Capturas del visor
+        run: python .github/scripts/viewer_screens.py http://127.0.0.1:8765 viewer_screens
+      - name: Publicar capturas en la rama ci-viewer
+        if: always()
+        run: |
+          mkdir -p /tmp/vout && cp -r viewer_screens/. /tmp/vout/ 2>/dev/null || true
+          cp engine.log /tmp/vout/ 2>/dev/null || true
+          echo "run ${{ github.run_number }} commit ${{ github.sha }}" > /tmp/vout/RUN.txt
+          cd /tmp/vout && git init -q -b ci-viewer && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Visor ${{ github.run_number }}" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-viewer
+
   android:
     name: APK + prueba de punta a punta en emulador
     runs-on: ubuntu-latest
@@ -95,7 +132,7 @@ jobs:
           python -m pip install -q -r requirements.txt
           python -m hie.models_catalog
           python ../.github/scripts/prepare_test_images.py ../test_images --poster-only
-          nohup python -m hie --host 0.0.0.0 --port 8765 > ../engine.log 2>&1 &
+          nohup python -m hie --host 0.0.0.0 --port 8765 --no-browser > ../engine.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8765/health && break; sleep 2; done
       - name: Habilitar KVM
         run: |

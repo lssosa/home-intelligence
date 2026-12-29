@@ -9,7 +9,8 @@ from typing import Optional
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from . import jobs, models_catalog, storage
@@ -25,6 +26,21 @@ app = FastAPI(
     description="Motor local de inteligencia espacial. Procesa fotos de una vivienda en esta PC; "
                 "no envía datos a servicios externos.",
 )
+
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/viewer")
+
+
+@app.get("/viewer", include_in_schema=False)
+def viewer():
+    """Visor local de resultados (abrir en el navegador de la PC). three.js va incluido: no usa internet."""
+    return FileResponse(STATIC_DIR / "viewer.html")
 
 
 @app.on_event("startup")

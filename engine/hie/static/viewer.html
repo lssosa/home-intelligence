@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Intelligence · Visor</title>
+<style>
+  :root {
+    --bg: #0b0f14; --surface: #131a22; --surface2: #1b2430; --line: #2a3644;
+    --text: #e8eef4; --muted: #8c9bab; --accent: #4fd1c5; --ok: #52d48a; --warn: #f5b748; --err: #f26d6d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--accent); }
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  aside { border-right: 1px solid var(--line); overflow: auto; padding: 18px 14px; }
+  .brand { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .logo { width: 36px; height: 36px; border-radius: 11px; background: rgba(79,209,197,.15); display: grid; place-items: center; color: var(--accent); font-weight: 700; }
+  .brand b { display: block; font-size: 15px; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  .label { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: var(--muted); margin: 16px 4px 6px; }
+  .house { margin-bottom: 10px; }
+  .house > div.name { font-weight: 600; padding: 4px; }
+  .room { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 10px; cursor: pointer; color: var(--text); }
+  .room:hover { background: var(--surface); }
+  .room.active { background: var(--surface2); outline: 1px solid var(--line); }
+  .chip { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(140,155,171,.15); color: var(--muted); white-space: nowrap; }
+  .chip.ok { background: rgba(82,212,138,.15); color: var(--ok); }
+  .chip.warn { background: rgba(245,183,72,.15); color: var(--warn); }
+  .chip.info { background: rgba(110,168,254,.15); color: #6ea8fe; }
+  main { overflow: auto; display: flex; flex-direction: column; }
+  header { padding: 18px 24px 0; }
+  header h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  header .sub { color: var(--muted); }
+  .metrics { display: flex; gap: 12px; margin: 14px 0 0; flex-wrap: wrap; }
+  .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; min-width: 120px; }
+  .metric b { display: block; font-size: 22px; color: var(--accent); font-weight: 600; }
+  .metric span { color: var(--muted); font-size: 12px; }
+  nav.tabs { display: flex; gap: 4px; padding: 14px 24px 0; border-bottom: 1px solid var(--line); }
+  nav.tabs button { background: none; border: 0; color: var(--muted); padding: 10px 14px; font: inherit; cursor: pointer; border-bottom: 2px solid transparent; }
+  nav.tabs button.active { color: var(--accent); border-color: var(--accent); }
+  section.tab { display: none; padding: 18px 24px 30px; flex: 1; }
+  section.tab.active { display: block; }
+  #view3d { position: relative; height: calc(100vh - 260px); min-height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0e141b; }
+  #view3d canvas { display: block; }
+  .toolbar { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+  .toolbar button { background: rgba(19,26,34,.9); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+  .toolbar button.on { border-color: var(--accent); color: var(--accent); }
+  .legend { position: absolute; bottom: 12px; left: 12px; color: var(--muted); font-size: 12px; background: rgba(11,15,20,.8); padding: 6px 10px; border-radius: 8px; z-index: 2; }
+  .tag3d { position: absolute; transform: translate(-50%, -100%); font-size: 11px; padding: 2px 6px; border-radius: 6px; color: #fff; pointer-events: none; white-space: nowrap; z-index: 1; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr.obj { cursor: pointer; }
+  tr.obj:hover { background: var(--surface); }
+  .swatch { width: 18px; height: 18px; border-radius: 6px; display: inline-block; vertical-align: middle; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .card img { width: 100%; display: block; cursor: zoom-in; background: var(--surface2); }
+  .card .meta { padding: 8px 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .pair img { width: 100%; border-radius: 12px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .box h3 { margin: 0 0 8px; font-size: 15px; }
+  .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+  .row b { color: var(--text); font-weight: 500; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
+  #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; place-items: center; z-index: 10; cursor: zoom-out; }
+  #lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 12px; }
+  .downloads a { display: inline-block; margin: 4px 10px 4px 0; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/static/vendor/three/build/three.module.js",
+  "three/addons/": "/static/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">HI</div><div><b>Home Intelligence</b><span>Visor local de resultados</span></div></div>
+    <div id="houses"><div class="empty">Cargando…</div></div>
+  </aside>
+  <main>
+    <div id="content" class="empty">Elegí una habitación procesada a la izquierda.</div>
+  </main>
+</div>
+<div id="lightbox"><img alt=""></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+
+const PALETTE = ['#4287f5','#f5a623','#50c878','#e6505a','#a06ef0','#28bec8','#f078c8','#96a03c','#5a5a5a','#fad246'];
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = v => (Math.round(v * 100) / 100).toFixed(2);
+let viewer = null;
+
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+
+async function loadHouses() {
+  const projects = await getJSON('/projects');
+  const box = $('#houses');
+  if (!projects.length) { box.innerHTML = '<div class="empty">Todavía no hay viviendas. Creá una desde el teléfono.</div>'; return; }
+  box.innerHTML = '<div class="label">Viviendas</div>';
+  for (const p of projects.reverse()) {
+    const full = await getJSON(`/projects/${p.id}`);
+    const h = document.createElement('div');
+    h.className = 'house';
+    h.innerHTML = `<div class="name">${esc(p.name)}</div>`;
+    for (const r of full.rooms) {
+      const el = document.createElement('div');
+      el.className = 'room';
+      el.dataset.room = r.id;
+      el.innerHTML = `<span>${esc(r.name)}</span><span class="chip">${r.image_ids.length} fotos</span>`;
+      el.onclick = () => openRoom(p, r, el);
+      h.appendChild(el);
+      fetch(`/rooms/${r.id}/results`, { method: 'GET' }).then(res => {
+        if (res.ok) el.querySelector('.chip').outerHTML = '<span class="chip ok">procesada</span>';
+      });
+    }
+    box.appendChild(h);
+  }
+  const first = $('.room'); if (first && location.hash) {
+    const target = document.querySelector(`.room[data-room="${location.hash.slice(1)}"]`); if (target) target.click();
+  }
+}
+
+function file(roomId, p) { return p ? `/rooms/${roomId}/files/${p}` : null; }
+
+async function openRoom(project, room, el) {
+  document.querySelectorAll('.room').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  location.hash = room.id;
+  const content = $('#content');
+  content.className = '';
+  let res;
+  try { res = await getJSON(`/rooms/${room.id}/results`); }
+  catch { content.className = 'empty'; content.textContent = 'Esta habitación todavía no se procesó. Procesala desde el teléfono.'; return; }
+  const s = res.summary;
+  const dims = [room.width_m, room.length_m, room.height_m].every(Boolean) ? ` · ${room.width_m} × ${room.length_m} × ${room.height_m} m` : '';
+  content.innerHTML = `
+    <header>
+      <h1>${esc(room.name)}</h1>
+      <div class="sub">${esc(project.name)}${dims} · procesada ${new Date(res.generated_at).toLocaleString('es-AR')}</div>
+      <div class="metrics">
+        <div class="metric"><b>${s.objects}</b><span>objetos</span></div>
+        <div class="metric"><b>${s.detections}</b><span>detecciones</span></div>
+        <div class="metric"><b>${s.registered_images}/${s.images}</b><span>fotos ubicadas en 3D</span></div>
+        <div class="metric"><b>${s.images_ok}/${s.images}</b><span>fotos con buena calidad</span></div>
+        <div class="metric"><b>${s.metric_scale ? 'sí' : 'no'}</b><span>escala en metros</span></div>
+      </div>
+    </header>
+    <nav class="tabs">
+      <button data-tab="t3d" class="active">3D</button>
+      <button data-tab="tobj">Objetos</button>
+      <button data-tab="tfot">Fotos</button>
+      <button data-tab="tdep">Profundidad</button>
+      <button data-tab="tinf">Informe</button>
+    </nav>
+    <section class="tab active" id="t3d"></section>
+    <section class="tab" id="tobj"></section>
+    <section class="tab" id="tfot"></section>
+    <section class="tab" id="tdep"></section>
+    <section class="tab" id="tinf"></section>`;
+  content.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+    content.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('active', x === b));
+    content.querySelectorAll('section.tab').forEach(x => x.classList.toggle('active', x.id === b.dataset.tab));
+    if (b.dataset.tab === 't3d' && viewer) viewer.resize();
+  });
+  render3D(room, res);
+  renderObjects(room, res);
+  renderPhotos(room, res);
+  renderDepth(room, res);
+  renderReport(project, room, res);
+}
+
+function objColor(o) { return PALETTE[(parseInt(o.id.slice(4)) - 1) % PALETTE.length]; }
+
+function render3D(room, res) {
+  const sec = $('#t3d');
+  if (viewer) { viewer.dispose(); viewer = null; }
+  const pc = res.point_cloud || {};
+  const glb = res.reconstruction?.glb || {};
+  if (!pc.dense && !pc.sparse && !glb.ok) {
+    sec.innerHTML = `<div class="box"><h3>No hubo reconstrucción 3D</h3><div class="row">${esc(res.reconstruction?.reason || '')}</div>
+      <div class="row">Sacá más fotos moviéndote de costado y manteniendo parte de la foto anterior en cuadro.</div></div>`;
+    return;
+  }
+  sec.innerHTML = `<div id="view3d"><div class="toolbar">
+      <button data-k="cloud" class="on">Nube de puntos</button>
+      <button data-k="furniture" class="on">Muebles</button>
+      <button data-k="shell">Paredes</button>
+      <button data-k="boxes">Cajas</button>
+      <button data-k="tags" class="on">Etiquetas</button>
+      <button data-k="reset">Centrar</button>
+    </div><div class="legend">Arrastrá para girar · rueda para acercar · clic derecho para mover · ${esc(pc.units || '')}</div></div>`;
+  viewer = new Viewer($('#view3d'), room, res);
+  sec.querySelectorAll('.toolbar button').forEach(b => b.onclick = () => {
+    if (b.dataset.k === 'reset') { viewer.fit(); return; }
+    b.classList.toggle('on');
+    viewer.toggle(b.dataset.k, b.classList.contains('on'));
+  });
+}
+
+class Viewer {
+  constructor(el, room, res) {
+    this.el = el; this.room = room; this.res = res; this.tags = [];
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+    el.appendChild(this.renderer.domElement);
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color('#0e141b');
+    this.camera = new THREE.PerspectiveCamera(55, 1, 0.02, 500);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(3, 6, 2); this.scene.add(sun);
+    this.groups = { cloud: new THREE.Group(), furniture: new THREE.Group(), shell: new THREE.Group(), boxes: new THREE.Group() };
+    Object.values(this.groups).forEach(g => this.scene.add(g));
+    this.groups.shell.visible = false; this.groups.boxes.visible = false;
+    this.grid = new THREE.GridHelper(20, 20, 0x2a3644, 0x1b2430); this.scene.add(this.grid);
+    this.showTags = true;
+    this.load();
+    this.onResize = () => this.resize();
+    window.addEventListener('resize', this.onResize);
+    this.resize();
+    this.running = true;
+    const loop = () => { if (!this.running) return; this.controls.update(); this.renderer.render(this.scene, this.camera); this.updateTags(); requestAnimationFrame(loop); };
+    loop();
+  }
+  async load() {
+    const pc = this.res.point_cloud || {}; const id = this.room.id;
+    const cloudFile = pc.dense?.file || pc.sparse?.file;
+    if (cloudFile) {
+      const geo = await new PLYLoader().loadAsync(file(id, cloudFile));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: pc.dense ? 0.018 : 0.04, vertexColors: geo.hasAttribute('color'), sizeAttenuation: true }));
+      this.groups.cloud.add(pts);
+      geo.computeBoundingBox(); this.bbox = geo.boundingBox.clone();
+    }
+    const glb = this.res.reconstruction?.glb;
+    if (glb?.ok) {
+      const gltf = await new GLTFLoader().loadAsync(file(id, 'reconstruction/room_visual.glb'));
+      gltf.scene.traverse(n => { if (n.isMesh) n.material.transparent = false; });
+      const shell = [], furn = [];
+      gltf.scene.children.slice().forEach(c => (/^(Piso|Pared)/.test(c.name) ? shell : furn).push(c));
+      shell.forEach(c => this.groups.shell.add(c));
+      furn.forEach(c => this.groups.furniture.add(c));
+      this.groups.shell.traverse(n => { if (n.isMesh) { n.material = n.material.clone(); n.material.transparent = true; n.material.opacity = 0.25; } });
+    }
+    for (const o of this.res.objects) {
+      const p = o.position_m || (o.position && o.position.xyz);
+      if (!p) continue;
+      const color = objColor(o);
+      const size = o.size_m || [0.3, 0.3, 0.3];
+      const y = o.position_m ? p[1] + size[1] / 2 : p[1];
+      const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...size)), new THREE.LineBasicMaterial({ color }));
+      box.position.set(p[0], y, p[2]);
+      this.groups.boxes.add(box);
+      const tag = document.createElement('div');
+      tag.className = 'tag3d'; tag.style.background = color;
+      tag.textContent = `${o.id.slice(4)} ${o.label}`;
+      this.el.appendChild(tag);
+      this.tags.push({ el: tag, pos: new THREE.Vector3(p[0], y + size[1] / 2 + 0.05, p[2]) });
+    }
+    if (!this.bbox) this.bbox = new THREE.Box3().setFromObject(this.groups.furniture);
+    this.grid.position.y = 0;
+    this.fit();
+  }
+  fit() {
+    if (!this.bbox) return;
+    const c = this.bbox.getCenter(new THREE.Vector3()), s = this.bbox.getSize(new THREE.Vector3());
+    const r = Math.max(s.x, s.z, 1);
+    this.controls.target.copy(c);
+    this.camera.position.set(c.x + r * 0.55, c.y + r * 0.85, c.z + r * 0.75);
+    this.camera.near = r / 500; this.camera.far = r * 20; this.camera.updateProjectionMatrix();
+  }
+  toggle(k, on) {
+    if (k === 'tags') { this.showTags = on; this.tags.forEach(t => t.el.style.display = on ? '' : 'none'); return; }
+    this.groups[k].visible = on;
+  }
+  updateTags() {
+    if (!this.showTags) return;
+    const w = this.el.clientWidth, h = this.el.clientHeight;
+    for (const t of this.tags) {
+      const v = t.pos.clone().project(this.camera);
+      const visible = v.z < 1 && v.z > -1;
+      t.el.style.display = visible ? '' : 'none';
+      t.el.style.left = `${(v.x + 1) / 2 * w}px`; t.el.style.top = `${(1 - v.y) / 2 * h}px`;
+    }
+  }
+  resize() {
+    const w = this.el.clientWidth, h = this.el.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+  }
+  dispose() {
+    this.running = false; window.removeEventListener('resize', this.onResize);
+    this.renderer.dispose(); this.tags.forEach(t => t.el.remove());
+  }
+}
+
+function renderObjects(room, res) {
+  const sec = $('#tobj');
+  if (!res.objects.length) { sec.innerHTML = '<div class="empty">No se reconocieron objetos.</div>'; return; }
+  const rows = res.objects.map(o => {
+    const p = o.position_m || o.position?.xyz;
+    return `<tr class="obj" data-id="${o.id}">
+      <td><span class="swatch" style="background:${objColor(o)}"></span> ${o.id.slice(4)}</td>
+      <td><b>${esc(o.label)}</b><br><span class="chip">${esc(o.category)}</span></td>
+      <td>${Math.round(o.confidence * 100)}%</td>
+      <td>${o.views}</td>
+      <td>${p ? p.map(fmt).join(' / ') : '<span class="chip">sin posición</span>'}</td>
+      <td>${o.size_m ? `${o.size_m.map(fmt).join(' × ')} m <span class="chip ${o.size_confidence === 'media' ? 'ok' : 'warn'}">${o.size_confidence}</span>` : '<span class="chip">no disponible</span>'}</td>
+      <td><span class="swatch" style="background:rgb(${(o.color_rgb || [80,80,80]).join(',')})"></span></td>
+    </tr>`;
+  }).join('');
+  sec.innerHTML = `<table><thead><tr><th>#</th><th>Objeto</th><th>Confianza</th><th>Fotos</th><th>Posición (x / y / z)</th><th>Medidas (ancho × alto × prof.)</th><th>Color</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="color:var(--muted)">Tocá una fila para ver la foto donde mejor se ve. La profundidad monocular es relativa; las medidas sólo existen si hay escala.</p>`;
+  sec.querySelectorAll('tr.obj').forEach(tr => tr.onclick = () => {
+    const o = res.objects.find(x => x.id === tr.dataset.id);
+    const best = o.observations.reduce((a, b) => (b.confidence > a.confidence ? b : a));
+    const img = res.images.find(i => i.id === best.image_id);
+    if (img) showLightbox(file(room.id, img.files.annotated));
+  });
+}
+
+function renderPhotos(room, res) {
+  $('#tfot').innerHTML = `<div class="grid">${res.images.map((im, i) => `
+    <div class="card"><img loading="lazy" src="${file(room.id, im.files.annotated)}" alt="Foto ${i + 1}">
+      <div class="meta"><span class="chip">Foto ${i + 1}</span><span class="chip info">${im.detections} detecciones</span>
+      <span class="chip ${im.in_reconstruction ? 'ok' : 'warn'}">${im.in_reconstruction ? 'en 3D' : 'no ubicada en 3D'}</span>
+      ${im.quality.ok ? '' : `<span class="chip warn">${esc(im.quality.issues.join(', '))}</span>`}</div></div>`).join('')}</div>`;
+  $('#tfot').querySelectorAll('img').forEach(i => i.onclick = () => showLightbox(i.src));
+}
+
+function renderDepth(room, res) {
+  const withDepth = res.images.filter(i => i.files.depth_preview);
+  $('#tdep').innerHTML = `<p style="color:var(--muted)">Depth Anything V2 Small: profundidad relativa (claro = cerca, oscuro = lejos). No es una medición.</p>` +
+    (withDepth.length ? withDepth.map(im => `<div class="pair"><img loading="lazy" src="${file(room.id, im.files.annotated)}"><img loading="lazy" src="${file(room.id, im.files.depth_preview)}"></div>`).join('')
+      : '<div class="empty">Sin mapas de profundidad.</div>');
+  $('#tdep').querySelectorAll('img').forEach(i => i.onclick = () => showLightbox(i.src));
+}
+
+function renderReport(project, room, res) {
+  const rec = res.reconstruction || {}, sc = rec.scale;
+  const recs = res.capture?.recommendations || [];
+  $('#tinf').innerHTML = `
+    <div class="box"><h3>Descargas</h3><div class="downloads">
+      <a href="/projects/${project.id}/export">Exportación completa (ZIP)</a>
+      ${res.point_cloud?.dense ? `<a href="${file(room.id, res.point_cloud.dense.file)}" download>Nube densificada (PLY)</a>` : ''}
+      ${res.point_cloud?.sparse ? `<a href="${file(room.id, res.point_cloud.sparse.file)}" download>Nube de COLMAP (PLY)</a>` : ''}
+      ${rec.glb?.ok ? `<a href="${file(room.id, 'reconstruction/room_visual.glb')}" download>GLB visual (Godot)</a>
+      <a href="${file(room.id, 'reconstruction/room_collision.glb')}" download>GLB de colisión</a>` : ''}
+    </div></div>
+    <div class="box"><h3>Reconstrucción</h3>
+      <div class="row">Fotos ubicadas por COLMAP <b>${rec.registered} de ${rec.total}</b></div>
+      <div class="row">Escala <b>${sc ? `estimada (${esc(sc.method)}), confianza ${esc(sc.confidence)}` : 'no disponible'}</b></div>
+      <div class="row">Modelo GLB <b>${rec.glb?.ok ? `habitación + ${rec.glb.objects_placed} muebles` : esc(rec.glb?.reason || 'no generado')}</b></div>
+      ${rec.reason ? `<div class="row">${esc(rec.reason)}</div>` : ''}
+    </div>
+    <div class="box"><h3>Recomendaciones de captura</h3>${recs.length ? recs.slice(0, 30).map(r => `<div class="row">Foto ${r.image_index + 1}: ${esc(r.action)}. ${esc(r.reason)}</div>`).join('') : '<div class="row">Todas las fotos pasaron el control.</div>'}</div>
+    <div class="box"><h3>Notas del motor</h3>${res.notes.map(n => `<div class="row">${esc(n)}</div>`).join('')}</div>
+    <div class="box"><h3>Modelos y tiempos</h3>
+      <div class="row">Detector <b>${esc(res.models?.detector?.name)} · ${esc(res.models?.detector?.weights_license)}</b></div>
+      <div class="row">Profundidad <b>Depth Anything V2 Small · Apache-2.0</b></div>
+      <div class="row">Segmentación <b>${esc(res.models?.segmentation)}</b></div>
+      <div class="row">Tiempo total <b>${Math.round(res.summary.processing_seconds)} s</b></div>
+    </div>`;
+}
+
+function showLightbox(src) { const lb = $('#lightbox'); $('img', lb).src = src; lb.style.display = 'grid'; }
+$('#lightbox').onclick = () => { $('#lightbox').style.display = 'none'; };
+
+loadHouses().catch(e => { $('#houses').innerHTML = `<div class="empty">No se pudo leer el motor: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>
