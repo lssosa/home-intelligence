@@ -125,9 +125,9 @@ class LiveReconstructor(val declared: DeclaredDims? = null, voxel: Float = 0.04f
         else {
             if (a.ceilingStatus != Status.MEASURED) pending += "Apuntá al techo un momento para medirlo"
             val est = a.walls.filter { it.status == Status.ESTIMATED }
-            if (est.isNotEmpty()) pending += "Faltan ${est.size} pared(es) por ver"
+            if (est.isNotEmpty()) pending += "Faltan paredes por ver: apuntá a las que se ven naranjas"
             floorCov = floorCoverage(a)
-            if (floorCov < 0.5f) pending += "Recorré más el piso (${(floorCov * 100).toInt()} % visto)"
+            if (floorCov < 0.5f) pending += "Mostrá más el piso al caminar"
         }
         return ScanStats(tsdf.frames, tsdf.blockCount(), tris, a?.walls?.size ?: 0, a?.walls?.count { it.status == Status.MEASURED } ?: 0,
             a != null, a?.ceilingY != null, a?.openings?.size ?: 0, objects.size, floorCov, a?.area() ?: 0f, pending)

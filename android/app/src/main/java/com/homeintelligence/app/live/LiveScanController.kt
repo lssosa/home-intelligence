@@ -106,7 +106,7 @@ class LiveScanController(private val context: Context, val scanDir: File, val na
             previewParts = parts
             val st = rec.stats()
             // los consejos cambian sólo si el nuevo se mantiene dos actualizaciones seguidas (no titilan)
-            if (st.pending == candidatePending) shownPending = st.pending
+            if (st.pending == candidatePending || shownPending.isEmpty() || shownPending.any { it.startsWith("Apuntá a una pared") }) shownPending = st.pending
             candidatePending = st.pending
             ui.value = ui.value.copy(stats = st.copy(pending = shownPending), objects = rec.objects.map { "${it.label} · ${"%.1f".format(it.width)} m" })
         } catch (e: Throwable) { Log.e("HiLive", "arquitectura", e) }
